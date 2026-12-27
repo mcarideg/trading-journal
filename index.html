@@ -802,6 +802,7 @@ body.sb-collapsed .nav-cta-wrap { padding: 0 6px 14px; }
 .rv-warn { margin: 10px 0 0; font-size: 13px; color: #F5C46B; }
 .rv-extra { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .rv-notes { flex: 1 1 320px; min-width: 0; padding: 10px 12px; border-radius: 12px; background: #0F0F12; border: 1px solid #1F1F24; }
+.rv-guide { margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: var(--t-text); white-space: pre-wrap; }
 .rv-notes p { margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: var(--t-text); white-space: pre-wrap; }
 .rv-imgs { display: flex; flex-wrap: wrap; gap: 8px; }
 .rv-img { width: 96px; height: 72px; padding: 0; border-radius: 10px; overflow: hidden; border: 1px solid #1F1F24; background: #0F0F12; cursor: zoom-in; }
@@ -1464,6 +1465,10 @@ body.sb-collapsed .nav-cta-wrap { padding: 0 6px 14px; }
 #page-new .nt-in.nt-computed { color: #C4A1FF; }
 #page-new .nt-in.nt-computed:focus, #page-new .nt-in.nt-filled:focus { border-color: #5B4585; }
 #page-new .nt-ta { height: 96px; padding: 12px 14px; resize: vertical; line-height: 1.45; font-size: 14px; }
+.nt-guide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+#page-new .nt-guide .nt-ta { height: auto; min-height: 108px; field-sizing: content; }
+.nt-nk { display: block; font-size: 13px; font-weight: 500; color: var(--t-mut); margin-bottom: 2px; }
+.nt-nb + .nt-nb { margin-top: 12px; }
 .nt-seg { display: flex; height: 46px; box-sizing: border-box; background: #0F0F12; border: 1px solid #26262B; border-radius: 12px; padding: 3px; gap: 3px; }
 .nt-seg button { flex: 1; border: none; border-radius: 9px; background: transparent; color: var(--t-mut); font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; }
 .nt-seg .nt-L.on { background: #11241A; color: #7EE7A6; box-shadow: inset 0 0 0 1px #24563A; }
@@ -1525,6 +1530,8 @@ body.sb-collapsed .nav-cta-wrap { padding: 0 6px 14px; }
   .nt-card { padding: 18px 16px; }
   .nt-g-op, .nt-g4 { grid-template-columns: 1fr 1fr; }
   .nt-f-pair, .nt-f-dir { grid-column: 1 / -1; }
+  .nt-guide { grid-template-columns: 1fr; }
+  #page-new .nt-guide .nt-ta { min-height: 84px; }
   #page-new .nt-in { font-size: 16px; }
   #page-new .nt-ses-sel { max-width: none; }
   .nt-drop-pc { display: none; } .nt-drop-m { display: inline; }
@@ -1541,7 +1548,7 @@ body.sb-collapsed .nav-cta-wrap { padding: 0 6px 14px; }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261012-16'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261227-17'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1769,7 +1776,12 @@ body.sb-collapsed .nav-cta-wrap { padding: 0 6px 14px; }
 
               <section class="nt-card">
                 <div class="nt-ch"><h2>Notas</h2><span>opcional</span></div>
-                <textarea id="f-notes" class="nt-in nt-ta" placeholder="¿Por qué entraste? ¿Qué viste?"></textarea>
+                <div class="nt-guide" id="nt-guide">
+                  <div class="nt-f"><label class="nt-k" for="f-why-in">Por qué entré</label><textarea id="f-why-in" class="nt-in nt-ta" rows="4" placeholder="Puntos de contacto, información, riesgo…"></textarea></div>
+                  <div class="nt-f"><label class="nt-k" for="f-manage">Cómo la gestioné</label><textarea id="f-manage" class="nt-in nt-ta" rows="4" placeholder="¿Aguantaste? ¿Moviste el stop?"></textarea></div>
+                  <div class="nt-f"><label class="nt-k" for="f-why-out">Por qué salí</label><textarea id="f-why-out" class="nt-in nt-ta" rows="4" placeholder="Nivel clave, safety line, cierre…"></textarea></div>
+                </div>
+                <textarea id="f-notes" class="nt-in nt-ta nt-hide" aria-label="Notas"></textarea>
                 <div class="upload-zone nt-drop" role="button" tabindex="0" onclick="document.getElementById('f-images').click()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="nt-drop-pc">Arrastra, pega (Ctrl+V) o haz clic para subir capturas</span><span class="nt-drop-m">Añadir capturas</span></div>
                 <input type="file" id="f-images" accept="image/*" multiple style="display:none" onchange="handleImages(event)">
                 <div class="img-grid nt-imgs" id="img-grid"></div>
@@ -2672,6 +2684,31 @@ function renderImgGrid() {
 
 function removeImg(i) { pendingImages.splice(i,1); renderImgGrid(); }
 
+// ── Notas guiadas ──
+// guide = { entry, manage, exit }. notes guarda lo mismo en un solo texto (Feedback IA, revisión semanal, copias).
+const NT_GUIDE = [['entry', 'f-why-in', 'Por qué entré'], ['manage', 'f-manage', 'Cómo la gestioné'], ['exit', 'f-why-out', 'Por qué salí']];
+// Las operaciones antiguas tienen un único texto: se editan en su cuadro de siempre
+function ntFillNotes(t) {
+  const old = !!(t && t.notes && !t.guide);
+  const free = document.getElementById('f-notes');
+  free.value = old ? t.notes : '';
+  free.classList.toggle('nt-hide', !old);
+  document.getElementById('nt-guide').classList.toggle('nt-hide', old);
+  NT_GUIDE.forEach(([k, id]) => { document.getElementById(id).value = (t && t.guide && t.guide[k]) || ''; });
+}
+function ntReadNotes() {
+  const free = document.getElementById('f-notes');
+  if (!free.classList.contains('nt-hide')) return { notes: free.value.trim(), guide: null };
+  const guide = {};
+  NT_GUIDE.forEach(([k, id]) => { guide[k] = document.getElementById(id).value.trim(); });
+  const filled = NT_GUIDE.filter(([k]) => guide[k]);
+  return { notes: filled.map(([k, , label]) => `${label}: ${guide[k]}`).join('\n\n'), guide: filled.length ? guide : null };
+}
+function notesHtml(t) {
+  if (!t.guide) return escHtml(String(t.notes || '').trim());
+  return NT_GUIDE.filter(([k]) => t.guide[k]).map(([k, , label]) => `<div class="nt-nb"><span class="nt-nk">${label}</span>${escHtml(t.guide[k])}</div>`).join('');
+}
+
 async function addTrade() {
   const pair = document.getElementById('f-pair').value.trim();
   const pnl = parseFloat(document.getElementById('f-pnl').value);
@@ -2698,7 +2735,7 @@ async function addTrade() {
     setup: '',
     session: document.getElementById('f-session').value,
     checklist: getChecklistState(),
-    notes: document.getElementById('f-notes').value.trim(),
+    ...ntReadNotes(),
     images: [...pendingImages],
     rating: currentRating || 0,
     mistakes: [...currentMistakes],
@@ -2733,8 +2770,9 @@ async function addTrade() {
 }
 
 function resetForm() {
-  ['f-pair','f-pnl','f-entry','f-exit','f-sl','f-sl-final','f-tp','f-size','f-notes'].forEach(id => { const el=document.getElementById(id); if(el){ el.value=''; el.classList.remove('nt-filled','nt-computed'); } });
+  ['f-pair','f-pnl','f-entry','f-exit','f-sl','f-sl-final','f-tp','f-size'].forEach(id => { const el=document.getElementById(id); if(el){ el.value=''; el.classList.remove('nt-filled','nt-computed'); } });
   const pnlTag=document.getElementById('nt-pnl-tag'); if(pnlTag) pnlTag.style.display='none';
+  ntFillNotes(null);
   document.getElementById('f-res').value = 'win';
   document.getElementById('f-dir').value = 'LONG';
   document.getElementById('f-session').value = '';
@@ -3398,7 +3436,7 @@ function editTrade(id) {
     document.getElementById('f-tp').value = t.tp || '';
     document.getElementById('f-size').value = t.size || '';
     document.getElementById('f-session').value = t.session || '';
-    document.getElementById('f-notes').value = t.notes || '';
+    ntFillNotes(t);
     // Restore rating and mistakes
     resetRatingMistakes();
     if(typeof resetRatingSuggestion==='function') resetRatingSuggestion();
@@ -3893,7 +3931,7 @@ function renderRevisar() {
   const imgs = Array.isArray(t.images) ? t.images.filter(Boolean) : [];
   window._rvImgs = imgs;
   const notes = String(t.notes || '').trim();
-  const extra = (notes || imgs.length) ? `<div class="rv-extra">${notes ? `<div class="rv-notes"><div class="rv-lv-k">Notas</div><p>${escHtml(notes)}</p></div>` : ''}${imgs.length ? `<div class="rv-imgs">${imgs.map((src, i) => `<button type="button" class="rv-img" onclick="rvImg(${i})" aria-label="Ampliar imagen ${i + 1}"><img src="${escHtml(src)}" alt=""></button>`).join('')}</div>` : ''}</div>` : '';
+  const extra = (notes || imgs.length) ? `<div class="rv-extra">${notes ? `<div class="rv-notes"><div class="rv-lv-k">Notas</div>${t.guide ? `<div class="rv-guide">${notesHtml(t)}</div>` : `<p>${escHtml(notes)}</p>`}</div>` : ''}${imgs.length ? `<div class="rv-imgs">${imgs.map((src, i) => `<button type="button" class="rv-img" onclick="rvImg(${i})" aria-label="Ampliar imagen ${i + 1}"><img src="${escHtml(src)}" alt=""></button>`).join('')}</div>` : ''}</div>` : '';
   const items = (t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : [];
   const doneN = d.checks.filter(Boolean).length;
   const checklistHtml = items.length
@@ -4279,7 +4317,7 @@ function renderRevisarMobile(pending, week, weekRev) {
       ${lvRow('Objetivo', tp === null ? null : t.tp + (tpR ? ' · ' + tpR.toFixed(1).replace(/\.0$/, '') + 'R' : ''))}${lvRow('Salida', t.exit)}
     </section>
     ${moved ? `<p class="rvm-warn">El stop se movió${mr !== null ? ' ' + mr.toFixed(mr < 0.1 ? 2 : 1) + 'R' : ''} desde el inicial.</p>` : ''}
-    ${notes ? `<h2 class="rvm-h">Notas</h2><div class="rvm-notes">${escHtml(notes)}</div>` : ''}
+    ${notes ? `<h2 class="rvm-h">Notas</h2><div class="rvm-notes">${notesHtml(t)}</div>` : ''}
     ${imgs.length ? `<div class="rvm-imgs">${imgs.map((src, i) => `<button type="button" class="rv-img" onclick="rvImg(${i})" aria-label="Ampliar imagen ${i + 1}"><img src="${escHtml(src)}" alt=""></button>`).join('')}</div>` : ''}
     <h2 class="rvm-h">Checklist ${items.length ? `<span>${d.checks.filter(Boolean).length} de ${items.length}</span>` : ''}</h2>
     ${items.length ? `<div class="rvm-box">${items.map((it, i) => `<button type="button" class="rvm-chk" aria-pressed="${!!d.checks[i]}" onclick="rvToggleCheck(${i})">
@@ -4570,7 +4608,7 @@ function viewTrade(id) {
   const imgs = Array.isArray(t.images) ? t.images.filter(Boolean) : [];
   window._dtxImgs = imgs;
   if (notes || imgs.length) {
-    html += `<section class="dtx-sec">${notes ? `<div class="dtx-sh">Notas</div><div class="dtx-notes">${escHtml(notes)}</div>` : '<div class="dtx-sh">Capturas</div>'}${imgs.length ? `<div class="dtx-imgs">${imgs.map((src, i) => `<button type="button" class="dtx-img" onclick="openLightbox(window._dtxImgs[${i}])" aria-label="Ampliar imagen ${i + 1}"><img src="${escHtml(src)}" alt=""></button>`).join('')}</div>` : ''}</section>`;
+    html += `<section class="dtx-sec">${notes ? `<div class="dtx-sh">Notas</div><div class="dtx-notes">${notesHtml(t)}</div>` : '<div class="dtx-sh">Capturas</div>'}${imgs.length ? `<div class="dtx-imgs">${imgs.map((src, i) => `<button type="button" class="dtx-img" onclick="openLightbox(window._dtxImgs[${i}])" aria-label="Ampliar imagen ${i + 1}"><img src="${escHtml(src)}" alt=""></button>`).join('')}</div>` : ''}</section>`;
   }
   g('dtx-in').innerHTML = html;
   g('m-delete-btn').onclick = () => deleteTrade(id);
