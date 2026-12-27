@@ -454,12 +454,6 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
   transition: border 0.15s; outline: none;
 }
 
-.upload-zone { border: 1px dashed var(--border); border-radius: var(--radius-lg); padding: 24px; text-align: center; cursor: pointer; background: transparent; transition: all 0.15s; margin-bottom: 14px; }
-.upload-zone:hover { border-color: var(--accent); background: rgba(var(--c-a),0.04); }
-.img-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.img-thumb { width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--border); }
-.img-thumb-wrap { position: relative; }
-.img-remove { position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 50%; background: var(--red); color: #fff; font-size: 10px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
 
 
 .form-error { color: var(--red); font-size: 12px; margin-top: 8px; display: none; }
@@ -482,8 +476,6 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 .modal-box { background: var(--t-surf); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--border2); border-radius: var(--radius-lg); padding: 28px; width: 560px; max-height: 85vh; overflow-y: auto; position: relative; }
 .modal-close { background: transparent; border: 1px solid var(--border); border-radius: var(--radius); width: 30px; height: 30px; cursor: pointer; color: var(--muted); font-size: 16px; display: flex; align-items: center; justify-content: center; }
 .modal-close:hover { background: var(--bg3); color: var(--text); }
-.modal-ai-loading { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
-.modal-ai-error { font-size: 13px; color: var(--red); }
 
 /* ── Detalle de operación (rediseño tv-*) ── */
 #detail-modal .modal-box{border-radius:16px;padding:24px;animation:detailIn .26s cubic-bezier(.2,.8,.25,1);}
@@ -508,9 +500,6 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 .tv-rating .mini .on path{fill:var(--amber);stroke:var(--amber);}
 .tv-rating .mini .off path{fill:none;stroke:var(--muted2);}
 /* IA */
-.tv-ai-feedback{background:rgba(var(--c-a),.06);border:1px solid rgba(var(--c-a),.24);border-radius:12px;padding:14px;font-size:13px;line-height:1.7;color:var(--text);white-space:pre-wrap;}
-.tv-ai-feedback .hd{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent2);margin-bottom:9px;}
-.tv-ai-feedback .hd svg{width:13px;height:13px;}
 /* Botones */
 .tv-btn.ai{background:rgba(var(--c-a),.12);border:1px solid rgba(var(--c-a),.35);color:var(--accent2);display:inline-flex;align-items:center;gap:7px;}
 .tv-btn.ai:hover{background:rgba(var(--c-a),.18);}
@@ -759,7 +748,6 @@ body { background: var(--t-bg); }
 .rv-rates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .rv-rate { min-height: 38px; border-radius: 9px; font-family: var(--num); font-size: 14px; font-weight: 600; cursor: pointer; background: var(--t-in); border: 1px solid var(--t-bd); color: var(--t-soft); }
 .rv-rate.on { background: var(--t-acc); border-color: var(--t-acc); color: #fff; }
-.rv-date { font-size: 13px; color: var(--t-mut); }
 .rv-input { width: 100%; box-sizing: border-box; min-height: 40px; background: var(--t-in); border: 1px solid var(--t-bd); border-radius: 10px; padding: 0 12px; color: var(--t-text); font-family: var(--sans); font-size: 14px; }
 .rv-input:focus { outline: none; border-color: var(--t-acc-bd); }
 .rv-ghost { min-height: 44px; padding: 0 18px; border-radius: 12px; background: transparent; border: 1px solid var(--t-bd); color: var(--t-soft); font-family: var(--sans); font-size: 14px; cursor: pointer; }
@@ -796,47 +784,30 @@ body { background: var(--t-bg); }
 
 /* Patrones */
 .pt-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
-.pt-seg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; padding: 4px; background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 12px; min-width: 300px; }
-.pt-seg button { min-height: 36px; padding: 0 14px; border: none; border-radius: 9px; background: transparent; color: var(--t-mut); font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer; }
-.pt-seg button.on { background: var(--t-acc-bg); color: var(--t-acc-on); }
-.pt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-#pat-disc { display: flex; flex-direction: column; }
-#pat-disc .pt-foot { margin-top: auto; padding-top: 14px; }
-.pt-col { display: flex; flex-direction: column; gap: 0; min-width: 0; }
-.pt-card { background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 16px; padding: 18px 16px; min-width: 0; }
-.pt-k { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t-acc-tx); }
-.pt-msg { margin: 8px 0 16px; font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em; color: var(--t-text); }
-.pt-h { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--t-text); }
-.pt-h.sp { margin-top: 26px; }
-.pt-dim { color: var(--t-dim); }
-.pt-split { margin-top: 12px; }
-.pt-split-top { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--t-soft); }
-.pt-split-top b { font-family: var(--num); font-weight: 600; }
-.pt-track { height: 8px; border-radius: 4px; background: var(--t-track); margin-top: 7px; overflow: hidden; }
-.pt-track i { display: block; height: 100%; border-radius: 4px; transition: width .5s; }
-.pt-wr { font-size: 12px; color: var(--t-dim); margin-top: 5px; }
-.pt-list { background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 16px; overflow: hidden; }
-.pt-err { padding: 14px 16px; border-top: 1px solid var(--t-line); }
-.pt-err:first-child { border-top: none; }
-.pt-err-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14px; font-weight: 500; color: var(--t-text); }
-.pt-err-top b { font-family: var(--num); font-weight: 600; color: var(--t-loss); }
-.pt-err-bot { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-.pt-err-bot .pt-track { flex: 1; height: 6px; border-radius: 3px; margin: 0; }
-.pt-times { width: 64px; text-align: right; font-size: 12px; color: var(--t-dim); }
-.pt-tag { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: var(--t-acc-bg); color: var(--t-acc-on); margin-left: 8px; }
-.pt-focus-btn { margin-top: 10px; width: 100%; min-height: 44px; border-radius: 12px; background: var(--t-acc-sf); border: 1px solid var(--t-acc-ln); color: var(--t-acc-on); font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; }
-.pt-focus-btn:hover { border-color: var(--t-acc-fo); }
-.pt-sesgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.pt-ses { padding: 14px; background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 14px; }
-.pt-ses-l { font-size: 13px; color: var(--t-mut); }
-.pt-ses-v { font-family: var(--num); font-size: 20px; font-weight: 600; margin-top: 6px; }
-.pt-ses-s { font-size: 12px; color: var(--t-dim); margin-top: 2px; }
-.pt-unit { margin: 14px 2px 0; font-size: 12px; color: var(--t-dim); }
-
-.pt-top { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-bottom: 16px; }
-.pt-trend-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 14px; font-size: 15px; font-weight: 600; color: var(--t-text); }
-.pt-trend-h b { font-family: var(--num); font-size: 16px; font-weight: 600; }
-.pt-svg { display: block; width: 100%; height: 150px; }
+.pt-per { display: flex; gap: 8px; }
+.pt-per button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--t-bd); background: transparent; color: var(--t-soft); font-family: var(--sans); font-size: 14px; cursor: pointer; }
+.pt-per button:hover { border-color: var(--t-bd2); }
+.pt-per button.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
+.pt-big { margin: 30px 0 36px; font-family: var(--disp); font-size: clamp(38px, 2.75vw, 60px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; color: var(--t-text); text-wrap: balance; }
+.pt-big span { color: var(--t-mut); }
+.pt-big .rv-ghost { display: block; margin-top: 22px; letter-spacing: 0; line-height: normal; }
+.pt-cols { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 56px; }
+.pt-cols[hidden], .pt-res[hidden] { display: none; }
+.pt-cols section { min-width: 0; }
+.pt-cols h2, .pt-res h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--t-text); }
+.pt-sub { margin: 5px 0 12px; font-size: 14px; line-height: 1.4; color: var(--t-mut); }
+.pt-e { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 30px; align-items: center; gap: 14px; padding: 10px 0; font-size: 15px; color: var(--t-text); }
+.pt-e i { display: block; height: 12px; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--t-bd2); }
+.pt-e.top i { background: var(--t-acc2); }
+.pt-e b { font-family: var(--num); font-weight: 500; text-align: right; }
+.pt-r { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid var(--t-line); font-size: 15px; color: var(--t-text); }
+.pt-r span span { display: block; margin-top: 3px; font-size: 13px; color: var(--t-mut); }
+.pt-r b { font-family: var(--num); font-size: 19px; font-weight: 600; white-space: nowrap; }
+.pt-res { display: grid; grid-template-columns: 330px minmax(0, 1fr); align-items: center; gap: 56px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--t-line); }
+.pt-st { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+.pt-st div { font-size: 13px; color: var(--t-mut); }
+.pt-st b { display: block; margin-top: 4px; font-family: var(--num); font-size: 20px; font-weight: 500; color: var(--t-text); }
+.pt-svg { display: block; width: 100%; height: 150px; overflow: visible; }
 .pt-chart { position: relative; cursor: crosshair; touch-action: pan-y; }
 .pt-hl { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--t-bd2); pointer-events: none; display: none; }
 .pt-dot { position: absolute; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--t-surf); transform: translate(-50%, -50%); pointer-events: none; display: none; }
@@ -845,43 +816,11 @@ body { background: var(--t-bg); }
 .pt-tip span { display: block; font-size: 11px; color: var(--t-mut); margin-top: 2px; }
 .pt-chart.on .pt-hl, .pt-chart.on .pt-dot, .pt-chart.on .pt-tip { display: block; }
 .pt-axis { display: flex; justify-content: space-between; font-family: var(--num); font-size: 11px; color: var(--t-faint); margin-top: 6px; }
-.pt-stat { display: flex; flex-direction: column; justify-content: flex-start; }
-.pt-msg.sm { font-size: 15px; font-weight: 500; color: var(--t-mut); margin-bottom: 0; }
-.pt-stat-l { font-size: 13px; color: var(--t-mut); }
-.pt-stat-v { font-family: var(--num); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin-top: 8px; }
-.pt-stat-s { font-size: 12px; color: var(--t-dim); margin-top: 6px; }
-.pt-stat-x { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--t-line); }
-.pt-stat-x span { font-size: 12px; color: var(--t-mut); }
-.pt-stat-x b { font-family: var(--num); font-size: 15px; font-weight: 600; }
-.pt-stat-note { font-size: 12px; line-height: 1.4; margin-top: 8px; color: var(--t-mut); }
-.pt-bars { display: flex; align-items: flex-end; gap: 10px; height: 110px; }
-.pt-bar { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 7px; }
-.pt-bar i { display: block; width: 100%; min-height: 4px; border-radius: 7px; background: var(--t-acc-ln); }
-.pt-bar.cur i { background: var(--t-acc2); }
-.pt-bar.none i { background: var(--t-chip); }
-.pt-bar span { font-family: var(--num); font-size: 11px; color: var(--t-faint); }
-.pt-bar.cur span { color: var(--t-acc-tx); }
-.pt-kpis { display: flex; gap: 10px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--t-line); }
-.pt-kpis > div { flex: 1; min-width: 0; }
-.pt-kpi-l { font-size: 12px; color: var(--t-mut); }
-.pt-kpi-v { font-family: var(--num); font-size: 17px; margin-top: 4px; color: var(--t-text); }
-.pt-bk { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; text-align: center; }
-.pt-bk > div { background: var(--t-in); border: 1px solid var(--t-line2); border-radius: 12px; padding: 14px 6px; }
-.pt-bk > div.hi { border-color: var(--t-acc-ln); }
-.pt-bk-l { font-size: 12px; color: var(--t-mut); }
-.pt-bk > div.hi .pt-bk-l { color: var(--t-acc-tx); }
-.pt-bk > div.bad { border-color: var(--t-loss-bd); }
-.pt-bk > div.bad .pt-bk-l { color: var(--t-loss2); }
-.pt-few { color: var(--t-amb); }
-.pt-bk-v { font-family: var(--num); font-size: 20px; font-weight: 600; margin-top: 6px; }
-.pt-bk-n { font-size: 11px; color: var(--t-dim); margin-top: 3px; }
-.pt-foot { font-size: 12px; line-height: 1.5; color: var(--t-dim); margin: 14px 0 0; }
-@media (max-width: 980px) { .pt-grid { grid-template-columns: 1fr; } .pt-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pt-trend { grid-column: 1 / -1; } }
+@media (max-width: 1240px) { .pt-cols { grid-template-columns: 1fr 1fr; gap: 36px 44px; } #pat-errs { grid-column: 1 / -1; } .pt-res { grid-template-columns: 1fr; gap: 24px; } .pt-st { grid-template-columns: repeat(4, auto); } }
 @media (max-width: 768px) {
   .pg-title { font-size: 28px; }
 
   .dr-cal { height: 72vh; }
-  .pt-seg { min-width: 0; width: 100%; }
 }
 
 /* ═══ MÓVIL · valores del prototipo ═══ */
@@ -1009,22 +948,14 @@ body { background: var(--t-bg); }
 
   /* Patrones */
   .pt-head { display: block; margin-bottom: 0; }
-  .pt-head > div:first-child { display: flex; justify-content: space-between; align-items: flex-end; }
-  .pt-head > div:first-child .pg-title { margin-top: 0; }
-  #pat-count { padding-bottom: 6px; }
-  .pt-seg { margin-top: 14px; width: 100%; min-width: 0; grid-auto-columns: minmax(0, 1fr); }
-  .pt-top { gap: 10px; margin: 16px 0 12px; }
-  .pt-grid { grid-template-columns: 1fr; gap: 12px; }
-  .pt-svg { height: 110px; }
-  .pt-stat-v { font-size: 24px; margin-top: 6px; }
-  .pt-bars { height: 96px; gap: 7px; }
-  .pt-bar span { font-size: 10px; }
-  .pt-kpi-v { font-size: 16px; }
-  .pt-bk-v { font-size: 18px; }
-
-  /* Cuenta */
+  .pt-per { margin-top: 14px; }
+  .pt-big { margin: 24px 0 26px; font-size: 31px; }
+  .pt-cols { grid-template-columns: 1fr; gap: 28px; }
+  .pt-e { grid-template-columns: 168px minmax(0, 1fr) 26px; font-size: 14px; }
+  .pt-res { margin-top: 28px; padding-top: 24px; }
+  .pt-st { grid-template-columns: 1fr 1fr; }
+  .pt-svg { height: 130px; }
   #page-cuenta .pt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-  #page-cuenta .pt-seg { margin-top: 0; width: auto; }
 }
 
 /* ═══ CUENTA ═══ */
@@ -1083,7 +1014,6 @@ body { background: var(--t-bg); }
 .ct-danger span { display: block; font-size: 12px; color: var(--t-dim); margin-top: 3px; line-height: 1.4; }
 .ct-del { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: 10px; background: transparent; border: 1px solid var(--t-loss-bd); color: var(--t-loss); font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer; }
 .ct-del:hover { background: var(--t-loss-bg); }
-@media (max-width: 1100px) { .ct-pane { flex-basis: 380px; } }
 @media (max-width: 768px) {
   .ct-wrap { display: block; margin-top: 18px; }
   .ct-pane { display: none; }
@@ -1097,7 +1027,64 @@ body { background: var(--t-bg); }
   .ct-mi.on .ct-ic { background: var(--t-chip); color: var(--t-soft); }
   .ct-mi.on .ct-mt b { color: var(--t-text); }
 }
-@media (min-width: 769px) { .ct-mi .ct-chev { display: none; } }
+
+/* Cuenta en PC: lista estrecha y panel ancho */
+@media (min-width: 769px) {
+  .ct { display: grid; grid-template-columns: clamp(250px, 19.8vw, 400px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 56px; align-items: start; padding-top: 6px; }
+  .ct-wrap { display: contents; }
+  .ct .ct-title { font-size: 34px; line-height: 1.1; }
+  .ct-menu { grid-row: 2; margin-top: 24px; }
+  .ct-menu .ct-sec, .ct-mi .ct-ic, .ct-mi .ct-chev, .ct-mi .ct-val, .ct-mi .ct-pill { display: none; }
+  .ct-group { border: none; border-radius: 0; background: none; overflow: visible; }
+  .ct-mi { padding: 15px 17px; border: 1px solid transparent; border-radius: 16px; }
+  .ct-mi:first-child { border-top: 1px solid transparent; }
+  .ct-mi.on { background: var(--t-surf); border-color: var(--t-line); }
+  .ct-mt b { font-size: 16px; }
+  .ct-mi.on .ct-mt b { color: var(--t-text); }
+  .ct-mt span { margin-top: 4px; font-size: 13px; color: var(--t-mut); }
+  .ct-pane { grid-column: 2; grid-row: 1 / span 2; background: none; border: none; border-radius: 0; overflow: visible; }
+  .ct-ph { max-width: 820px; padding: 0 0 22px; }
+  .ct-ph .ct-k { font-family: var(--disp); font-size: 34px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; text-transform: none; color: var(--t-text); }
+  .ct-ph .ct-sub { margin-top: 10px; font-size: 15px; }
+  .ct-tot { margin-top: 10px; font-size: 32px; }
+  .ct-stats, .ct-plist, .ct-body { max-width: 820px; box-sizing: border-box; background: var(--t-surf); border: 1px solid var(--t-line); }
+  .ct-stats { border-radius: 20px 20px 0 0; }
+  .ct-stats > div { padding: 16px 24px; }
+  .ct-stats .ct-k { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .ct-sv { font-size: 17px; }
+  .ct-plist { border-top: none; border-radius: 0 0 20px 20px; max-height: none; overflow: hidden; }
+  .ct-pr { padding: 14px 24px; }
+  .ct-pd { font-size: 15px; } .ct-pn { font-size: 13px; } .ct-pa { font-size: 16px; }
+  .ct-body { padding: 22px 24px 24px; border-radius: 20px; }
+  .ct-body > .ct-actions:first-child { margin-top: 0; }
+}
+/* Estrategias editables en el panel (PC) */
+.st-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 34px; }
+.st-tabs .rv-chip { min-height: 42px; padding: 0 17px; font-size: 15px; }
+.st-tabs .rv-ghost { margin-left: auto; border-radius: 16px; }
+.st-name { display: block; width: 100%; box-sizing: border-box; margin: 0 0 0 -12px; padding: 4px 12px; border: 1px solid transparent; border-radius: 14px; background: transparent; color: var(--t-text); font-family: var(--disp); font-size: 40px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
+.st-name:hover { border-color: var(--t-line); }
+.st-name:focus { outline: none; border-color: var(--t-acc-bd); background: var(--t-in); }
+.st-name::placeholder { color: var(--t-faint); }
+.st-n { margin: 6px 0 0; font-size: 15px; color: var(--t-mut); }
+.st-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px 56px; margin-top: 28px; padding: 28px 32px 24px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); }
+.st-card h2, .st-ctx label { display: block; margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--t-text); }
+.st-r { display: flex; align-items: center; border-bottom: 1px solid var(--t-line); }
+.st-r textarea, .st-add { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; padding: 13px 0; border: none; background: transparent; resize: none; field-sizing: content; color: var(--t-text); font-family: var(--sans); font-size: 16px; line-height: 1.4; }
+.st-r textarea:focus, .st-add:focus { outline: none; }
+.st-r:focus-within { border-color: var(--t-acc-bd); }
+.st-r button { flex: 0 0 38px; height: 38px; margin-right: -12px; padding: 0; border: none; background: none; color: var(--t-dim); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.st-r button:hover { color: var(--t-loss); }
+.st-add::placeholder { color: var(--t-acc-tx); opacity: 1; }
+.st-ctx { margin-top: 34px; }
+.st-ctx p { margin: 0 0 10px; font-size: 14px; color: var(--t-mut); }
+.st-ctx textarea { display: block; width: 100%; min-height: 120px; max-height: 420px; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--t-bd); border-radius: 18px; background: var(--t-in); color: var(--t-text); font-family: var(--sans); font-size: 16px; line-height: 1.55; resize: vertical; field-sizing: content; }
+.st-ctx textarea:focus { outline: none; border-color: var(--t-acc-bd); }
+.st-foot { margin-top: 18px; font-size: 14px; }
+.st-foot .rv-link { color: var(--t-loss); }
+.st-bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 18px; padding: 14px 16px 14px 22px; border: 1px solid var(--t-bd); border-radius: 18px; background: var(--t-surf); font-size: 15px; color: var(--t-soft); }
+.st-bar span { margin-right: auto; }
+.st-bar[hidden] { display: none; }
 
 /* ═══ DIARIO en PC = diseño del móvil ═══ */
 @media (min-width: 769px) {
@@ -1307,108 +1294,106 @@ body { background: var(--t-bg); }
 
 /* ═══ Nueva operación ═══ */
 #page-new { color: var(--t-text); font-family: var(--sans); }
-.nt { line-height: normal; padding: 6px 4px 20px; }
-.nt-back { display: none; }
-.nt-title { margin: 0; }
-.nt-sub { font-size: 14px; color: var(--t-mut); margin: 6px 0 0; }
-.nt-cols { display: flex; gap: 20px; margin-top: 24px; align-items: flex-start; }
-#page-new .nt-left { flex: 1; min-width: 0; max-width: none; display: flex; flex-direction: column; gap: 14px; }
-.nt-right { width: 340px; flex: 0 0 340px; position: sticky; top: 20px; }
-.nt-card { background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 18px; padding: 20px 22px; }
-.nt-ch { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 14px; font-size: 15px; font-weight: 600; color: var(--t-text); }
-.nt-ch h2 { margin: 0; font-size: 15px; font-weight: 600; }
-.nt-ch span { font-size: 13px; font-weight: 400; color: var(--t-dim); }
-.nt-ch .nt-num { font-family: var(--num); color: var(--t-mut); }
-.nt-g { display: grid; gap: 12px; }
-.nt-g-op { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
-.nt-g4 { grid-template-columns: repeat(4, 1fr); }
-.nt-f { min-width: 0; }
-.nt-k { display: block; font-size: 13px; color: var(--t-mut); margin-bottom: 7px; text-transform: none; letter-spacing: 0; font-family: var(--sans); }
-.nt-k-sp { margin-top: 16px; }
-.nt-opt { font-size: 12px; color: var(--t-faint); margin-left: 4px; }
-#page-new .nt-in { width: 100%; box-sizing: border-box; height: 46px; background: var(--t-in); border: 1px solid var(--t-bd); border-radius: 12px; padding: 0 14px; font-family: var(--sans); font-size: 15px; color: var(--t-text); outline: none; box-shadow: none; }
-#page-new .nt-in.nt-mono { font-family: var(--num); }
-#page-new .nt-in::placeholder { color: var(--t-faint); }
-#page-new .nt-in:focus { border-color: var(--t-acc-fo); }
-#page-new .nt-in.nt-computed, #page-new .nt-in.nt-filled { background: var(--t-in); border-color: var(--t-bd); box-shadow: none; }
-#page-new .nt-in.nt-computed { color: var(--t-acc-tx); }
-#page-new .nt-in.nt-computed:focus, #page-new .nt-in.nt-filled:focus { border-color: var(--t-acc-fo); }
-#page-new .nt-ta { height: 96px; padding: 12px 14px; resize: vertical; line-height: 1.45; font-size: 14px; }
-.nt-guide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-#page-new .nt-guide .nt-ta { height: auto; min-height: 108px; field-sizing: content; }
+.nt { line-height: normal; padding: 0 0 20px; }
+.nt-hide { display: none !important; }
 .nt-nk { display: block; font-size: 13px; font-weight: 500; color: var(--t-mut); margin-bottom: 2px; }
 .nt-nb + .nt-nb { margin-top: 12px; }
-.nt-seg { display: flex; height: 46px; box-sizing: border-box; background: var(--t-in); border: 1px solid var(--t-bd); border-radius: 12px; padding: 3px; gap: 3px; }
-.nt-seg button { flex: 1; border: none; border-radius: 9px; background: transparent; color: var(--t-mut); font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; }
-.nt-seg .nt-L.on { background: var(--t-win-bg); color: var(--t-win2); box-shadow: inset 0 0 0 1px var(--t-win-bd); }
-.nt-seg .nt-S.on { background: var(--t-loss-bg); color: var(--t-loss2); box-shadow: inset 0 0 0 1px var(--t-loss-bd); }
-.nt-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.nt-chip { font-family: var(--sans); font-size: 13px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--t-bd); background: transparent; color: var(--t-soft); cursor: pointer; }
+.nt-h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nt-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 22vw, 480px); grid-template-areas: "shot side" "notes side"; grid-template-rows: auto 1fr; gap: 26px 36px; align-items: start; }
+.nt-shots { grid-area: shot; min-width: 0; }
+.nt-notes { grid-area: notes; min-width: 0; }
+.nt-side { grid-area: side; position: sticky; top: 0; box-sizing: border-box; max-height: calc(100vh - 118px); overflow-y: auto; padding: 22px 24px 24px; border-radius: 22px; background: var(--t-surf); border: 1px solid var(--t-line); }
+.nt-k { display: block; margin-bottom: 7px; font-family: var(--sans); font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--t-mut); }
+#page-new .nt-in { display: block; width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--t-bd); border-radius: 14px; background: var(--t-in); box-shadow: none; color: var(--t-text); font-family: var(--sans); font-size: 15px; outline: none; }
+#page-new .nt-in.nt-mono { font-family: var(--num); font-size: 17px; }
+#page-new .nt-in::placeholder { color: var(--t-faint); }
+#page-new .nt-in:focus { border-color: var(--t-acc-fo); }
+
+/* Captura */
+#page-new .nt-drop { width: 100%; height: clamp(230px, 45vh, 600px); margin: 0; padding: 20px; box-sizing: border-box; border: 1.5px dashed var(--t-bd2); border-radius: 22px; background: var(--t-surf); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 14px; text-align: center; color: var(--t-mut); cursor: pointer; }
+#page-new .nt-drop[hidden] { display: none; }
+#page-new .nt-drop b { margin-top: 8px; font-size: 18px; font-weight: 600; color: var(--t-text); }
+#page-new .nt-drop:hover, .nt.drag #nt-drop { border-color: var(--t-acc-fo); background: var(--t-acc-sf); }
+.nt-drop svg { color: var(--t-dim); }
+.nt.drag .nt-shot { outline: 2px solid var(--t-acc-fo); outline-offset: 2px; }
+.nt-shot img { height: clamp(230px, 45vh, 600px); max-height: none; min-height: 0; }
+.nt-th { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px; font-size: 14px; }
+.nt-th .dj-thumbs { margin: 0; }
+.nt-th .del { margin-left: auto; color: var(--t-loss); }
+
+/* Datos de la operación */
+.nt-line { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: 14px; }
+.nt-what { flex: 1; min-width: 0; padding: 0; border: none; background: none; font-family: var(--sans); font-size: 15px; line-height: 1.35; text-align: left; color: var(--t-text); cursor: pointer; }
+.nt-what small { display: block; margin-top: 2px; font-size: 13px; color: var(--t-mut); }
+.nt-can { display: none; }
+.nt-ctx { margin-bottom: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--t-line); }
+.nt-ctx[hidden] { display: none; }
+.nt-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.nt-ctx .nt-k-sp { margin-top: 16px; }
+.nt-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.nt-chip { min-height: 36px; padding: 7px 13px; box-sizing: border-box; border-radius: 18px; border: 1px solid var(--t-bd); background: transparent; font-family: var(--sans); font-size: 14px; line-height: 1.3; text-align: left; color: var(--t-soft); cursor: pointer; }
 .nt-chip:hover { border-color: var(--t-bd2); }
 .nt-chip.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
-#page-new .nt-ses-sel { display: none; margin-top: 10px; max-width: 360px; }
+#page-new .nt-ses-sel { display: none; margin-top: 10px; }
 #page-new .nt-ses-sel.show { display: block; }
-.nt-hide { display: none !important; }
-.nt-mv { font-size: 13px; color: var(--t-win2); margin-top: 10px; }
+.nt-seg { display: flex; gap: 3px; height: 50px; box-sizing: border-box; padding: 3px; border: 1px solid var(--t-bd); border-radius: 15px; background: var(--t-in); }
+.nt-seg button { flex: 1; border: none; border-radius: 12px; background: transparent; color: var(--t-mut); font-family: var(--sans); font-size: 15px; font-weight: 500; cursor: pointer; }
+.nt-seg .nt-L.on { background: var(--t-win-bg); color: var(--t-win2); box-shadow: inset 0 0 0 1px var(--t-win-bd); }
+.nt-seg .nt-S.on { background: var(--t-loss-bg); color: var(--t-loss2); box-shadow: inset 0 0 0 1px var(--t-loss-bd); }
+.nt-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.nt-mv { margin-top: 12px; font-size: 13px; color: var(--t-win2); }
 .nt-mv:empty { display: none; }
 .nt-mv.bad { color: var(--t-loss2); }
-.nt-ckl { margin-top: 14px; border: 1px solid var(--t-line2); border-radius: 14px; background: var(--t-in); overflow: hidden; }
-.nt-cat { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t-dim); padding: 12px 14px 6px; }
-.nt-cat ~ .nt-cat { border-top: 1px solid var(--t-line2); }
-#page-new .nt-ck { display: flex; align-items: center; gap: 12px; padding: 10px 14px; min-height: 44px; box-sizing: border-box; font-size: 14px; color: var(--t-text); border-top: 1px solid var(--t-line2); cursor: pointer; background: transparent; border-radius: 0; margin: 0; }
-#page-new .nt-ck:hover { background: var(--t-hover); }
-.nt-cb { width: 20px; height: 20px; flex: 0 0 20px; box-sizing: border-box; border-radius: 6px; border: 1.5px solid var(--t-bd2); display: flex; align-items: center; justify-content: center; }
-.nt-cb svg { opacity: 0; }
-.nt-ck.checked .nt-cb { background: var(--t-acc); border-color: var(--t-acc); }
-.nt-ck.checked .nt-cb svg { opacity: 1; }
-.nt-ckt { flex: 1; line-height: 1.35; }
-.nt-empty { font-size: 13px; color: var(--t-dim); margin: 12px 0 0; }
-#page-new .nt-drop { margin-top: 10px; height: 72px; padding: 0 14px; box-sizing: border-box; border: 1px dashed var(--t-bd); border-radius: 12px; background: transparent; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 13px; color: var(--t-dim); cursor: pointer; text-align: center; }
-#page-new .nt-drop:hover { border-color: var(--t-acc-fo); color: var(--t-soft); }
-#page-new .nt-drop svg { color: var(--t-faint); flex: 0 0 auto; }
-.nt-drop-m { display: none; }
-.nt-imgs:empty { display: none; }
-#page-new .nt-imgs { margin-top: 10px; }
-.nt-sum { background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 18px; padding: 22px; }
-.nt-sk { font-size: 13px; color: var(--t-mut); }
-.nt-big { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
-.nt-u { font-family: var(--num); font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
-.nt-r { font-family: var(--num); font-size: 15px; color: var(--t-mut); }
-.nt-pillrow { display: flex; align-items: center; gap: 8px; margin-top: 10px; min-height: 22px; }
-.nt-pill { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 6px; background: var(--t-chip); color: var(--t-soft); }
-.nt-pill.win { background: var(--t-win-bg); color: var(--t-win2); } .nt-pill.loss { background: var(--t-loss-bg); color: var(--t-loss2); }
-.nt-pill.off { display: none; }
-.nt-auto { font-size: 12px; color: var(--t-dim); }
-.nt-rows { margin-top: 18px; border-top: 1px solid var(--t-line); }
-.nt-row { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--t-line2); font-size: 13px; color: var(--t-mut); }
-.nt-row b { font-family: var(--num); font-weight: 500; color: var(--t-text); }
-.nt-row b.ok { color: var(--t-win2); } .nt-row b.bad { color: var(--t-loss2); }
-#page-new .nt-save { width: 100%; height: 48px; margin-top: 18px; border: none; border-radius: 12px; background: var(--t-acc); color: #fff; font-family: var(--sans); font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: none; padding: 0; }
+.nt-res { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--t-line); font-size: 14.5px; color: var(--t-mut); }
+.nt-res .rv-link { display: block; margin-top: 4px; font-size: 13px; }
+.nt-u { font-family: var(--num); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+.nt-pnl { margin-top: 14px; }
+.nt-pnl[hidden] { display: none; }
+#page-new .nt-save { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 18px; padding: 0; border: none; border-radius: 16px; background: var(--t-acc); box-shadow: none; color: #fff; font-family: var(--sans); font-size: 16px; font-weight: 600; cursor: pointer; }
 #page-new .nt-save:hover { background: var(--t-acc-h); }
-.nt-clr { display: block; width: 100%; margin-top: 8px; min-height: 36px; background: none; border: none; color: var(--t-dim); font-family: var(--sans); font-size: 13px; cursor: pointer; }
+.nt-clr { display: block; width: 100%; margin: 6px 0 -10px; min-height: 36px; background: none; border: none; color: var(--t-dim); font-family: var(--sans); font-size: 13px; cursor: pointer; }
 .nt-clr:hover { color: var(--t-text); }
-.nt-note { font-size: 12.5px; color: var(--t-dim); margin: 14px 0 0; line-height: 1.45; padding: 12px 14px; border: 1px solid var(--t-line); border-radius: 12px; }
-.nt-note b { color: var(--t-acc-tx); font-weight: 500; }
+#page-new .form-error { margin-top: 14px; font-size: 14px; color: var(--t-loss2); }
+
+/* Notas con las reglas de la estrategia al lado */
+.nt-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px 26px; }
+.nt-col { min-width: 0; }
+.nt-col > label, .nt-col > h2 { display: block; margin: 0 0 11px; font-size: 16px; font-weight: 600; color: var(--t-text); }
+.nt-rules { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
+.nt-rules:empty { display: none; }
+.nt-empty { margin: 0; font-size: 13px; line-height: 1.45; color: var(--t-dim); }
+#page-new .nt-ta { height: auto; min-height: clamp(110px, 19vh, 260px); field-sizing: content; padding: 13px 15px; border-radius: 16px; font-size: 16px; line-height: 1.55; resize: vertical; }
+#page-new .nt-guide.old .nt-ta, .nt-guide.old .nt-mid, .nt-guide.old .nt-col:not(:has(.nt-ck)) { display: none; }
+.nt-old { margin-top: 14px; }
 .nt-bar { display: none; }
-@media (max-width: 1100px) { .nt-g-op { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 768px) {
-  .nt { padding: 10px 0 0; }
-  .nt-back { display: flex; margin-bottom: 6px; }
-  .nt-cols { display: block; margin-top: 20px; }
-  .nt-right { display: none; }
-  .nt-card { padding: 18px 16px; }
-  .nt-g-op, .nt-g4 { grid-template-columns: 1fr 1fr; }
-  .nt-f-pair, .nt-f-dir { grid-column: 1 / -1; }
-  .nt-guide { grid-template-columns: 1fr; }
-  #page-new .nt-guide .nt-ta { min-height: 84px; }
-  #page-new .nt-in { font-size: 16px; }
-  #page-new .nt-ses-sel { max-width: none; }
-  .nt-drop-pc { display: none; } .nt-drop-m { display: inline; }
+  .nt { padding: 22px 0 0; }
+  .nt-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .nt-side { display: contents; }
+  .nt-line, .nt-ctx { order: -1; }
+  .nt-line { min-height: 44px; margin-bottom: 10px; }
+  .nt-can { display: block; min-height: 44px; font-size: 16px; }
+  .nt-chg { display: none; }
+  .nt-what { padding: 6px 0; text-align: right; }
+  .nt-what span::after { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 9px; border-right: 2px solid var(--t-dim); border-bottom: 2px solid var(--t-dim); transform: rotate(45deg); }
+  .nt-shots { margin-bottom: 16px; }
+  #page-new .nt-drop { height: 150px; }
+  .nt-drop-pc { display: none; }
+  .nt-shot img { height: auto; max-height: 44vh; }
+  .nt-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+  #page-new .nt-in, #page-new .nt-in.nt-mono { font-size: 16px; }
+  .nt-fields .nt-in { padding: 0 12px; }
+  .nt-chip { min-height: 44px; padding: 10px 15px; border-radius: 22px; }
+  .nt-res { margin-top: 14px; padding: 0; border: none; }
+  .nt-res .rv-link { min-height: 36px; margin: 0; font-size: 14px; }
+  .nt-u, #page-new .nt-save { display: none; }
+  .nt-notes { order: 1; margin-top: 18px; }
+  .nt-guide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  #page-new .nt-ta { min-height: 92px; }
+  .nt-clr { order: 2; margin: 14px 0 0; min-height: 44px; font-size: 14px; }
   body[data-page="new"] .content { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
-  .nt-bar { display: flex; align-items: center; gap: 14px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; padding: 12px 20px max(16px, env(safe-area-inset-bottom)); background: var(--t-bg); border-top: 1px solid var(--t-line2); }
-  .nt-bar-l { min-width: 92px; }
-  .nt-bar-u { display: block; font-family: var(--num); font-size: 20px; font-weight: 600; }
-  .nt-bar-r { display: block; font-family: var(--num); font-size: 12px; color: var(--t-mut); margin-top: 2px; }
+  .nt-bar { display: flex; align-items: center; gap: 16px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; padding: 12px 20px max(16px, env(safe-area-inset-bottom)); background: var(--t-bg); border-top: 1px solid var(--t-line2); }
+  .nt-bar-u { min-width: 64px; font-family: var(--num); font-size: 21px; font-weight: 600; }
   .nt-bar-save { flex: 1; height: 50px; border: none; border-radius: 14px; background: var(--t-acc); color: #fff; font-family: var(--sans); font-size: 16px; font-weight: 600; cursor: pointer; }
 }
 
@@ -1434,13 +1419,8 @@ body { background: var(--t-bg); }
 
 /* Resto de pantallas: aprovechan el alto y el ancho de la ventana */
 @media (min-width: 769px) {
-  .pt-svg { height: clamp(150px, 25vh, 420px); }
-  .pt-bars { height: clamp(110px, 19vh, 320px); }
-  .ct-pane { flex: 0 0 clamp(400px, 36vw, 900px); }
+  .pt-svg { height: clamp(150px, 24vh, 420px); }
 }
-@media (min-width: 1500px) {
-  .nt-g4 { grid-template-columns: repeat(6, 1fr); }
-  .nt-cols { margin-top: 16px; }
   #page-new .nt-left { gap: 12px; }
   .nt-card { padding-top: 17px; padding-bottom: 17px; }
 }
@@ -1462,6 +1442,31 @@ body { background: var(--t-bg); }
 .drm-tot { display: flex; justify-content: space-between; gap: 10px; margin: 0; font-family: var(--sans); font-size: 13px; color: var(--t-mut); }
 .drm-tot b { font-family: var(--num); font-size: 14px; font-weight: 600; }
 .dj .drm-c.sel { outline: 2px solid var(--t-acc-bd); outline-offset: 1px; }
+
+/* Buscador en las notas de todos los meses */
+.dj-q { position: relative; margin-bottom: 18px; color: var(--t-dim); }
+.dj-q > svg { position: absolute; left: 14px; top: 13px; pointer-events: none; }
+.dj-q input { display: block; width: 100%; height: 44px; box-sizing: border-box; padding: 0 44px 0 42px; border: 1px solid var(--t-line); border-radius: 14px; background: var(--t-surf); color: var(--t-text); font-family: var(--sans); font-size: 15px; }
+.dj-q input::placeholder { color: var(--t-dim); }
+.dj-q input:focus, .dj.buscando .dj-q input { outline: none; border-color: var(--t-acc-bd); }
+.dj-q button { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; border: none; background: none; color: var(--t-mut); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.dj-q button[hidden] { display: none; }
+.dj.buscando .dj-head, .dj.buscando .dj-tools, .dj.buscando .drm-cal { display: none; }
+.dj-qn { display: flex; justify-content: space-between; gap: 10px; margin: 0 4px 8px; font-size: 14px; color: var(--t-mut); }
+.dj-row.q { align-items: flex-start; padding: 12px 14px; }
+.dj-row.q .dj-row-n { font-size: 24px; }
+.dj-row.q .dj-row-n small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--t-mut); }
+.dj-ex { flex: 1; min-width: 0; font-size: 14px; line-height: 1.4; color: var(--t-soft); overflow-wrap: anywhere; }
+.dj-ex mark { padding: 1px 3px; border-radius: 4px; background: var(--t-acc-bg); color: var(--t-acc-on); }
+
+/* Feedback IA guardado con la operación */
+.ai-c { margin-top: 26px; padding: 20px 24px; border: 1px solid var(--t-line); border-radius: 18px; background: var(--t-surf); }
+.ai-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 14px; font-size: 14px; color: var(--t-mut); }
+.ai-h h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--t-text); }
+.ai-c p { margin: 8px 0 0; max-width: 88ch; font-size: 15.5px; line-height: 1.55; color: var(--t-soft); overflow-wrap: anywhere; }
+.ai-c p strong { font-weight: 600; color: var(--t-text); }
+.ai-c p.err { color: var(--t-loss2); }
+#m-ai-result .ai-c { margin-top: 0; padding: 16px 18px; }
 
 /* Lista de días (PC) */
 .dj-row { width: 100%; min-height: 68px; display: flex; align-items: center; gap: 14px; padding: 10px 16px; border: none; border-radius: 16px; background: transparent; color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
@@ -1582,6 +1587,8 @@ body { background: var(--t-bg); }
   .dj-tools { margin: 16px -20px 6px; padding: 0 20px; overflow-x: auto; }
   .dj .dr-filters { flex-wrap: nowrap; width: max-content; }
   .dj .dr-filters button { min-height: 44px; padding: 0 16px; font-size: 14px; }
+  .dj-q input { font-size: 16px; }
+  .dj-row.q { padding: 12px 0; }
   .dj .drm-cal { margin: 8px 0 4px; }
   .mobile-nav, .mobile-nav.compact { background: var(--t-surf); }
   #page-diario .cme-bn { margin-bottom: 20px; }
@@ -1608,7 +1615,7 @@ body { background: var(--t-bg); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261227-21'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261227-22'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1723,6 +1730,11 @@ body { background: var(--t-bg); }
         <div class="cme-slot"></div>
         <div class="dj none" id="dj">
           <aside class="dj-side">
+            <div class="dj-q">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg>
+              <input type="text" id="dj-q" placeholder="Buscar en tus notas" aria-label="Buscar en tus notas" autocomplete="off" enterkeyhint="search" oninput="djSearch()" onkeydown="if(event.key==='Escape')djClearQ()">
+              <button type="button" id="dj-qx" aria-label="Borrar búsqueda" onclick="djClearQ()" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+            </div>
             <header class="dj-head">
               <h1 class="dj-month" id="dj-month">Diario</h1>
               <button type="button" class="dj-ib" id="dj-calb" aria-label="Calendario de P&amp;L" title="Calendario de P&amp;L" aria-pressed="false" onclick="djToggleCal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6"/><line x1="16" y1="2.5" x2="16" y2="6"/></svg></button>
@@ -1767,107 +1779,91 @@ body { background: var(--t-bg); }
           <header class="pt-head">
             <div>
               <h1 class="pg-title">Patrones</h1>
-              <div class="rv-date" id="pat-count"></div>
             </div>
-            <div class="pt-seg" id="pat-period" role="group" aria-label="Periodo">
+            <div class="pt-per" id="pat-period" role="group" aria-label="Periodo">
               <button type="button" data-p="30d" onclick="setPatPeriod('30d')">30 días</button>
               <button type="button" data-p="3m" onclick="setPatPeriod('3m')">3 meses</button>
               <button type="button" data-p="all" onclick="setPatPeriod('all')">Todo</button>
             </div>
           </header>
-          <div class="pt-top">
-            <section class="pt-card pt-trend" id="pat-trend"></section>
-            <section class="pt-card pt-stat" id="pat-avgwin"></section>
-            <section class="pt-card pt-stat" id="pat-avgloss"></section>
+          <p class="pt-big" id="pat-big"></p>
+          <div class="pt-cols" id="pat-cols">
+            <section id="pat-errs"></section>
+            <section id="pat-exits"></section>
+            <section id="pat-disc"></section>
           </div>
-          <div class="pt-grid">
-            <section class="pt-card" id="pat-review"></section>
-            <section class="pt-card" id="pat-disc"></section>
-          </div>
+          <section class="pt-res" id="pat-res">
+            <div id="pat-stats"></div>
+            <div id="pat-trend"></div>
+          </section>
         </div>
       </div>
 
       <div id="page-new" class="page">
-        <div class="nt">
-          <button type="button" class="rvm-back nt-back" onclick="goTo('diario')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>Volver</button>
-          <h1 class="pg-title nt-title">Nueva operación</h1>
-          <p class="nt-sub">Lo esencial ahora; la revisión, después.</p>
-          <div class="nt-cols">
-            <div class="nt-left form-wrap">
+        <div class="nt" id="nt">
+          <h1 class="nt-h1" id="nt-title">Nueva operación</h1>
+          <div class="nt-grid">
+            <section class="nt-shots" aria-label="Capturas">
+              <button type="button" class="nt-drop" id="nt-drop" onclick="document.getElementById('f-images').click()"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><b>Añade la captura</b><span class="nt-drop-pc">Pégala con Ctrl+V, arrástrala aquí o haz clic</span></button>
+              <input type="file" id="f-images" accept="image/*" multiple style="display:none" onchange="handleImages(event)">
+              <div id="img-grid"></div>
+            </section>
 
-              <section class="nt-card">
-                <h2 class="nt-ch">Operación</h2>
-                <div class="nt-g nt-g-op">
-                  <div class="nt-f nt-f-pair"><label class="nt-k" for="f-pair">Par</label><input type="text" id="f-pair" class="nt-in nt-mono" placeholder="MCL1!" autocomplete="off"></div>
-                  <div class="nt-f nt-f-dir"><span class="nt-k">Dirección</span>
-                    <input type="hidden" id="f-dir" value="LONG"><input type="hidden" id="f-res" value="win">
-                    <div class="nt-seg" role="group" aria-label="Dirección"><button type="button" class="nt-L" data-dir="LONG" onclick="ntSetDir('LONG')">↑ Long</button><button type="button" class="nt-S" data-dir="SHORT" onclick="ntSetDir('SHORT')">↓ Short</button></div>
-                  </div>
-                  <div class="nt-f"><label class="nt-k" for="f-date">Fecha</label><input type="date" id="f-date" class="nt-in"></div>
-                  <div class="nt-f"><label class="nt-k" for="f-size">Contratos</label><input type="number" id="f-size" class="nt-in nt-mono" placeholder="1" step="any" inputmode="decimal" oninput="ntAutoCalc()"></div>
+            <aside class="nt-side" aria-label="Datos de la operación">
+              <div class="nt-line">
+                <button type="button" class="rv-link nt-can" onclick="ntCancel()">Cancelar</button>
+                <button type="button" class="nt-what" id="nt-what" aria-expanded="false" aria-controls="nt-ctx" title="Cambiar par, fecha, sesión o estrategia" onclick="ntCtx()"></button>
+                <button type="button" class="rv-link nt-chg" id="nt-chg" onclick="ntCtx()">Cambiar</button>
+              </div>
+              <div class="nt-ctx" id="nt-ctx" hidden>
+                <div class="nt-two">
+                  <div><label class="nt-k" for="f-pair">Par</label><input type="text" id="f-pair" class="nt-in nt-mono" placeholder="MCL1!" autocomplete="off"></div>
+                  <div><label class="nt-k" for="f-date">Fecha</label><input type="date" id="f-date" class="nt-in"></div>
                 </div>
                 <span class="nt-k nt-k-sp">Sesión</span>
                 <div class="nt-chips" id="nt-ses-chips"></div>
                 <select id="f-session" class="nt-in nt-ses-sel" aria-label="Sesión"><option value="">— Sesión —</option><optgroup label="Horario España (CET/CEST)"><option value="Apertura Frankfurt (09:00)">Apertura Frankfurt (09:00)</option><option value="London Open (10:00)">London Open (10:00)</option><option value="Sesión Europea (10:00-13:00)">Sesión Europea (10:00-13:00)</option><option value="NY Open (15:00)">NY Open (15:00)</option><option value="London/NY Overlap (15:00-19:00)">London/NY Overlap (15:00-19:00)</option><option value="London Close (19:00)">London Close (19:00)</option><option value="Sesión Americana (15:00-22:00)">Sesión Americana (15:00-22:00)</option><option value="NY Close (22:00)">NY Close (22:00)</option><option value="Sesión Asiática (01:00-09:00)">Sesión Asiática (01:00-09:00)</option></optgroup><optgroup label="General"><option value="London">London</option><option value="New York">New York</option><option value="Asian">Asian</option><option value="Pre-market">Pre-market</option></optgroup></select>
-              </section>
-
-              <section class="nt-card">
-                <div class="nt-ch"><h2>Precios</h2><span>El P&amp;L se calcula solo</span></div>
-                <div class="nt-g nt-g4">
-                  <div class="nt-f"><label class="nt-k" for="f-entry">Entrada</label><input type="number" id="f-entry" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR();ntAutoCalc()"></div>
-                  <div class="nt-f"><label class="nt-k" for="f-sl">Stop</label><input type="number" id="f-sl" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR()"></div>
-                  <div class="nt-f"><label class="nt-k" for="f-tp">Objetivo</label><input type="number" id="f-tp" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR()"></div>
-                  <div class="nt-f"><label class="nt-k" for="f-exit">Salida</label><input type="number" id="f-exit" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="ntAutoCalc()"></div>
-                  <div class="nt-f"><label class="nt-k" for="f-sl-final">Stop final <span class="nt-opt">si lo moviste</span></label><input type="number" id="f-sl-final" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR()"></div>
-                  <div class="nt-f"><label class="nt-k" for="f-pnl">P&amp;L ($) <span class="nt-opt" id="nt-pnl-tag" style="display:none">calculado</span></label><input type="number" id="f-pnl" class="nt-in nt-mono" placeholder="0.00" step="0.01" inputmode="decimal" oninput="calcRR();ntPnlManual()"></div>
-                </div>
-                <div class="nt-mv" id="nt-mv"></div>
-              </section>
-
-              <section class="nt-card">
-                <div class="nt-ch"><h2>Checklist</h2><span class="nt-num" id="nt-cl-count"></span></div>
+                <span class="nt-k nt-k-sp">Estrategia</span>
                 <div class="nt-chips" id="nt-strat-chips"></div>
                 <select id="f-strat-select" class="nt-hide" onchange="loadStratChecklist()" aria-hidden="true" tabindex="-1"><option value="">— Ninguna —</option></select>
-                <div id="f-checklist-items"></div>
-                <div id="f-checklist-score" class="nt-hide"><span id="f-cl-score">0/0</span></div>
-              </section>
-
-              <section class="nt-card">
-                <div class="nt-ch"><h2>Notas</h2><span>opcional</span></div>
-                <div class="nt-guide" id="nt-guide">
-                  <div class="nt-f"><label class="nt-k" for="f-why-in">Por qué entré</label><textarea id="f-why-in" class="nt-in nt-ta" rows="4" placeholder="Puntos de contacto, información, riesgo…"></textarea></div>
-                  <div class="nt-f"><label class="nt-k" for="f-manage">Cómo la gestioné</label><textarea id="f-manage" class="nt-in nt-ta" rows="4" placeholder="¿Aguantaste? ¿Moviste el stop?"></textarea></div>
-                  <div class="nt-f"><label class="nt-k" for="f-why-out">Por qué salí</label><textarea id="f-why-out" class="nt-in nt-ta" rows="4" placeholder="Nivel clave, safety line, cierre…"></textarea></div>
-                </div>
-                <textarea id="f-notes" class="nt-in nt-ta nt-hide" aria-label="Notas"></textarea>
-                <div class="upload-zone nt-drop" role="button" tabindex="0" onclick="document.getElementById('f-images').click()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span class="nt-drop-pc">Arrastra, pega (Ctrl+V) o haz clic para subir capturas</span><span class="nt-drop-m">Añadir capturas</span></div>
-                <input type="file" id="f-images" accept="image/*" multiple style="display:none" onchange="handleImages(event)">
-                <div class="img-grid nt-imgs" id="img-grid"></div>
-              </section>
-              <p class="form-error" id="form-error"></p>
-            </div>
-
-            <aside class="nt-right">
-              <div class="nt-sum">
-                <div class="nt-sk">Resultado</div>
-                <div class="nt-big"><span class="nt-u" id="nt-u">$0</span><span class="nt-r" id="nt-r"></span></div>
-                <div class="nt-pillrow"><span class="nt-pill" id="nt-pill"></span><span class="nt-auto" id="nt-auto"></span></div>
-                <div class="nt-rows" id="nt-rows"></div>
-                <button type="button" class="btn-primary nt-save" onclick="addTrade()">Guardar operación</button>
-                <button type="button" class="nt-clr" onclick="resetForm()">Limpiar</button>
               </div>
-              <p class="nt-note">La valoración, los errores y la lección los añades después en <b>Revisar</b>.</p>
+              <input type="hidden" id="f-dir" value="LONG"><input type="hidden" id="f-res" value="win">
+              <div class="nt-seg" role="group" aria-label="Dirección"><button type="button" class="nt-L" data-dir="LONG" onclick="ntSetDir('LONG')">Long</button><button type="button" class="nt-S" data-dir="SHORT" onclick="ntSetDir('SHORT')">Short</button></div>
+              <div class="nt-fields">
+                <div><label class="nt-k" for="f-size">Contratos</label><input type="number" id="f-size" class="nt-in nt-mono" placeholder="1" step="any" inputmode="decimal" oninput="ntAutoCalc()"></div>
+                <div><label class="nt-k" for="f-entry">Entrada</label><input type="number" id="f-entry" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR();ntAutoCalc()"></div>
+                <div><label class="nt-k" for="f-sl">Stop</label><input type="number" id="f-sl" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR()"></div>
+                <div><label class="nt-k" for="f-tp">Objetivo</label><input type="number" id="f-tp" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR()"></div>
+                <div><label class="nt-k" for="f-exit">Salida</label><input type="number" id="f-exit" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="ntAutoCalc()"></div>
+                <div><label class="nt-k" for="f-sl-final">Stop final</label><input type="number" id="f-sl-final" class="nt-in nt-mono" placeholder="Opcional" step="any" inputmode="decimal" oninput="calcRR()"></div>
+              </div>
+              <div class="nt-mv" id="nt-mv"></div>
+              <div class="nt-res"><div><span id="nt-rk">Resultado</span><button type="button" class="rv-link" id="nt-pm" onclick="ntPnlMode()">Poner a mano</button></div><span class="nt-u" id="nt-u">—</span></div>
+              <div class="nt-pnl" id="nt-pnl" hidden><label class="nt-k" for="f-pnl">P&amp;L en dólares</label><input type="number" id="f-pnl" class="nt-in nt-mono" placeholder="0.00" step="0.01" inputmode="decimal" oninput="calcRR();ntPnlManual()"></div>
+              <p class="form-error" id="form-error" role="alert"></p>
+              <button type="button" class="btn-primary nt-save" onclick="addTrade()">Guardar operación</button>
+              <button type="button" class="nt-clr" id="nt-clr" onclick="ntClear()">Limpiar</button>
             </aside>
+
+            <section class="nt-notes" id="nt-notes" aria-label="Notas">
+              <div class="nt-guide" id="nt-guide">
+                <div class="nt-col"><label for="f-why-in">Por qué entré</label><div class="nt-rules" id="nt-rules-in"></div><textarea id="f-why-in" class="nt-in nt-ta" placeholder="Puntos de contacto, información, riesgo…"></textarea></div>
+                <div class="nt-col nt-mid"><label for="f-manage">Cómo la gestioné</label><textarea id="f-manage" class="nt-in nt-ta" placeholder="¿Aguantaste? ¿Moviste el stop?"></textarea></div>
+                <div class="nt-col"><label for="f-why-out">Por qué salí</label><div class="nt-rules" id="nt-rules-out"></div><textarea id="f-why-out" class="nt-in nt-ta" placeholder="Nivel clave, safety line, cierre…"></textarea></div>
+              </div>
+              <div class="nt-col nt-old nt-hide" id="nt-old"><label for="f-notes">Notas</label><textarea id="f-notes" class="nt-in nt-ta"></textarea></div>
+            </section>
           </div>
         </div>
 
         <div class="nt-bar">
-          <div class="nt-bar-l"><span class="nt-bar-u" id="nt-bar-u">$0</span><span class="nt-bar-r" id="nt-bar-r"></span></div>
+          <span class="nt-bar-u" id="nt-bar-u">—</span>
           <button type="button" class="nt-bar-save" onclick="addTrade()">Guardar</button>
         </div>
 
         <!-- Elementos heredados (ocultos) que aún usa la lógica existente -->
         <div hidden aria-hidden="true">
+          <div id="f-checklist-score"><span id="f-cl-score">0/0</span></div>
           <div id="dr-timeline"><span id="dr-tl-entry"></span><span id="dr-tl-sl-init"></span><span id="dr-tl-sl-final"></span><span id="dr-tl-tp"></span></div>
           <div id="dr-bar-section"><span id="dr-bar-label-final"></span><div id="dr-bar-fill"></div></div>
           <div id="dr-stats"><span id="risk-val">—</span><span id="dr-stats-final"><b id="risk-final-val">—</b></span><span id="risk-red-val">—</span><b id="risk-moved-val"></b><span id="rr-val">—</span></div>
@@ -1913,7 +1909,7 @@ body { background: var(--t-bg); }
         <button type="button" class="dmx-x" aria-label="Cerrar" onclick="closeModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
       </div>
       <div class="dtx-in" id="dtx-in"></div>
-      <div class="dtx-in"><div id="m-ai-result" class="dtx-ai" style="display:none"></div></div>
+      <div class="dtx-in"><div id="m-ai-result" class="dtx-ai"></div></div>
     </div>
     <div class="dtx-f">
       <button type="button" class="dtx-aib" id="m-ai-btn" onclick="requestAIFeedback()">Feedback IA</button>
@@ -2566,20 +2562,39 @@ Otras reglas: un solo intento por trendline; vigilar rollovers en futuros (MCL1,
 
 Contexto de este trader: opera MCL1! (futuros de crudo ligero) en sesión americana principalmente.`;
 
-async function requestAIFeedback() {
-  const t = trades.find(x => x.id === currentModalId);
+// El último feedback se guarda en la operación: aiFeedback = { text, date }
+const AI = { busy: null, err: null };
+function aiHtml(t) {
+  const f = t.aiFeedback, busy = AI.busy === t.id, err = AI.err && AI.err.id === t.id ? AI.err.msg : '';
+  if (!f && !busy && !err) return '';
+  const ask = l => `<button type="button" class="rv-link" onclick="aiAsk(${t.id})">${l}</button>`;
+  const txt = f ? escHtml(f.text).replace(/^#+\s*(.+)$/gm, '**$1**').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>') : '';
+  return `<div class="ai-c"><div class="ai-h"><h3>Feedback IA</h3><span>${busy ? 'Generando…' : f ? `Guardado el ${ctDate(f.date)}. ${ask('Pedir otro')}` : ask('Reintentar')}</span></div>
+    ${err ? `<p class="err">No se ha podido generar: ${escHtml(err)}</p>` : ''}${txt ? `<p>${txt}</p>` : busy ? '<p>Leyendo la operación. Suele tardar unos segundos.</p>' : ''}</div>`;
+}
+// Repinta el feedback donde se esté viendo esa operación (Diario y ventana de detalle)
+function aiPaint(id) {
+  const t = trades.find(x => x.id === id); if (!t) return;
+  document.querySelectorAll(`[data-ai="${id}"]`).forEach(el => { el.innerHTML = aiHtml(t); });
+  document.querySelectorAll(`[data-aib="${id}"]`).forEach(b => { b.hidden = !!(t.aiFeedback || AI.busy === id || (AI.err && AI.err.id === id)); });
+  const btn = document.getElementById('m-ai-btn');
+  if (btn && currentModalId === id) { btn.disabled = AI.busy === id; btn.innerHTML = ICO_STAR + (AI.busy === id ? ' Analizando…' : t.aiFeedback ? ' Pedir otro' : ' Feedback IA'); }
+}
+function requestAIFeedback() {
+  if (currentModalId == null) return;
+  aiAsk(currentModalId);
+  const b = document.querySelector('#detail-modal .dtx-body'); if (b) b.scrollTop = b.scrollHeight;
+}
+async function aiAsk(id) {
+  const t = trades.find(x => x.id === id);
   if (!t) return;
+  if (AI.busy !== null) { if (AI.busy !== id) showToast('Espera a que termine el feedback anterior'); return; }
   const apiKey = localStorage.getItem('geminiApiKey');
-  const resultEl = document.getElementById('m-ai-result');
   if (!apiKey) {
-    showToast('⚠️ Configura tu clave de API en Ajustes');
+    showToast('⚠️ Pon tu clave de API en Cuenta → Asistente IA');
     return;
   }
-  const btn = document.getElementById('m-ai-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1 C13.2 5.8 14.8 8.8 18.2 10.5 C21 11.8 23 12 23 12 C23 12 21 12.2 18.2 13.5 C14.8 15.2 13.2 18.2 12 23 C10.8 18.2 9.2 15.2 5.8 13.5 C3 12.2 1 12 1 12 C1 12 3 11.8 5.8 10.5 C9.2 8.8 10.8 5.8 12 1Z"/></svg> Analizando...';
-  resultEl.style.display = 'block';
-  resultEl.innerHTML = '<div class="modal-ai-loading">Generando feedback de la operación…</div>';
+  AI.busy = id; AI.err = null; aiPaint(id);
 
   const promptText = `Eres un coach de trading especializado en price action y trendlines, con experiencia específica en adaptar estrategias de swing trading (4H) a timeframes intraday (30min). El trader que evalúas usa la metodología de Tori Trades pero en 30 minutos, no en 4H como en el diseño original.
 
@@ -2612,20 +2627,19 @@ ${buildTradeSummaryForAI(t)}`;
     });
     const data = await res.json();
     if (data.error) throw new Error(data.error.message || 'Error desconocido de la API');
-    let text = data.choices?.[0]?.message?.content?.trim() || '(Sin respuesta)';
+    let text = data.choices?.[0]?.message?.content || '';
     text = text.replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<\/?think>/gi, '').trim();
-    const html = text
-      .replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n/g, '<br>');
-    resultEl.innerHTML = `<div class="tv-ai-feedback"><div class="hd"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 C13.2 5.8 14.8 8.8 18.2 10.5 C21 11.8 23 12 23 12 C23 12 21 12.2 18.2 13.5 C14.8 15.2 13.2 18.2 12 23 C10.8 18.2 9.2 15.2 5.8 13.5 C3 12.2 1 12 1 12 C1 12 3 11.8 5.8 10.5 C9.2 8.8 10.8 5.8 12 1Z"/></svg>Análisis IA</div>${html}</div>`;
+    if (!text) throw new Error('la IA no ha respondido');
+    const aiFeedback = { text, date: fmtDate(new Date()) };
+    const now = trades.find(x => x.id === id); if (now) now.aiFeedback = aiFeedback;
+    updateDoc(doc(db, 'trades', String(id)), { aiFeedback }).catch(e => { console.error(e); showToast('❌ El feedback no se ha podido guardar'); });
   } catch (err) {
-    resultEl.innerHTML = `<div class="modal-ai-error">❌ ${err.message}</div>`;
+    AI.err = { id, msg: err.message };
   } finally {
-    btn.disabled = false;
-    btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1 C13.2 5.8 14.8 8.8 18.2 10.5 C21 11.8 23 12 23 12 C23 12 21 12.2 18.2 13.5 C14.8 15.2 13.2 18.2 12 23 C10.8 18.2 9.2 15.2 5.8 13.5 C3 12.2 1 12 1 12 C1 12 3 11.8 5.8 10.5 C9.2 8.8 10.8 5.8 12 1Z"/></svg> Feedback IA';
+    AI.busy = null; aiPaint(id);
   }
 }
+window.aiAsk = aiAsk;
 
 // ── Form ──
 function calcRR() {
@@ -2713,18 +2727,26 @@ async function compressImage(file) {
 async function addImageFile(f) {
   if (!f || !f.type || !f.type.startsWith('image/')) return;
   pendingImages.push(await compressImage(f));
+  ntImg = pendingImages.length - 1;
   renderImgGrid();
 }
 function handleImages(e) {
   Array.from(e.target.files).forEach(addImageFile);
+  e.target.value = ''; // permite volver a elegir la misma tras quitarla
 }
 
 function renderImgGrid() {
   const grid = document.getElementById('img-grid');
-  grid.innerHTML = pendingImages.map((src, i) =>
-    `<div class="img-thumb-wrap"><img src="${src}" class="img-thumb"><button class="img-remove" onclick="removeImg(${i})">✕</button></div>`
-  ).join('');
+  const n = pendingImages.length;
+  if (ntImg >= n) ntImg = Math.max(0, n - 1);
+  document.getElementById('nt-drop').hidden = n > 0;
+  grid.innerHTML = !n ? '' : `<button type="button" class="dj-shot nt-shot" onclick="ntZoom()" aria-label="Ampliar captura"><img src="${escHtml(pendingImages[ntImg])}" alt="Captura de la operación"></button>
+    <div class="nt-th">${n > 1 ? `<div class="dj-thumbs">${pendingImages.map((src, i) => `<button type="button" class="${i === ntImg ? 'on' : ''}" onclick="ntShow(${i})" aria-label="Ver captura ${i + 1}"><img src="${escHtml(src)}" alt=""></button>`).join('')}</div>` : ''}<button type="button" class="rv-link" onclick="document.getElementById('f-images').click()">Añadir otra</button><button type="button" class="rv-link del" onclick="removeImg(${ntImg})">Quitar${n > 1 ? ' esta' : ''}</button></div>`;
 }
+let ntImg = 0; // captura que se ve en grande en Nueva operación
+function ntShow(i) { ntImg = i; renderImgGrid(); }
+function ntZoom() { if (pendingImages[ntImg]) openLightbox(pendingImages[ntImg]); }
+window.ntShow = ntShow; window.ntZoom = ntZoom;
 
 function removeImg(i) { pendingImages.splice(i,1); renderImgGrid(); }
 
@@ -2736,13 +2758,13 @@ function ntFillNotes(t) {
   const old = !!(t && t.notes && !t.guide);
   const free = document.getElementById('f-notes');
   free.value = old ? t.notes : '';
-  free.classList.toggle('nt-hide', !old);
-  document.getElementById('nt-guide').classList.toggle('nt-hide', old);
+  document.getElementById('nt-old').classList.toggle('nt-hide', !old);
+  document.getElementById('nt-guide').classList.toggle('old', old);
   NT_GUIDE.forEach(([k, id]) => { document.getElementById(id).value = (t && t.guide && t.guide[k]) || ''; });
 }
 function ntReadNotes() {
   const free = document.getElementById('f-notes');
-  if (!free.classList.contains('nt-hide')) return { notes: free.value.trim(), guide: null };
+  if (document.getElementById('nt-guide').classList.contains('old')) return { notes: free.value.trim(), guide: null };
   const guide = {};
   NT_GUIDE.forEach(([k, id]) => { guide[k] = document.getElementById(id).value.trim(); });
   const filled = NT_GUIDE.filter(([k]) => guide[k]);
@@ -2756,10 +2778,9 @@ function notesHtml(t) {
 async function addTrade() {
   const pair = document.getElementById('f-pair').value.trim();
   const pnl = parseFloat(document.getElementById('f-pnl').value);
-  const errEl = document.getElementById('form-error');
-  errEl.style.display = 'none';
-  if (!pair) { errEl.textContent = 'Introduce el par o activo.'; errEl.style.display='block'; return; }
-  if (isNaN(pnl)) { errEl.textContent = 'Introduce el P&L.'; errEl.style.display='block'; return; }
+  document.getElementById('form-error').style.display = 'none';
+  if (!pair) { ntCtx(true); ntError('Falta el par o activo.'); return; }
+  if (isNaN(pnl)) { ntError('Falta el resultado: rellena entrada y salida, o ponlo a mano.'); return; }
 
   const entry = parseFloat(document.getElementById('f-entry').value) || null;
   const sl = parseFloat(document.getElementById('f-sl').value) || null;
@@ -2787,21 +2808,16 @@ async function addTrade() {
   };
   const approxBytes = new Blob([JSON.stringify(trade)]).size;
   if (approxBytes > 1000000) {
-    errEl.textContent = 'Las capturas ocupan demasiado (' + (approxBytes / 1048576).toFixed(1) + ' MB, el máximo es 1 MB). Quita alguna antes de guardar.';
-    errEl.style.display = 'block';
+    ntError('Las capturas ocupan demasiado (' + (approxBytes / 1048576).toFixed(1) + ' MB, el máximo es 1 MB). Quita alguna antes de guardar.');
     return;
   }
   if (editingTradeId) {
     // Keep same id, preserve reviewed state from the existing trade
     trade.id = editingTradeId;
     const existing = trades.find(x => x.id === editingTradeId);
-    if (existing) { trade.reviewed = existing.reviewed ?? false; trade.rating = existing.rating || 0; trade.mistakes = existing.mistakes || []; if (existing.lesson) trade.lesson = existing.lesson; }
+    if (existing) { trade.reviewed = existing.reviewed ?? false; trade.rating = existing.rating || 0; trade.mistakes = existing.mistakes || []; if (existing.lesson) trade.lesson = existing.lesson; if (existing.aiFeedback) trade.aiFeedback = existing.aiFeedback; }
     await saveTrade(trade);
     editingTradeId = null;
-    const banner = document.getElementById('edit-banner');
-    if (banner) banner.style.display = 'none';
-    const saveBtn = document.querySelector('#page-new .btn-primary');
-    if (saveBtn) saveBtn.textContent = 'Guardar operación';
     resetForm();
     showToast('✅ Operación actualizada');
   } else {
@@ -2819,14 +2835,12 @@ async function addTrade() {
 
 function resetForm() {
   ['f-pair','f-pnl','f-entry','f-exit','f-sl','f-sl-final','f-tp','f-size'].forEach(id => { const el=document.getElementById(id); if(el){ el.value=''; el.classList.remove('nt-filled','nt-computed'); } });
-  const pnlTag=document.getElementById('nt-pnl-tag'); if(pnlTag) pnlTag.style.display='none';
+  ntPnlIsAuto = true; ntCtx(false);
   ntFillNotes(null);
   document.getElementById('f-res').value = 'win';
   document.getElementById('f-dir').value = 'LONG';
   document.getElementById('f-session').value = '';
   document.getElementById('f-date').valueAsDate = new Date();
-  document.getElementById('img-grid').innerHTML = '';
-  document.getElementById('f-images').value = '';
   document.getElementById('form-error').style.display = 'none';
   document.getElementById('rr-val').textContent = '—';
   document.getElementById('risk-val').textContent = '—';
@@ -2834,9 +2848,9 @@ function resetForm() {
   document.getElementById('dr-timeline').style.display = 'none';
   document.getElementById('dr-bar-section').style.display = 'none';
   document.getElementById('dr-stats').style.display = 'none';
-  pendingImages = [];
+  pendingImages = []; ntImg = 0; renderImgGrid();
   document.getElementById('f-strat-select').value = '';
-  document.getElementById('f-checklist-items').innerHTML = '';
+  document.getElementById('nt-rules-in').innerHTML = ''; document.getElementById('nt-rules-out').innerHTML = '';
   document.getElementById('f-checklist-score').style.display = 'none';
   resetRatingMistakes();
   if(typeof resetRatingSuggestion==='function') resetRatingSuggestion();
@@ -3208,42 +3222,32 @@ function populateStratSelect() {
 }
 
 // Also update selector in edit modal if open
+// Al editar, las reglas son las que se guardaron con la operación: cambiar la estrategia después no descoloca las marcas
+function ntRulesOf(id) {
+  const strat = strategies.find(s => s.id == id), rules = (strat && strat.rules) || [];
+  const t = editingTradeId && trades.find(x => x.id === editingTradeId), c = t && t.checklist;
+  if (c && c.stratId == id && Array.isArray(c.items) && c.items.length) return c.items.map(i => {
+    const text = i.rule || i.text || '', same = rules.find(r => ruleText(r) === text);
+    return { text, category: i.category || (same ? ruleCategory(same) : 'Entry Criteria') };
+  });
+  return rules.map(r => ({ text: ruleText(r), category: ruleCategory(r) }));
+}
 function loadStratChecklist() {
   const id = document.getElementById('f-strat-select').value;
-  const container = document.getElementById('f-checklist-items');
-  const scoreEl = document.getElementById('f-checklist-score');
-  if (!id) { container.innerHTML = ''; scoreEl.style.display = 'none'; if (typeof ntRefresh === 'function') ntRefresh(); return; }
-  const strat = strategies.find(s => s.id == id);
-  if (!strat || !strat.rules || !strat.rules.length) {
-    container.innerHTML = '<p class="nt-empty">Esta estrategia no tiene reglas. Añádelas en Cuenta → Estrategias.</p>';
-    scoreEl.style.display = 'none'; if (typeof ntRefresh === 'function') ntRefresh(); return;
-  }
-  const cats = [['Market Context', 'Contexto'], ['Entry Criteria', 'Entrada'], ['Exit Criteria', 'Salida']];
-  container.innerHTML = '<div class="nt-ckl">' + cats.map(([cat, name]) => {
-    const items = strat.rules.map((r, i) => ({ r, i })).filter(x => ruleCategory(x.r) === cat);
-    if (!items.length) return '';
-    return `<div class="nt-cat">${name}</div>` + items.map(x => `
-      <div class="checklist-item nt-ck" id="cli-${x.i}" role="checkbox" aria-checked="false" tabindex="0" onclick="toggleCheck(${x.i})" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();toggleCheck(${x.i})}">
-        <input type="checkbox" id="cl-${x.i}" class="nt-hide" tabindex="-1" aria-hidden="true">
-        <span class="nt-cb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"/></svg></span>
-        <span class="nt-ckt">${escHtml(ruleText(x.r))}</span>
-      </div>`).join('');
-  }).join('') + '</div>';
-  scoreEl.style.display = 'block';
+  const rules = id ? ntRulesOf(id) : [];
+  const chips = out => rules.map((r, i) => (r.category === 'Exit Criteria') !== out ? '' : `<button type="button" class="nt-chip nt-ck" id="cli-${i}" role="checkbox" aria-checked="false" title="${escHtml(r.text)}" onclick="toggleCheck(${i})">${escHtml(reglaCorta(r.text))}</button>`).join('');
+  document.getElementById('nt-rules-in').innerHTML = id && !rules.length ? '<p class="nt-empty">Esta estrategia no tiene reglas. Añádelas en Cuenta → Estrategias.</p>' : chips(false);
+  document.getElementById('nt-rules-out').innerHTML = chips(true);
+  document.getElementById('f-checklist-score').style.display = rules.length ? 'block' : 'none';
   updateChecklistScore();
 }
-
-function toggleCheck(i) {
-  const cb = document.getElementById('cl-' + i);
-  cb.checked = !cb.checked;
-  document.getElementById('cli-' + i).classList.toggle('checked', cb.checked);
-  updateChecklistScore();
-}
+function ntIsOn(i) { const b = document.getElementById('cli-' + i); return !!b && b.getAttribute('aria-checked') === 'true'; }
+function ntSetCheck(i, on) { const b = document.getElementById('cli-' + i); if (b) { b.setAttribute('aria-checked', on); b.classList.toggle('on', on); } }
+function toggleCheck(i) { ntSetCheck(i, !ntIsOn(i)); updateChecklistScore(); updateOpSummary(); }
 
 function updateChecklistScore() {
-  const checks = document.querySelectorAll('#f-checklist-items input[type=checkbox]');
-  const done = Array.from(checks).filter(c => c.checked).length;
-  document.getElementById('f-cl-score').textContent = done + '/' + checks.length;
+  const cks = document.querySelectorAll('#nt-notes .nt-ck');
+  document.getElementById('f-cl-score').textContent = Array.from(cks).filter(c => c.classList.contains('on')).length + '/' + cks.length;
   if (typeof ntRefresh === 'function') ntRefresh();
 }
 
@@ -3252,8 +3256,7 @@ function getChecklistState() {
   if (!id) return null;
   const strat = strategies.find(s => s.id == id);
   if (!strat) return null;
-  const checks = document.querySelectorAll('#f-checklist-items input[type=checkbox]');
-  return { stratId: id, stratName: strat.name, items: strat.rules.map((r, i) => ({ rule: ruleText(r), category: ruleCategory(r), checked: !!(document.getElementById('cl-' + i) || {}).checked })) };
+  return { stratId: id, stratName: strat.name, items: ntRulesOf(id).map((r, i) => ({ rule: r.text, category: r.category, checked: ntIsOn(i) })) };
 }
 
 function toggleKeyEditor(which) {
@@ -3321,6 +3324,8 @@ function smxFlush() {
   document.querySelectorAll('#sm-rules-list .smx-add').forEach(i => { const v = i.value.trim(); if (v) tempRules.push({ text: v, category: i.dataset.cat }); i.value = ''; });
 }
 
+// "Que el precio haya cruzado la SL" → "Ha cruzado la SL"
+function reglaCorta(x) { const v = String(x || '').replace(/^que (el precio )?(haya|ha) /i, 'ha '); return v.charAt(0).toUpperCase() + v.slice(1); }
 function ruleText(r) { return typeof r === 'string' ? r : r.text; }
 function ruleCategory(r) { return typeof r === 'string' ? 'Entry Criteria' : (r.category || 'Entry Criteria'); }
 
@@ -3425,13 +3430,18 @@ async function importData(e) {
 }
 
 // ── Drag & drop images ──
-const uploadZone = document.querySelector('.upload-zone');
-uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.style.borderColor = 'var(--accent)'; });
-uploadZone.addEventListener('dragleave', () => { uploadZone.style.borderColor = ''; });
-uploadZone.addEventListener('drop', e => {
-  e.preventDefault(); uploadZone.style.borderColor = '';
-  Array.from(e.dataTransfer.files).forEach(addImageFile);
-});
+// Vale soltarlas en cualquier parte de Nueva operación
+(function () {
+  const pn = document.getElementById('page-new'), box = document.getElementById('nt');
+  const files = e => e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files');
+  pn.addEventListener('dragover', e => { if (files(e)) { e.preventDefault(); box.classList.add('drag'); } });
+  pn.addEventListener('dragleave', e => { if (!pn.contains(e.relatedTarget)) box.classList.remove('drag'); });
+  pn.addEventListener('drop', e => {
+    if (!files(e)) return;
+    e.preventDefault(); box.classList.remove('drag');
+    Array.from(e.dataTransfer.files).forEach(addImageFile);
+  });
+})();
 
 // ── Init ──
 setLoading(true);
@@ -3476,7 +3486,7 @@ function editTrade(id) {
     document.getElementById('f-pair').value = t.pair || '';
     document.getElementById('f-dir').value = t.dir || 'LONG';
     document.getElementById('f-res').value = t.result || 'win';
-    document.getElementById('f-pnl').value = t.pnl || '';
+    document.getElementById('f-pnl').value = t.pnl ?? '';
     document.getElementById('f-date').value = t.date || '';
     document.getElementById('f-entry').value = t.entry || '';
     document.getElementById('f-exit').value = t.exit || '';
@@ -3497,45 +3507,22 @@ function editTrade(id) {
       const sel = document.getElementById('f-strat-select');
       sel.value = t.checklist.stratId;
       loadStratChecklist();
-      // Restore checked state
-      setTimeout(() => {
-        if (t.checklist.items) {
-          t.checklist.items.forEach((item, i) => {
-            const cb = document.getElementById('cl-' + i);
-            const cli = document.getElementById('cli-' + i);
-            if (cb && item.checked) {
-              cb.checked = true;
-              if (cli) cli.classList.add('checked');
-            }
-          });
-          updateChecklistScore();
-        }
-      }, 100);
-    }
+      (t.checklist.items || []).forEach((item, i) => { if (item.checked) ntSetCheck(i, true); });
+      updateChecklistScore();
+    } else { document.getElementById('f-strat-select').value = ''; loadStratChecklist(); }
 
     // Load images
-    pendingImages = t.images ? [...t.images] : [];
+    pendingImages = t.images ? [...t.images] : []; ntImg = 0;
     renderImgGrid();
+
+    // Si el P&L guardado no es el que sale de los precios (comisiones…), se respeta como puesto a mano
+    const calc = ntCalcPnl();
+    ntPnlIsAuto = calc !== null && Math.abs(calc - t.pnl) < 0.01;
+    document.getElementById('f-pnl').classList.toggle('nt-computed', ntPnlIsAuto);
+    ntCtx(false);
 
     // Update RR
     calcRR();
-
-    // Change button text to "Actualizar"
-    const saveBtn = document.querySelector('#page-new .btn-primary');
-    if (saveBtn) saveBtn.textContent = 'Actualizar operación';
-
-    // Show editing banner
-    let banner = document.getElementById('edit-banner');
-    if (!banner) {
-      banner = document.createElement('div');
-      banner.id = 'edit-banner';
-      banner.style.cssText = 'background:var(--amber-bg);border:1px solid var(--amber);border-radius:var(--radius);padding:8px 14px;font-family:var(--mono);font-size:11px;color:var(--amber);margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;';
-      banner.innerHTML = '✏️ Editando operación existente <button onclick="cancelEdit()" style="background:transparent;border:none;cursor:pointer;color:var(--amber);font-size:12px;">Cancelar</button>';
-      const formWrap = document.querySelector('#page-new .form-wrap');
-      if (formWrap) formWrap.prepend(banner);
-    } else {
-      banner.style.display = 'flex';
-    }
   }, 150);
 }
 
@@ -3546,10 +3533,6 @@ function editTradeFromModal() {
 function cancelEdit() {
   editingTradeId = null;
   resetForm();
-  const banner = document.getElementById('edit-banner');
-  if (banner) banner.style.display = 'none';
-  const saveBtn = document.querySelector('#page-new .btn-primary');
-  if (saveBtn) saveBtn.textContent = 'Guardar operación';
 }
 
 // ── Payouts ──
@@ -3803,8 +3786,8 @@ const C_LONG = 'var(--t-win2)', C_SHORT = 'var(--t-loss2)';
 
 let weeklyFocus = null;            // { mistake, setAt } en config/weeklyFocus
 const RV = { sel: null, draftFor: null, draft: null, mobile: false, focusPick: false };
-let patPeriod = '3m';
-let cuentaTab = 'payouts';
+let patPeriod = null; // null: aún no lo ha elegido; se abre donde haya datos
+let cuentaTab = 'ajustes';
 
 // ── Utilidades ──
 function num(v) { const n = parseFloat(v); return isNaN(n) ? null : n; }
@@ -4050,9 +4033,9 @@ window.rvSelect = rvSelect; window.rvToggleCheck = rvToggleCheck; window.rvToggl
 window.rvRate = rvRate; window.rvLesson = rvLesson; window.rvSkip = rvSkip; window.rvSave = rvSave;
 
 // ── Diario visual: lista por días, operación abierta y revisión al lado ──
-const DJ = { sel: null, img: 0, init: false, cal: localStorage.getItem('diarioCal') === '1' };
+const DJ = { sel: null, img: 0, q: '', qPick: false, init: false, cal: localStorage.getItem('diarioCal') === '1' };
 const djMQ = window.matchMedia('(max-width: 768px)');
-djMQ.addEventListener('change', () => { const p = document.body.getAttribute('data-page'); if (p === 'diario') renderTrades(); else if (p === 'revisar') renderRevisar(); });
+djMQ.addEventListener('change', () => { const p = document.body.getAttribute('data-page'); if (p === 'diario') renderTrades(); else if (p === 'revisar') renderRevisar(); else if (p === 'cuenta') renderCuenta(true); });
 const DJ_OK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"></polyline></svg>';
 
 function setFilter(f) { currentFilter = f; renderTrades(); }
@@ -4063,9 +4046,10 @@ function djToggleCal() {
   renderTrades();
 }
 function djImgs(t) { return Array.isArray(t.images) ? t.images.filter(Boolean) : []; }
-function djShow(t) { DJ.sel = t.id; DJ.img = 0; calDate = new Date(t.date + 'T12:00:00'); calDate.setDate(1); }
+function djShow(t) { djSetQ(''); DJ.sel = t.id; DJ.img = 0; calDate = new Date(t.date + 'T12:00:00'); calDate.setDate(1); }
 function djLast() { const t = trades.filter(x => x.date).sort(byNewest)[0]; if (!t) return; currentFilter = 'all'; djShow(t); renderCalendar(); renderTrades(); }
 function djSelect(id) {
+  if (DJ.q) DJ.qPick = true;
   DJ.sel = id; DJ.img = 0; renderTrades();
   const c = document.querySelector('.content'); if (c) c.scrollTop = 0;
   const r = document.getElementById('dj-rev'); if (r) r.scrollTop = 0;
@@ -4083,7 +4067,6 @@ function djDay(ds) {
 function djImg(i) { DJ.img = i; if (document.body.getAttribute('data-page') === 'revisar') { renderRevisar(); return; } const t = trades.find(x => x.id === DJ.sel); if (t) renderDjMain(t); }
 function djZoom(id, i) { const t = trades.find(x => x.id === id); const src = t && djImgs(t)[i]; if (src) openLightbox(src); }
 function djReview(id) { goTo('revisar'); rvmOpen(id); }
-function djAI(id) { viewTrade(id); requestAIFeedback(); const b = document.querySelector('#detail-modal .dtx-body'); if (b) b.scrollTop = b.scrollHeight; }
 function djSave() { RV.sel = DJ.sel; rvSave(); }
 async function djUnreview() {
   const t = trades.find(x => x.id === DJ.sel); if (!t) return;
@@ -4091,7 +4074,61 @@ async function djUnreview() {
   try { await updateDoc(doc(db, 'trades', String(t.id)), { reviewed: false }); } catch (e) { console.error(e); showToast('❌ Error al guardar'); }
 }
 window.djToggleCal = djToggleCal; window.djLast = djLast; window.djSelect = djSelect; window.djDay = djDay; window.djImg = djImg; window.djZoom = djZoom;
-window.djReview = djReview; window.djAI = djAI; window.djSave = djSave; window.djUnreview = djUnreview;
+window.djReview = djReview; window.djSave = djSave; window.djUnreview = djUnreview;
+
+// ── Buscador: notas, lección y errores de todos los meses ──
+function djSetQ(v) {
+  DJ.q = v; if (!v) DJ.qPick = false;
+  const i = document.getElementById('dj-q'); if (i && !v) i.value = '';
+}
+function djSearch() {
+  const was = DJ.q;
+  DJ.q = document.getElementById('dj-q').value.trim();
+  if (!was !== !DJ.q) { renderTrades(); return; }
+  if (DJ.q) djRenderQ();
+}
+// Al borrar: si abriste un resultado, te quedas en su mes; si no, vuelves a donde estabas
+function djClearQ() {
+  const t = DJ.qPick && trades.find(x => x.id === DJ.sel);
+  if (t && t.date) { currentFilter = 'all'; djShow(t); renderCalendar(); } else djSetQ('');
+  renderTrades();
+  if (!djMQ.matches) document.getElementById('dj-q').focus();
+}
+window.djSearch = djSearch; window.djClearQ = djClearQ;
+// Sin tildes ni mayúsculas, conservando la longitud para poder resaltar en el texto original
+function djFold(s) { return s.replace(/[\s\S]/g, c => c.normalize('NFD').charAt(0).toLowerCase().charAt(0)); }
+function djHit(t, phrase, words) {
+  const g = t.guide;
+  const parts = [g ? NT_GUIDE.map(([k]) => g[k]).filter(Boolean).join(' ') : t.notes, t.lesson && 'Lección: ' + t.lesson, (t.mistakes || []).length && 'Errores: ' + t.mistakes.join(', ')]
+    .filter(Boolean).map(x => String(x).replace(/\s/g, ' ').trim());
+  const fold = parts.map(djFold);
+  let i = fold.findIndex(f => f.includes(phrase)), terms = [phrase];
+  if (i < 0) {
+    if (words.length < 2 || !words.every(w => fold.some(f => f.includes(w)))) return null;
+    terms = words; i = fold.findIndex(f => f.includes(words[0]));
+  }
+  const txt = parts[i], f = fold[i], at = f.indexOf(terms[0]);
+  let a = Math.max(0, at - 34); if (a) { const sp = f.indexOf(' ', a); if (sp > 0 && sp < at) a = sp + 1; }
+  let b = Math.min(txt.length, at + terms[0].length + 52); if (b < txt.length) { const sp = f.lastIndexOf(' ', b); if (sp > at + terms[0].length) b = sp; }
+  let out = a ? '… ' : '';
+  for (let p = a; p < b;) {
+    const w = terms.filter(x => f.startsWith(x, p)).sort((x, y) => y.length - x.length)[0];
+    if (w) { out += `<mark>${escHtml(txt.slice(p, p + w.length))}</mark>`; p += w.length; } else { out += escHtml(txt[p]); p++; }
+  }
+  return out + (b < txt.length ? '…' : '');
+}
+function djRenderQ() {
+  const phrase = djFold(DJ.q).replace(/\s+/g, ' '), words = phrase.split(' ');
+  const mob = djMQ.matches, ty = new Date().getFullYear();
+  const hits = trades.slice().sort(byNewest).map(t => ({ t, ex: djHit(t, phrase, words) })).filter(x => x.ex);
+  const n = hits.length;
+  document.getElementById('dr-list').innerHTML = (n
+    ? `<div class="dj-qn"><span>${n} ${n === 1 ? 'operación' : 'operaciones'}</span><span>en todos los meses</span></div>` + hits.map(({ t, ex }) => {
+      const p = String(t.date || '').split('-'), sel = !mob && t.id === DJ.sel;
+      return `<button type="button" class="dj-row q${sel ? ' sel' : ''}" aria-current="${sel}" onclick="${mob ? 'viewTrade' : 'djSelect'}(${t.id})"><span class="dj-row-n">${p.length === 3 ? `${parseInt(p[2], 10)}<small>${MES_ES[p[1] - 1]}${Number(p[0]) === ty ? '' : ' ' + p[0].slice(2)}</small>` : '—'}</span><span class="dj-ex">${ex}</span></button>`;
+    }).join('')
+    : `<div class="dj-empty"><b>Sin resultados</b>Ninguna nota contiene «${escHtml(DJ.q)}».</div>`);
+}
 
 // Operaciones del mes visible, con el filtro puesto
 function djList() {
@@ -4116,8 +4153,19 @@ function renderTrades() {
   root.classList.toggle('cal-on', DJ.cal);
   document.querySelectorAll('#dr-filters button').forEach(b => { const on = b.dataset.f === currentFilter; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
 
-  const list = djList();
   const mob = djMQ.matches;
+  // Buscando: cambia solo la lista; la operación abierta sigue ahí hasta que elijas otra
+  root.classList.toggle('buscando', !!DJ.q);
+  document.getElementById('dj-qx').hidden = !DJ.q;
+  if (DJ.q) {
+    djRenderQ();
+    const t = trades.find(x => x.id === DJ.sel);
+    if (mob) { document.getElementById('dj-main').innerHTML = ''; document.getElementById('dj-rev').innerHTML = ''; }
+    else if (t) { root.classList.remove('none'); renderDjMain(t); renderDjRev(t); }
+    return;
+  }
+
+  const list = djList();
   if (!list.some(t => t.id === DJ.sel)) { DJ.sel = list.length ? list[0].id : null; DJ.img = 0; }
   renderDiarioMobileCal();
   root.classList.toggle('none', !list.length);
@@ -4206,7 +4254,7 @@ function renderDjMain(t, el = document.getElementById('dj-main'), cola = false) 
     + `<div class="dj-when"><h2>${day}</h2><span>${what}</span></div>
       <div class="dj-lvs">${lv('Stop', sl)}${moved ? lv('Stop final', slF, 'var(--t-amb)') : ''}${lv('Entrada', num(t.entry))}${lv('Salida', num(t.exit))}${lv('Objetivo', num(t.tp))}<div>Resultado<b style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</b></div></div>
     <div class="dj-why">${why}</div>`
-    + (cola ? '' : `<div class="dj-acts"><button type="button" class="rv-ghost" onclick="editTrade(${t.id})">Editar</button><button type="button" class="rv-ghost" onclick="djAI(${t.id})">Feedback IA</button><button type="button" class="rv-ghost del" onclick="deleteTrade(${t.id})">Eliminar</button></div>`);
+    + (cola ? '' : `<div data-ai="${t.id}">${aiHtml(t)}</div><div class="dj-acts"><button type="button" class="rv-ghost" onclick="editTrade(${t.id})">Editar</button><button type="button" class="rv-ghost" data-aib="${t.id}" onclick="aiAsk(${t.id})"${aiHtml(t) ? ' hidden' : ''}>Feedback IA</button><button type="button" class="rv-ghost del" onclick="deleteTrade(${t.id})">Eliminar</button></div>`);
   el.querySelectorAll('img[data-i]').forEach(im => { im.src = imgs[im.dataset.i]; });
 }
 // cola: nº de pendientes cuando se revisa una detrás de otra en Revisar
@@ -4241,129 +4289,93 @@ function rvRefresh() {
 function setPatPeriod(p) { patPeriod = p; renderPatrones(); }
 window.setPatPeriod = setPatPeriod;
 
+// El error más marcado, dicho en una frase
+const PT_FRASE = {
+  'FOMO': 'Entras por FOMO.', 'Salí demasiado pronto': 'Sales demasiado pronto.', 'No respeté el SL': 'No respetas el stop.',
+  'Overtrade': 'Operas de más.', 'Revenge trading': 'Haces revenge trading.', 'Setup no válido': 'Entras en setups no válidos.',
+  'Mala gestión del riesgo': 'Gestionas mal el riesgo.', 'Entré demasiado tarde': 'Entras demasiado tarde.', 'No esperé confirmación': 'No esperas la confirmación.'
+};
+function patPool(p) {
+  const days = { '30d': 30, '3m': 92, 'all': null }[p];
+  if (!days) return trades.slice();
+  const lim = new Date(); lim.setDate(lim.getDate() - days); const ls = fmtDate(lim);
+  return trades.filter(t => (t.date || '') >= ls);
+}
 function renderPatrones() {
   if (!document.getElementById('page-patrones')) return;
-  const days = { '30d': 30, '3m': 92, 'all': null }[patPeriod];
-  let pool = trades.slice();
-  if (days) { const lim = new Date(); lim.setDate(lim.getDate() - days); const ls = fmtDate(lim); pool = pool.filter(t => (t.date || '') >= ls); }
-  document.querySelectorAll('#pat-period button').forEach(b => { const on = b.dataset.p === patPeriod; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  const cEl = document.getElementById('pat-count'); if (cEl) cEl.textContent = pool.length + (pool.length === 1 ? ' operación' : ' operaciones');
+  const per = patPeriod || (patPool('3m').length >= 10 ? '3m' : 'all');
+  const pool = patPool(per);
+  document.querySelectorAll('#pat-period button').forEach(b => { const on = b.dataset.p === per; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  const g = id => document.getElementById(id);
+  const big = g('pat-big');
+  g('pat-cols').hidden = g('pat-res').hidden = !pool.length;
+  if (!pool.length) {
+    big.innerHTML = trades.length ? `Sin operaciones. <span>No has registrado ninguna en este periodo.</span><button type="button" class="rv-ghost" onclick="setPatPeriod('all')">Ver todas</button>` : 'Aún no hay patrones. <span>Aparecerán cuando registres operaciones.</span>';
+    return;
+  }
 
   const pnlOf = t => Number(t.pnl) || 0;
   const avgPnl = list => list.length ? list.reduce((a, t) => a + pnlOf(t), 0) / list.length : null;
   const colOf = v => v === null ? C_FLAT : Math.round(v) > 0 ? C_WIN : Math.round(v) < 0 ? C_LOSS : C_FLAT;
-  const usdAbs = v => '$' + Math.abs(Math.round(v)).toLocaleString('en-US');
-  const dec = v => v.toFixed(1).replace('.', ',');
-  const pct = (n, d) => d ? Math.round(n / d * 100) + '%' : '—';
+  const ops = n => n + (n === 1 ? ' operación' : ' operaciones');
+  const row = (label, list) => { const a = avgPnl(list); return `<div class="pt-r"><span>${label}<span>${ops(list.length)}</span></span><b style="color:${colOf(a)}">${a === null ? '—' : fmtUsd(a)}</b></div>`; };
 
-  // ── Tendencia: P&L acumulado ──
-  const tEl = document.getElementById('pat-trend');
-  if (tEl) {
-    const asc = pool.slice().sort((a, b) => (tradeTs(a) - tradeTs(b)) || ((a.id || 0) - (b.id || 0)));
-    if (asc.length < 2) {
-      tEl.innerHTML = `<div class="pt-trend-h"><span>Tendencia</span></div><p class="rv-muted">Necesitas al menos 2 operaciones en este periodo para ver la tendencia.</p>`;
-    } else {
-      const pts = [0]; let acc = 0;
-      asc.forEach(t => { acc += pnlOf(t); pts.push(acc); });
-      const W = 600, H = 140, pad = 8;
-      const mn = Math.min(0, ...pts), mx = Math.max(0, ...pts), span = (mx - mn) || 1;
-      const y = v => (pad + (mx - v) / span * (H - pad * 2)).toFixed(1);
-      const x = i => (i / (pts.length - 1) * W).toFixed(1);
-      const col = colOf(acc);
-      const line = pts.map((v, i) => x(i) + ',' + y(v)).join(' ');
-      window._ptTr = { cum: pts, ys: pts.map(v => +y(v)), H, items: asc };
-      tEl.innerHTML = `<div class="pt-trend-h"><span>Tendencia</span><b style="color:${col}">${fmtUsd(acc)} acumulado</b></div>
-        <div class="pt-chart" onmousemove="ptTrendHover(event)" onmouseleave="ptTrendLeave()" ontouchstart="ptTrendHover(event)" ontouchmove="ptTrendHover(event)" ontouchend="ptTrendLeave()">
-        <svg class="pt-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="P&amp;L acumulado: ${fmtUsd(acc)}">
-          <line x1="0" y1="${y(0)}" x2="${W}" y2="${y(0)}" style="stroke:var(--t-bd)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
-          <polyline points="${line}" fill="none" style="stroke:${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
-        </svg>
-        <i class="pt-hl"></i><i class="pt-dot"></i><div class="pt-tip"></div></div>
-        <div class="pt-axis"><span>${formatShortDate(asc[0].date)}</span><span>${formatShortDate(asc[asc.length - 1].date)}</span></div>`;
-    }
-  }
+  // ── Errores: cuántas veces se marca cada uno ──
+  const cnt = {};
+  pool.forEach(t => (t.mistakes || []).forEach(m => { cnt[m] = (cnt[m] || 0) + 1; }));
+  const errs = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  const top = errs[0];
+  big.innerHTML = top && top[1] >= 2
+    ? `${escHtml(PT_FRASE[top[0]] || top[0] + '.')} <span>Lo has marcado en ${top[1]} de tus ${ops(pool.length)}.</span>`
+    : 'Aún no se repite nada. <span>Marca qué falló al revisar y aquí verás tu patrón más claro.</span>';
+  g('pat-errs').innerHTML = `<h2>Errores que más repites</h2><p class="pt-sub">${errs.length ? 'Veces que los has marcado' : 'No has marcado errores en este periodo.'}</p>`
+    + errs.slice(0, 5).map(([m, n], i) => `<div class="pt-e${i ? '' : ' top'}"><span>${escHtml(m)}</span><i style="width:${n / top[1] * 100}%"></i><b>${n}</b></div>`).join('');
 
-  // ── Avg win / Avg loss ──
-  const wins = pool.filter(t => t.result === 'win'), losses = pool.filter(t => t.result === 'loss');
-  const aw = avgPnl(wins), al = avgPnl(losses);
-  const wEl = document.getElementById('pat-avgwin');
-  const exp = avgPnl(pool);
-  if (wEl) wEl.innerHTML = `<div class="pt-stat-l">Avg win</div><div class="pt-stat-v" style="color:${aw === null ? C_FLAT : C_WIN}">${aw === null ? '—' : '+' + usdAbs(aw)}</div><div class="pt-stat-s">${wins.length} ${wins.length === 1 ? 'ganadora' : 'ganadoras'} · ${pct(wins.length, pool.length)}</div>`
-    + (exp === null ? '' : `<div class="pt-stat-x"><span>Al final, cada operación te deja de media</span><b style="color:${colOf(exp)}">${fmtUsd(exp)}</b></div>`);
-  const lEl = document.getElementById('pat-avgloss');
-  let ratioHtml = '';
-  if (aw !== null && al !== null && Math.abs(al) > 0) {
-    const ratio = aw / Math.abs(al);
-    const rc = ratio < 1 ? 'var(--t-amb)' : C_WIN;
-    const diffPct = Math.round(Math.abs(ratio < 1 ? Math.abs(al) / aw - 1 : ratio - 1) * 100);
-    const note = diffPct === 0 ? 'Tus ganancias y tus pérdidas son del mismo tamaño.'
-      : ratio < 1 ? `Tus pérdidas son un ${diffPct}% más grandes que tus ganancias.`
-      : `Tus ganancias son un ${diffPct}% más grandes que tus pérdidas.`;
-    ratioHtml = `<div class="pt-stat-x"><span>Por cada $1 que pierdes, ganas</span><b style="color:${rc}">$${ratio.toFixed(2).replace('.', ',')}</b></div><div class="pt-stat-note" style="color:${ratio < 1 ? rc : 'var(--t-mut)'}">${note}</div>`;
-  }
-  if (lEl) lEl.innerHTML = `<div class="pt-stat-l">Avg loss</div><div class="pt-stat-v" style="color:${al === null ? C_FLAT : C_LOSS}">${al === null ? '—' : '−' + usdAbs(al)}</div><div class="pt-stat-s">${losses.length} ${losses.length === 1 ? 'perdedora' : 'perdedoras'} · ${pct(losses.length, pool.length)}</div>` + ratioHtml;
-
-  // ── Tu progreso como revisor (últimas 5 semanas) ──
-  const rated = t => t.reviewed && Number(t.rating) > 0;
-  const rEl = document.getElementById('pat-review');
-  if (rEl) {
-    // Semanas con operaciones valoradas dentro del periodo (máx. 8, las más recientes)
-    const wk = {};
-    pool.filter(rated).forEach(t => { const k = fmtDate(weekStart(new Date(t.date + 'T12:00:00'))); (wk[k] = wk[k] || []).push(Number(t.rating)); });
-    const nowWk = fmtDate(weekStart(new Date()));
-    const weeks = Object.keys(wk).sort().slice(-8).map(k => ({ key: k, label: 'S' + isoWeek(new Date(k + 'T12:00:00')), avg: wk[k].reduce((a, b) => a + b, 0) / wk[k].length }));
-    const wName = w => w.key === nowWk ? 'esta semana' : 'la semana ' + w.label.slice(1);
-    let msg;
-    if (!weeks.length) msg = trades.some(rated) ? 'En este periodo no has valorado operaciones.' : 'Aún no has valorado operaciones. Hazlo al revisarlas en Revisar.';
-    else if (weeks.length === 1) msg = `Tu ejecución media en ${wName(weeks[0])}: <span style="color:var(--t-acc-tx)">${dec(weeks[0].avg)}</span> / 5.`;
-    else {
-      const cw = weeks[weeks.length - 1], rw = weeks[0];
-      const d = Math.round((cw.avg - rw.avg) * 10) / 10;
-      const verb = d > 0 ? 'sube' : d < 0 ? 'baja' : 'se mantiene';
-      const dc = d > 0 ? C_WIN : d < 0 ? C_LOSS : 'var(--t-mut)';
-      msg = `Tu ejecución media ${verb}: <span style="color:${dc}">${dec(cw.avg)}</span> en ${wName(cw)}, <span style="color:var(--t-mut)">${d > 0 ? '+' : d < 0 ? '−' : '±'}${dec(Math.abs(d))}</span> vs la semana ${rw.label.slice(1)}.`;
-    }
-    const bars = weeks.length ? weeks.map((w, i) => `<div class="pt-bar${i === weeks.length - 1 ? ' cur' : ''}" title="${w.label}: ${dec(w.avg)} / 5"><i style="height:${Math.max(8, w.avg / 5 * 100)}%"></i><span>${w.label}</span></div>`).join('') : '<div class="pt-bar none"><i></i><span>—</span></div>';
-    // KPIs del periodo
-    const pr = pool.filter(rated);
-    const avgR = pr.length ? pr.reduce((s2, t) => s2 + Number(t.rating), 0) / pr.length : null;
-    const revN = pool.filter(t => t.reviewed).length;
-    // Racha: días operados seguidos (del más reciente hacia atrás) con todo revisado
-    const byDay = {};
-    trades.forEach(t => { if (t.date) (byDay[t.date] = byDay[t.date] || []).push(t); });
-    let streak = 0;
-    for (const d of Object.keys(byDay).sort().reverse()) { if (byDay[d].every(t => t.reviewed)) streak++; else break; }
-    const revPct = pool.length ? Math.round(revN / pool.length * 100) : null;
-    rEl.innerHTML = `<div class="pt-k">Tu progreso como revisor</div><p class="pt-msg${weeks.length ? '' : ' sm'}">${msg}</p>
-      ${weeks.length ? `<div class="pt-bars">${bars}</div>` : ''}
-      <div class="pt-kpis">
-        <div><div class="pt-kpi-l">Ejecución media</div><div class="pt-kpi-v">${avgR === null ? '—' : dec(avgR) + ' / 5'}</div></div>
-        <div><div class="pt-kpi-l">Revisadas</div><div class="pt-kpi-v" style="color:${revPct === 100 ? C_WIN : 'var(--t-text)'}">${revPct === null ? '—' : revPct + '%'}</div></div>
-        <div><div class="pt-kpi-l">Racha</div><div class="pt-kpi-v">${streak} ${streak === 1 ? 'día' : 'días'}</div></div>
-      </div>`;
-  }
+  // ── Cómo sales: resultado medio según las reglas de salida marcadas ──
+  const ex = {};
+  pool.forEach(t => ((t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : []).forEach(it => {
+    const k = String(it.rule || it.text || '').trim();
+    if (it.checked && it.category === 'Exit Criteria' && k) (ex[k] = ex[k] || []).push(t);
+  }));
+  const exName = k => escHtml(reglaCorta(k));
+  const exits = Object.entries(ex).sort((a, b) => b[1].length - a[1].length).slice(0, 4).sort((a, b) => avgPnl(a[1]) - avgPnl(b[1]));
+  g('pat-exits').innerHTML = `<h2>Cómo sales</h2><p class="pt-sub">${exits.length ? 'Resultado medio según el motivo' : 'Marca el motivo de salida en el checklist y lo verás aquí.'}</p>` + exits.map(([k, l]) => row(exName(k), l)).join('');
 
   // ── ¿La disciplina paga? ──
-  const dEl = document.getElementById('pat-disc');
-  if (dEl) {
-    const pr = pool.filter(rated);
-    const lo = pr.filter(t => Number(t.rating) <= 2), mid = pr.filter(t => Number(t.rating) === 3), hi = pr.filter(t => Number(t.rating) >= 4);
-    const aLo = avgPnl(lo), aMid = avgPnl(mid), aHi = avgPnl(hi);
-    let msg, hiOn = false;
-    const loLoses = aLo !== null && Math.round(aLo) < 0;
-    const othersOk = [[mid, aMid], [hi, aHi]].every(([l, a]) => !l.length || Math.round(a) >= 0);
-    if (lo.length >= 2 && (mid.length + hi.length) >= 2) {
-      if (loLoses && othersOk) msg = `Evitar las improvisadas es lo que más te suma: las de <span style="color:${C_LOSS}">1–2 ★</span> son las únicas que pierden dinero.`;
-      else if (hi.length >= 2 && Math.round(aHi - aLo) > 0) { hiOn = true; msg = `Sí. Tus operaciones bien ejecutadas ganan <span style="color:${C_WIN}">${usdAbs(aHi - aLo)} más</span> de media que las improvisadas.`; }
-      else msg = 'Todavía no. En este periodo, ejecutar bien no se traduce en mejores resultados.';
-    } else msg = pr.length ? 'Aún no hay datos suficientes. Necesitas al menos 2 operaciones valoradas con 1–2 y otras 2 con 3 o más.' : 'En este periodo no has valorado operaciones.';
-    const few = l => l.length > 0 && l.length < 10;
-    const box = (lab, list, a, cls) => `<div${cls ? ` class="${cls}"` : ''}><div class="pt-bk-l">${lab}</div><div class="pt-bk-v" style="color:${colOf(a)}">${a === null ? '—' : fmtUsd(a)}</div><div class="pt-bk-n">${list.length} ops${few(list) ? ' · <span class="pt-few">pocas</span>' : ''}</div></div>`;
-    const anyFew = [lo, mid, hi].some(few);
-    dEl.innerHTML = `<div class="pt-k">¿La disciplina paga?</div><p class="pt-msg${pr.length ? '' : ' sm'}">${msg}</p>
-      ${pr.length ? `<div class="pt-bk">${box('1–2 ★', lo, aLo, loLoses ? 'bad' : '')}${box('3 ★', mid, aMid)}${box('4–5 ★', hi, aHi, hiOn ? 'hi' : '')}</div>` : ''}
-      ${pr.length ? '' : '<p class="pt-foot">Valora la ejecución de cada operación en Revisar y aquí verás si te compensa.</p>'}<p class="pt-foot"${pr.length ? '' : ' hidden'}>${anyFew ? 'Con menos de 10 operaciones por grupo, el resultado aún puede cambiar mucho.' : 'Resultado medio por operación según cómo valoraste su ejecución al revisarla.'}</p>`;
-  }
+  const pr = pool.filter(t => Number(t.rating) > 0);
+  const lo = pr.filter(t => Number(t.rating) <= 2), mid = pr.filter(t => Number(t.rating) === 3), hi = pr.filter(t => Number(t.rating) >= 4);
+  const aLo = avgPnl(lo), aMid = avgPnl(mid), aHi = avgPnl(hi);
+  let msg;
+  if (!pr.length) msg = 'Valora la ejecución al revisar y aquí verás si te compensa.';
+  else if (lo.length < 2 || mid.length + hi.length < 2) msg = 'Aún hay pocas operaciones valoradas para saberlo.';
+  else if (mid.length && hi.length && aLo < aMid && aMid < aHi) msg = 'Sí. Cuanto mejor ejecutas, mejor resultado medio.';
+  else if (avgPnl(mid.concat(hi)) > aLo) msg = 'Sí. De media, las improvisadas salen peor que el resto.';
+  else msg = 'Todavía no. Ejecutar bien aún no se nota en el resultado.';
+  g('pat-disc').innerHTML = `<h2>¿La disciplina paga?</h2><p class="pt-sub">${msg}</p>` + (pr.length ? row('Ejecución 1 o 2', lo) + row('Ejecución 3', mid) + row('Ejecución 4 o 5', hi) : '');
+
+  // ── Resultado ──
+  const aw = avgPnl(pool.filter(t => t.result === 'win')), al = avgPnl(pool.filter(t => t.result === 'loss'));
+  const total = pool.reduce((a, t) => a + pnlOf(t), 0);
+  const usd = v => v === null ? '—' : fmtUsd(v);
+  g('pat-stats').innerHTML = `<h2>Resultado</h2><div class="pt-st"><div>Acumulado<b>${usd(total)}</b></div><div>Por operación<b>${usd(avgPnl(pool))}</b></div><div>Avg win<b>${usd(aw)}</b></div><div>Avg loss<b>${usd(al)}</b></div></div>`;
+  const asc = pool.slice().sort((a, b) => (tradeTs(a) - tradeTs(b)) || ((a.id || 0) - (b.id || 0)));
+  const tEl = g('pat-trend');
+  if (asc.length < 2) { tEl.innerHTML = '<p class="rv-muted">Necesitas al menos 2 operaciones en este periodo para ver la tendencia.</p>'; return; }
+  const pts = [0]; let acc = 0;
+  asc.forEach(t => { acc += pnlOf(t); pts.push(acc); });
+  const W = 600, H = 140, pad = 8;
+  const mn = Math.min(0, ...pts), mx = Math.max(0, ...pts), span = (mx - mn) || 1;
+  const y = v => (pad + (mx - v) / span * (H - pad * 2)).toFixed(1);
+  const x = i => (i / (pts.length - 1) * W).toFixed(1);
+  const line = pts.map((v, i) => x(i) + ',' + y(v)).join(' ');
+  window._ptTr = { cum: pts, ys: pts.map(v => +y(v)), H, items: asc };
+  tEl.innerHTML = `<div class="pt-chart" onmousemove="ptTrendHover(event)" onmouseleave="ptTrendLeave()" ontouchstart="ptTrendHover(event)" ontouchmove="ptTrendHover(event)" ontouchend="ptTrendLeave()">
+    <svg class="pt-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="P&amp;L acumulado: ${fmtUsd(acc)}">
+      <line x1="0" y1="${y(0)}" x2="${W}" y2="${y(0)}" style="stroke:var(--t-bd)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+      <polyline points="${line}" fill="none" style="stroke:${colOf(acc)}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <i class="pt-hl"></i><i class="pt-dot"></i><div class="pt-tip"></div></div>
+    <div class="pt-axis"><span>${formatShortDate(asc[0].date)}</span><span>${formatShortDate(asc[asc.length - 1].date)}</span></div>`;
 }
 function ptTrendHover(e) {
   const w = e.currentTarget, d = window._ptTr;
@@ -4536,7 +4548,7 @@ function renderDiarioMobileCal() {
 }
 
 // ═══ CUENTA: lista de apartados + panel compacto ═══
-let ctSel = 'payouts';
+let ctSel = 'estrategias';
 let ctOpen = false;   // móvil: apartado abierto a pantalla completa
 const CT_ICONS = {
   tema: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
@@ -4555,18 +4567,80 @@ function ctMoney(v) { return '$' + Math.round(v || 0).toLocaleString('en-US'); }
 // Compatibilidad: el resto de la app sigue llamando a estas tres
 function renderPayouts() { renderCuenta(); }
 function renderStrategies() { renderCuenta(); }
-function setCuentaTab(tab) { ctSel = tab === 'ajustes' ? 'estrategias' : 'payouts'; ctOpen = false; renderCuenta(); }
+function setCuentaTab(tab) { ctSel = tab === 'payouts' ? 'payouts' : 'estrategias'; ctOpen = false; renderCuenta(true); }
 window.renderPayouts = renderPayouts; window.renderStrategies = renderStrategies; window.setCuentaTab = setCuentaTab;
 
 function temaActual() { return localStorage.getItem('tema') === 'oscuro' ? 'oscuro' : 'claro'; }
 function setTema(t) { localStorage.setItem('tema', t); aplicarTema(t); renderCuenta(); }
 window.setTema = setTema;
 
-function ctPick(id) { ctSel = id; ctOpen = true; renderCuenta(); const c = document.querySelector('.content'); if (c && window.innerWidth <= 768) c.scrollTop = 0; }
+function ctPick(id) { stFlush(); ctSel = id; ctOpen = true; renderCuenta(true); const c = document.querySelector('.content'); if (c && window.innerWidth <= 768) c.scrollTop = 0; }
 function ctBack() { ctOpen = false; renderCuenta(); }
 window.ctPick = ctPick; window.ctBack = ctBack;
 
-function renderCuenta() {
+// ── Estrategias en PC: se editan en el propio panel ──
+// ST.d guarda los cambios sin guardar de cada estrategia ('nueva' = una por crear)
+const ST = { id: null, d: {} };
+const ST_X = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+function stFind() { return strategies.find(s => String(s.id) === ST.id); }
+function stBase() { const s = stFind() || {}; return { name: s.name || '', rules: (s.rules || []).map(r => ({ text: ruleText(r), category: ruleCategory(r) })), context: s.context || '' }; }
+function stDraft() { return ST.d[ST.id] || (ST.d[ST.id] = stBase()); }
+function stDirty() {
+  const d = ST.d[ST.id];
+  return (!!d && JSON.stringify(d) !== JSON.stringify(stBase())) || Array.from(document.querySelectorAll('.st-add')).some(i => i.value.trim());
+}
+function stTouch() { const b = document.getElementById('st-bar'); if (b) b.hidden = ST.id !== 'nueva' && !stDirty(); }
+function stPick(id) { stFlush(); ST.id = String(id); renderCuenta(true); if (ST.id === 'nueva') document.getElementById('st-name').focus(); }
+function stSet(k, v) { stDraft()[k] = v; stTouch(); }
+function stRule(i, v) { stDraft().rules[i].text = v.replace(/\s*\n\s*/g, ' '); stTouch(); }
+function stRemove(i) { stFlush(); stDraft().rules.splice(i, 1); renderCuenta(true); }
+function stFlush() { document.querySelectorAll('.st-add').forEach(i => { const v = i.value.trim(); if (v) stDraft().rules.push({ text: v, category: i.dataset.cat }); i.value = ''; }); }
+function stAddKey(e) {
+  if (e.key !== 'Enter') return;
+  e.preventDefault();
+  const cat = e.target.dataset.cat;
+  if (!e.target.value.trim()) return;
+  stFlush(); renderCuenta(true);
+  document.querySelector(`.st-add[data-cat="${cat}"]`).focus();
+}
+function stDiscard() { delete ST.d[ST.id]; if (ST.id === 'nueva') ST.id = null; renderCuenta(true); }
+async function stSave() {
+  stFlush();
+  const d = stDraft(), name = d.name.trim(), old = stFind();
+  if (!name) { renderCuenta(true); showToast('Ponle un nombre a la estrategia'); document.getElementById('st-name').focus(); return; }
+  const strat = { ...(old || { id: Date.now() }), name, rules: d.rules.map(r => ({ ...r, text: r.text.trim() })).filter(r => r.text), context: d.context.trim() };
+  delete ST.d[ST.id];
+  strategies = old ? strategies.map(s => s === old ? strat : s) : strategies.concat(strat);
+  ST.id = String(strat.id);
+  renderCuenta(true); populateStratSelect();
+  showToast('Estrategia guardada');
+  await saveStrategyToFirestore(strat);
+}
+async function stDelete() {
+  const s = stFind(); if (!s) return;
+  await deleteStrat(s.id);
+}
+window.stPick = stPick; window.stSet = stSet; window.stRule = stRule; window.stRemove = stRemove; window.stTouch = stTouch;
+window.stAddKey = stAddKey; window.stDiscard = stDiscard; window.stSave = stSave; window.stDelete = stDelete;
+function stHtml() {
+  if (ST.id !== 'nueva' && !stFind()) ST.id = strategies.length ? String(strategies[0].id) : null;
+  if (!ST.id) return `<div class="ct-ph"><div><div class="ct-k">Estrategias</div><div class="ct-sub">Las reglas que marcas al registrar cada operación.</div></div></div><button type="button" class="rv-primary" onclick="stPick('nueva')">Crear la primera</button>`;
+  const isNew = ST.id === 'nueva', d = ST.d[ST.id] || stBase();
+  const n = isNew ? 0 : trades.filter(t => t.checklist && String(t.checklist.stratId) === ST.id).length;
+  const tab = (id, label) => `<button type="button" class="rv-chip${ST.id === String(id) ? ' on' : ''}" aria-pressed="${ST.id === String(id)}" onclick="stPick('${escHtml(String(id))}')">${escHtml(label)}</button>`;
+  // El contexto solo sale aparte si la estrategia ya tiene reglas de ese tipo
+  const cols = [['Market Context', 'Contexto'], ['Entry Criteria', 'Para entrar'], ['Exit Criteria', 'Para salir']].filter(([c]) => c !== 'Market Context' || d.rules.some(r => r.category === c));
+  return `<div class="st-tabs">${strategies.map(s => tab(s.id, s.name)).join('')}${isNew ? tab('nueva', 'Nueva') : '<button type="button" class="rv-ghost" onclick="stPick(\'nueva\')">Nueva estrategia</button>'}</div>
+    <input type="text" class="st-name" id="st-name" value="${escHtml(d.name)}" placeholder="Nombre de la estrategia" aria-label="Nombre de la estrategia" autocomplete="off" oninput="stSet('name',this.value)">
+    <p class="st-n">${isNew ? 'Escribe sus reglas y las verás al registrar cada operación.' : n ? `${n} ${n === 1 ? 'operación' : 'operaciones'} con esta estrategia` : 'Aún sin operaciones con esta estrategia'}</p>
+    <div class="st-card">${cols.map(([cat, name]) => `<section><h2>${name}</h2>${d.rules.map((r, i) => r.category !== cat ? '' : `<div class="st-r"><textarea rows="1" aria-label="Regla" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" oninput="stRule(${i},this.value)">${escHtml(r.text)}</textarea><button type="button" aria-label="Quitar regla" title="Quitar" onclick="stRemove(${i})">${ST_X}</button></div>`).join('')}<input type="text" class="st-add" data-cat="${cat}" placeholder="Añadir regla" aria-label="Añadir regla: ${name}" autocomplete="off" enterkeyhint="done" oninput="stTouch()" onkeydown="stAddKey(event)"></section>`).join('')}</div>
+    <div class="st-ctx"><label for="st-context">Contexto para Feedback IA</label><p>Se envía a la IA cuando pides feedback de una operación con esta estrategia.</p><textarea id="st-context" placeholder="Lógica del setup, qué buscar y errores típicos" oninput="stSet('context',this.value)">${escHtml(d.context)}</textarea></div>
+    ${isNew ? '' : '<div class="st-foot"><button type="button" class="rv-link" onclick="stDelete()">Eliminar estrategia</button></div>'}
+    <div class="st-bar" id="st-bar"${isNew || stDirty() ? '' : ' hidden'}><span>${isNew ? 'Estrategia nueva' : 'Cambios sin guardar'}</span><button type="button" class="rv-ghost" onclick="stDiscard()">Descartar</button><button type="button" class="rv-primary" onclick="stSave()">Guardar</button></div>`;
+}
+
+// Sin force (llega algo de la nube), no repinta el panel mientras escribes en él
+function renderCuenta(force) {
   const menu = document.getElementById('ct-menu'), pane = document.getElementById('ct-pane');
   if (!menu || !pane) return;
   const page = document.getElementById('page-cuenta');
@@ -4578,12 +4652,14 @@ function renderCuenta() {
   const email = (auth && auth.currentUser && auth.currentUser.email) || '';
   const item = (id, title, sub, right) => `<button type="button" class="ct-mi${ctSel === id ? ' on' : ''}" aria-current="${ctSel === id}" onclick="ctPick('${id}')">
       <span class="ct-ic">${CT_ICONS[id]}</span><span class="ct-mt"><b>${title}</b><span>${sub}</span></span>${right || ''}${CT_CHEV}</button>`;
-  menu.innerHTML =
+  const dinero =
     `<div class="ct-sec">Dinero</div><div class="ct-group">` +
       item('payouts', 'Payouts', payouts.length ? `${payouts.length} ${payouts.length === 1 ? 'retiro' : 'retiros'} · último el ${ctDate(last.date)}` : 'Aún sin retiros', `<span class="ct-val">${ctMoney(total)}</span>`) +
-    `</div><div class="ct-sec">Trading</div><div class="ct-group">` +
+    `</div>`;
+  const trading = `<div class="ct-sec">Trading</div><div class="ct-group">` +
       item('estrategias', 'Estrategias', strategies.length ? escHtml(strategies.map(s => s.name).join(', ')) : 'Ninguna creada', `<span class="ct-val">${strategies.length}</span>`) +
-    `</div><div class="ct-sec">Aplicación</div><div class="ct-group">` +
+    `</div>`;
+  menu.innerHTML = (djMQ.matches ? dinero + trading : trading + dinero) + `<div class="ct-sec">Aplicación</div><div class="ct-group">` +
       item('tema', 'Apariencia', temaActual() === 'oscuro' ? 'Modo oscuro' : 'Modo claro') +
       item('ia', 'Asistente IA', 'Feedback de cada operación · OpenRouter', `<span class="ct-pill${key ? ' ok' : ''}">${key ? 'Activa' : 'Sin clave'}</span>`) +
       item('avisos', 'Avisos de festivos', 'Cierres del CME en hora de España', `<span class="ct-pill${('Notification' in window) && Notification.permission === 'granted' ? ' ok' : ''}">${('Notification' in window) && Notification.permission === 'granted' ? 'Activos' : 'Solo en la app'}</span>`) +
@@ -4591,6 +4667,8 @@ function renderCuenta() {
       item('sesion', 'Sesión', escHtml(email || 'Tu sesión en este dispositivo')) +
     `</div>`;
 
+  const act = document.activeElement;
+  if (!force && ((act && pane.contains(act) && /^(INPUT|TEXTAREA)$/.test(act.tagName)) || Array.from(pane.querySelectorAll('.st-add')).some(i => i.value.trim()))) return;
   let html = '';
   if (ctSel === 'payouts') {
     const now = new Date();
@@ -4602,6 +4680,9 @@ function renderCuenta() {
       <div class="ct-stats"><div><div class="ct-k">Este mes</div><div class="ct-sv">${ctMoney(month)}</div></div><div><div class="ct-k">Media</div><div class="ct-sv">${ctMoney(avg)}</div></div><div><div class="ct-k">Último</div><div class="ct-sv">${last ? ctMoney(last.amount) : '—'}</div></div></div>
       <div class="ct-plist">${sortedP.length ? sortedP.map(p => `<button type="button" class="ct-pr" onclick="openEditPayoutModal('${escHtml(String(p.id))}')"><span><span class="ct-pd">${ctDate(p.date, true)}</span>${p.notes ? `<span class="ct-pn">${escHtml(p.notes)}</span>` : ''}</span><span class="ct-pa">+${ctMoney(p.amount)}</span></button>`).join('')
         : '<div class="ct-empty">Aún no has registrado ningún payout. Pulsa + para añadir el primero.</div>'}</div>`;
+  } else if (ctSel === 'estrategias' && !djMQ.matches) {
+    if (!dbReady) { pane.innerHTML = ''; return; }
+    html = stHtml();
   } else if (ctSel === 'estrategias') {
     html = `<div class="ct-ph"><div><div class="ct-k">Estrategias</div><div class="ct-sub">Los requisitos que marcas en cada operación.</div></div>
         <button type="button" class="ct-add" aria-label="Nueva estrategia" onclick="openStratModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
@@ -4776,8 +4857,7 @@ function viewTrade(id) {
   }
   g('dtx-in').innerHTML = html;
   g('m-delete-btn').onclick = () => deleteTrade(id);
-  const ai = g('m-ai-result'); ai.style.display = 'none'; ai.innerHTML = '';
-  const aiBtn = g('m-ai-btn'); aiBtn.disabled = false; aiBtn.innerHTML = ICO_STAR + ' Feedback IA';
+  g('m-ai-result').dataset.ai = id; aiPaint(id);
   const body = document.querySelector('#detail-modal .dtx-body'); if (body) body.scrollTop = 0;
   const m = g('detail-modal'); m.classList.remove('closing'); m.classList.add('open');
 }
@@ -4807,16 +4887,10 @@ function ntRefresh() {
   const sid = g('f-strat-select').value;
   g('nt-strat-chips').innerHTML = strategies.map(s => `<button type="button" class="nt-chip${String(s.id) === String(sid) ? ' on' : ''}" onclick="ntSetStrat('${escHtml(String(s.id))}')">${escHtml(s.name)}</button>`).join('')
     + `<button type="button" class="nt-chip${!sid ? ' on' : ''}" onclick="ntSetStrat('')">Ninguna</button>`;
-  const cbs = Array.from(document.querySelectorAll('#f-checklist-items input[type=checkbox]'));
-  const done = cbs.filter(c => c.checked).length;
-  document.querySelectorAll('#f-checklist-items .nt-ck').forEach(el => el.setAttribute('aria-checked', el.classList.contains('checked')));
-  g('nt-cl-count').textContent = cbs.length ? `${done} de ${cbs.length}` : '';
   // Precios y resultado
-  const e = n('f-entry'), sl = n('f-sl'), slF = n('f-sl-final'), tp = n('f-tp'), x = n('f-exit'), pnl = n('f-pnl');
+  const e = n('f-entry'), sl = n('f-sl'), slF = n('f-sl-final'), pnl = n('f-pnl');
   const long = dir === 'LONG';
   const risk = e !== null && sl !== null ? Math.abs(e - sl) : 0;
-  const r = risk && x !== null ? (x - e) * (long ? 1 : -1) / risk : null;
-  const tpR = risk && tp !== null ? Math.abs(tp - e) / risk : null;
   let mv = '', mvPct = null, fav = true;
   if (risk && slF !== null && sl !== null && slF !== sl) {
     fav = long ? slF > sl : slF < sl;
@@ -4825,29 +4899,41 @@ function ntRefresh() {
   }
   const mvEl = g('nt-mv'); mvEl.textContent = mv; mvEl.classList.toggle('bad', !fav);
   const col = pnl === null ? 'var(--t-mut)' : pnl > 0 ? C_WIN : pnl < 0 ? C_LOSS : C_FLAT;
-  const usd = pnl === null ? '$0' : fmtUsd(pnl).replace('+', '');
-  const rTxt = r === null ? '' : (Math.round(r * 100) / 100 > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(2) + 'R';
-  const res = g('f-res').value;
-  const resTxt = pnl === null ? '' : res === 'win' ? 'Win' : res === 'loss' ? 'Loss' : 'Break-even';
-  g('nt-u').textContent = usd; g('nt-u').style.color = col;
-  g('nt-r').textContent = rTxt;
-  const pill = g('nt-pill'); pill.textContent = resTxt; pill.className = 'nt-pill ' + (res || '') + (resTxt ? '' : ' off');
-  const auto = g('f-pnl').classList.contains('nt-computed');
-  g('nt-auto').textContent = pnl === null ? 'Rellena entrada y salida' : auto ? 'calculado' : 'introducido a mano';
-  const row = (k, v, cls) => `<div class="nt-row"><span>${k}</span><b${cls ? ` class="${cls}"` : ''}>${v}</b></div>`;
-  g('nt-rows').innerHTML = row('Riesgo inicial', risk ? risk.toFixed(2) + ' pts' : '—') + row('Objetivo', tpR !== null ? tpR.toFixed(1) + 'R' : '—')
-    + row('Stop movido', mvPct !== null ? (fav ? '−' : '+') + Math.min(mvPct, fav ? 100 : mvPct) + '%' : '—', mvPct !== null ? (fav ? 'ok' : 'bad') : '')
-    + row('Checklist', cbs.length ? `${done} / ${cbs.length}` : '—');
-  g('nt-bar-u').textContent = usd; g('nt-bar-u').style.color = col;
-  g('nt-bar-r').textContent = [rTxt, resTxt].filter(Boolean).join(' · ');
+  const usd = pnl === null ? '—' : fmtUsd(pnl);
+  ['nt-u', 'nt-bar-u'].forEach(k => { g(k).textContent = usd; g(k).style.color = col; });
+  g('nt-rk').textContent = !ntPnlIsAuto ? 'Resultado a mano' : pnl === null ? 'Resultado' : 'Resultado calculado';
+  g('nt-pm').textContent = ntPnlIsAuto ? 'Poner a mano' : 'Calcular con los precios';
+  g('nt-pnl').hidden = ntPnlIsAuto;
+  // Línea de resumen: par, sesión, fecha y estrategia
+  const ds = g('f-date').value, st = strategies.find(s => String(s.id) === String(sid));
+  const day = !ds ? 'sin fecha' : ds === fmtDate(new Date()) ? 'hoy, ' + ctDate(ds) : ctDate(ds, ds.slice(0, 4) !== String(new Date().getFullYear()));
+  g('nt-what').innerHTML = `<span>${[g('f-pair').value.trim() || 'Sin par', sessionName(ses).replace(/^Sesión /, ''), day].filter(Boolean).map(escHtml).join(', ')}</span><small>${escHtml(st ? st.name : 'Sin estrategia')}</small>`;
   // Modo edición
-  const editing = typeof editingTradeId !== 'undefined' && editingTradeId;
-  const t = document.querySelector('#page-new .nt-title'); if (t) t.textContent = editing ? 'Editar operación' : 'Nueva operación';
-  const bs = document.querySelector('#page-new .nt-bar-save'); if (bs) bs.textContent = editing ? 'Actualizar' : 'Guardar';
+  const ed = !!editingTradeId;
+  g('nt-title').textContent = ed ? 'Editar operación' : 'Nueva operación';
+  document.querySelector('#page-new .nt-save').textContent = ed ? 'Guardar cambios' : 'Guardar operación';
+  document.querySelector('#page-new .nt-bar-save').textContent = ed ? 'Guardar cambios' : 'Guardar';
+  g('nt-clr').textContent = ed ? 'Cancelar edición' : 'Limpiar';
 }
+// Par, fecha, sesión y estrategia: plegados porque casi siempre son los mismos
+function ntCtx(on) {
+  const b = document.getElementById('nt-ctx'); if (!b) return;
+  b.hidden = on === undefined ? !b.hidden : !on;
+  document.getElementById('nt-chg').textContent = b.hidden ? 'Cambiar' : 'Listo';
+  document.getElementById('nt-what').setAttribute('aria-expanded', !b.hidden);
+}
+function ntError(msg) {
+  const el = document.getElementById('form-error');
+  el.textContent = msg; el.style.display = 'block';
+  el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function ntClear() { if (editingTradeId) ntCancel(); else resetForm(); }
+// Editando, descarta los cambios; en una nueva, lo escrito se queda por si vuelves
+function ntCancel() { if (editingTradeId) cancelEdit(); goTo('diario'); }
+window.ntCtx = ntCtx; window.ntClear = ntClear; window.ntCancel = ntCancel;
 (function () {
   const pn = document.getElementById('page-new');
-  if (pn) { pn.addEventListener('input', ntRefresh); pn.addEventListener('change', ntRefresh); }
+  if (pn) { pn.addEventListener('input', () => { document.getElementById('form-error').style.display = 'none'; ntRefresh(); }); pn.addEventListener('change', ntRefresh); }
   // Pegar capturas con Ctrl+V en Nueva operación
   document.addEventListener('paste', e => {
     if (document.body.getAttribute('data-page') !== 'new' || !e.clipboardData) return;
@@ -4909,7 +4995,9 @@ function ntApplyDefaults(){
     strat.value=d.strat;
     if(typeof loadStratChecklist==='function') loadStratChecklist();
   }
-  ntPnlIsAuto=true;
+  // Al volver a un registro a medias, un P&L puesto a mano se respeta
+  const pnl=document.getElementById('f-pnl');
+  ntPnlIsAuto=!pnl.value || pnl.classList.contains('nt-computed');
   ntAutoCalc();
 }
 
@@ -4918,33 +5006,32 @@ function ntPnlManual(){
   const el=document.getElementById('f-pnl');
   ntPnlIsAuto=false;
   if(el) el.classList.remove('nt-computed');
-  const tag=document.getElementById('nt-pnl-tag');
-  if(tag) tag.style.display='none';
   ntSyncResult();
 }
 
+// P&L que sale de entrada, salida y contratos (null si falta algún precio)
+function ntCalcPnl(){
+  const v=id=>(document.getElementById(id)||{}).value||'';
+  const e=parseFloat(v('f-entry')), x=parseFloat(v('f-exit')), s=parseFloat(v('f-size'))||1;
+  if(isNaN(e)||isNaN(x)) return null;
+  const cfg=NT_TICKS[(v('f-pair')||'MCL').toUpperCase().replace(/[^A-Z]/g,'')]||NT_TICKS['MCL'];
+  return ((v('f-dir')||'LONG')==='LONG' ? x-e : e-x)/cfg.tick*cfg.val*s;
+}
+// Cambia entre el resultado calculado y uno puesto a mano
+function ntPnlMode(){
+  const el=document.getElementById('f-pnl');
+  if(ntPnlIsAuto){ ntPnlManual(); ntRefresh(); el.focus(); el.select(); return; }
+  ntPnlIsAuto=true; el.value=''; ntAutoCalc(); ntRefresh();
+}
+window.ntPnlMode=ntPnlMode;
+
 function ntAutoCalc(){
-  const eEl=document.getElementById('f-entry');
-  const xEl=document.getElementById('f-exit');
-  const sEl=document.getElementById('f-size');
   const pEl=document.getElementById('f-pnl');
-  const dEl=document.getElementById('f-dir');
-  const pair=(document.getElementById('f-pair')||{}).value||'';
-  if(!eEl||!xEl||!pEl) return;
-
-  const e=parseFloat(eEl.value), x=parseFloat(xEl.value);
-  const s=parseFloat(sEl&&sEl.value)||1;
-  const tag=document.getElementById('nt-pnl-tag');
-
-  if(ntPnlIsAuto && !isNaN(e) && !isNaN(x)){
-    const key=(pair||'MCL').toUpperCase().replace(/[^A-Z]/g,'');
-    const cfg=NT_TICKS[key]||NT_TICKS['MCL'];
-    const dir=(dEl&&dEl.value)||'LONG';
-    const diff = dir==='LONG' ? (x-e) : (e-x);
-    const pnl = (diff/cfg.tick)*cfg.val*s;
-    pEl.value = pnl.toFixed(2);
-    pEl.classList.add('nt-computed');
-    if(tag) tag.style.display='inline-block';
+  if(!pEl) return;
+  if(ntPnlIsAuto){
+    const pnl=ntCalcPnl();
+    pEl.value = pnl===null ? '' : pnl.toFixed(2);
+    pEl.classList.toggle('nt-computed', pnl!==null);
   }
   ntSyncResult();
   if(typeof calcRR==='function') calcRR();
