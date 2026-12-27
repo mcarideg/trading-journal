@@ -8,6 +8,8 @@
 <meta http-equiv="Expires" content="0">
 <title>Trade Log</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-maskable-512.png">
 <meta name="theme-color" content="#F4F3F9">
 <script>
 // Tema elegido en Cuenta → Apariencia (claro por defecto). Va aquí para que no parpadee al abrir.
@@ -117,7 +119,7 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 .sidebar { background: var(--t-surf); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
 .sidebar-head { padding: 28px 20px 24px; border-bottom: 1px solid var(--border); }
 .logo { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--t-text); letter-spacing: 0; display: flex; align-items: center; gap: 8px; }
-.logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green);  }
+.logo-mark { width: 32px; height: 32px; flex: none; }
 
 .nav { padding: 16px 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
 .nav-item { display: flex; align-items: center; gap: 10px; padding: 7px 12px; border-radius: 4px; cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 400; transition: all 0.2s ease; border: none; background: none; width: calc(100% - 16px); margin: 0 8px; text-align: left; box-sizing: border-box; }
@@ -535,9 +537,8 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 .login-screen.hidden { display: none; }
 .lg-col { width: 100%; max-width: 380px; min-height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 24px 24px max(22px, env(safe-area-inset-bottom)); }
 .lg-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
-.lg-mark { width: 64px; height: 64px; border-radius: 18px; background: var(--t-acc); display: flex; align-items: center; justify-content: center; margin: 0 auto; }
-.lg-mark svg { width: 34px; height: 34px; }
-.lg-mark svg rect { fill: #fff; }
+.lg-mark { width: 64px; height: 64px; margin: 0 auto; }
+.lg-mark svg { width: 64px; height: 64px; display: block; }
 .lg-brand { text-align: center; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 14px 0 34px; }
 .lg-form { display: flex; flex-direction: column; gap: 10px; }
 .lg-in { width: 100%; box-sizing: border-box; height: 52px; background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 14px; padding: 0 16px; font-family: var(--sans); font-size: 16px; color: var(--t-text); outline: none; }
@@ -696,7 +697,6 @@ body { background: var(--t-bg); }
 .sidebar { background: var(--t-bg); border-right: 1px solid var(--t-line2); }
 .sidebar-head { padding: 26px 24px 4px; border-bottom: none; }
 .logo { font-family: var(--sans); font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--t-text); }
-.logo-dot { display: none; }
 .nav { padding: 18px 0 16px; gap: 4px; }
 .nav-cta-wrap { padding: 0 14px 18px; }
 .nav-cta { min-height: 42px; padding: 0 12px; border: none; border-radius: 11px; background: var(--t-acc); color: #fff; font-family: var(--sans); font-size: 14px; font-weight: 600; }
@@ -1420,7 +1420,7 @@ body { background: var(--t-bg); }
   #page-revisar, #page-patrones, #page-diario, #page-cuenta, #page-new .nt { padding-left: 0; padding-right: 0; }
   .sidebar { flex-direction: row; align-items: center; gap: 28px; padding-top: 18px; padding-bottom: 14px; border-right: none; }
   .sidebar-head { padding: 0; }
-  .logo { font-family: var(--disp); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+  .logo { font-family: var(--disp); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; gap: 10px; }
   .nav { flex-direction: row; align-items: center; gap: 4px; padding: 0; min-width: 0; }
   .nav-item, .nav-item:hover, .nav-item.active { width: auto; min-height: 42px; margin: 0; padding: 0 16px; border-radius: 999px; font-size: 15px; white-space: nowrap; }
   .nav-item.active, .nav-item.active:hover { background: var(--t-surf); color: var(--t-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--t-line); }
@@ -1608,7 +1608,7 @@ body { background: var(--t-bg); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261227-20'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261227-21'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1630,11 +1630,14 @@ body { background: var(--t-bg); }
 })();
 </script>
 
+<!-- Logo: la vela que escribe -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tl-mark" viewBox="0 0 512 512"><rect width="512" height="512" rx="115" fill="#6D28D9"/><g transform="rotate(40 256 256) translate(0 2)"><rect x="242" y="62" width="28" height="100" rx="14" fill="#fff"/><rect x="192" y="122" width="128" height="176" rx="28" fill="#fff"/><path d="M210 318H302Q322 318 316 337Q300 392 268 438Q256 454 244 438Q212 392 196 337Q190 318 210 318Z" fill="#C4A5FB"/><path d="M256 372V450" stroke="#6D28D9" stroke-width="13"/><circle cx="256" cy="368" r="15" fill="#6D28D9"/></g></symbol></svg>
+
 <!-- Login screen -->
 <div id="login-screen" class="login-screen">
   <div class="lg-col">
     <div class="lg-main">
-      <div class="lg-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="10" width="4.2" height="10.5" rx="2.1"/><rect x="9.9" y="4" width="4.2" height="16.5" rx="2.1"/><rect x="16.3" y="7.5" width="4.2" height="13" rx="2.1"/></svg></div>
+      <div class="lg-mark"><svg aria-hidden="true"><use href="#tl-mark"/></svg></div>
       <div class="lg-brand">Trade Log</div>
       <form class="lg-form" onsubmit="event.preventDefault();doLogin()" novalidate>
         <input type="email" id="login-email" class="lg-in" placeholder="Email" autocomplete="username" aria-label="Email">
@@ -1655,7 +1658,7 @@ body { background: var(--t-bg); }
   <!-- Barra de navegación (PC) -->
   <div class="sidebar">
     <div class="sidebar-head">
-      <div class="logo"><span class="logo-dot"></span><span class="sb-label">Trade Log</span></div>
+      <div class="logo"><svg class="logo-mark" aria-hidden="true"><use href="#tl-mark"/></svg><span class="sb-label">Trade Log</span></div>
     </div>
     <nav class="nav">
       <div class="nav-cta-wrap">
