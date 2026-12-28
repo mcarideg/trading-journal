@@ -948,11 +948,11 @@ body { background: var(--t-bg); }
 
 /* Cuenta en PC: lista estrecha y panel ancho */
 @media (min-width: 769px) {
-  .ct { display: grid; grid-template-columns: clamp(250px, 19.8vw, 400px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 56px; align-items: start; padding-top: 6px; }
+  .ct { display: grid; grid-template-columns: clamp(170px, 11.5vw, 240px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 clamp(24px, 1.9vw, 40px); align-items: start; padding-top: 2px; }
   .ct-wrap { display: contents; }
-  .ct .ct-title { font-size: 34px; line-height: 1.1; }
-  .ct-menu { grid-row: 2; margin-top: 24px; padding: 0; background: none; border: none; border-radius: 0; }
-  .ct-mi { min-height: 55px; padding: 0 18px; border: 1px solid transparent; border-radius: 16px; color: var(--t-mut); font-size: 16px; font-weight: 500; }
+  .ct .ct-title { font-size: 28px; line-height: 38px; }
+  .ct-menu { grid-row: 2; margin-top: 14px; padding: 0; background: none; border: none; border-radius: 0; }
+  .ct-mi { min-height: 44px; padding: 0 15px; border: 1px solid transparent; border-radius: 13px; color: var(--t-mut); font-size: 15px; font-weight: 500; }
   .ct-mi:first-child { border-top: 1px solid transparent; }
   .ct-mi:hover { color: var(--t-text); }
   .ct-mi.on { background: var(--t-surf); border-color: var(--t-line); color: var(--t-text); }
@@ -1013,6 +1013,54 @@ textarea.st-name:hover { border-color: var(--t-line); }
   .st-bar { padding: 12px; }
   .st-bar span { display: none; }
   .st-bar button { flex: 1; }
+}
+/* Cuenta en PC: mismo diseño, tamaños más contenidos */
+@media (min-width: 769px) {
+  .ct-h { font-size: 34px; line-height: 38px; }
+  .ct-pane .aj-b { min-height: 38px; padding: 0 16px; border-radius: 12px; font-size: 14px; }
+  .ct-pane .aj, .py-c { margin-top: 14px; border-radius: 20px; }
+  .aj-r { min-height: 70px; padding: 12px 24px; }
+  .aj-r h2 { margin-left: 4px; font-size: 16px; }
+  .aj-ic { width: 36px; height: 36px; flex-basis: 36px; border-radius: 11px; }
+  .aj-ic svg { width: 19px; height: 19px; }
+  .aj-n { font-size: 14.5px; }
+  .aj-c input { height: 38px; border-radius: 12px; font-size: 14.5px; }
+  .aj-seg { padding: 3px; border-radius: 12px; }
+  .aj-seg button { height: 32px; padding: 0 16px; border-radius: 9px; font-size: 14px; }
+  .aj-sw { width: 46px; height: 26px; }
+  .aj-sw::after { width: 20px; height: 20px; }
+  .aj-sw[aria-checked="true"]::after { transform: translateX(20px); }
+  .aj-del { min-height: 38px; margin: 10px 0 0 13px; font-size: 14.5px; }
+  .aj-del svg { width: 17px; height: 17px; }
+  .py-h { min-height: 38px; }
+  .py-c { padding: 22px 26px 26px; }
+  .py-t { margin-bottom: 18px; }
+  .py-t b { font-size: 42px; }
+  .py-t div > span { font-size: 14px; }
+  .py-y { font-size: 15.5px; }
+  .py-y button { width: 36px; height: 36px; }
+  .py-g { gap: 10px; }
+  .py-m { height: 88px; padding: 12px 15px; border-radius: 14px; font-size: 14px; }
+  .py-m b { font-size: clamp(14.5px, 1vw, 19px); }
+  .py-l { margin-top: 14px; border-radius: 20px; }
+  .py-l button { min-height: 66px; padding: 10px 24px; }
+  .py-l b { font-size: 16px; }
+  .py-l small { margin-top: 2px; font-size: 14px; }
+  .py-l em { font-size: 17px; }
+  .st-tabs { gap: 8px; margin-bottom: 18px; }
+  .st-tabs .rv-chip { min-height: 38px; padding: 0 16px; font-size: 14px; }
+  .st-new { width: 38px; height: 38px; flex-basis: 38px; margin-left: 2px; }
+  .st-name { font-size: 34px; }
+  .st-del { width: 38px; height: 38px; flex-basis: 38px; margin-top: 5px; }
+  .st-cards { gap: 16px; margin-top: 12px; }
+  .st-card { padding: 20px 24px 8px; border-radius: 20px; }
+  .st-card h2 { gap: 12px; margin-bottom: 7px; font-size: 17px; }
+  .st-card .st-ic { width: 34px; height: 34px; flex-basis: 34px; border-radius: 10px; }
+  .st-card .st-ic svg { width: 18px; height: 18px; }
+  .st-r textarea, .st-add { padding: 12px 0; font-size: 15.5px; }
+  .st-ctx { margin-top: 16px; border-radius: 20px; }
+  .st-ctx summary { min-height: 58px; padding: 0 24px; border-radius: 20px; font-size: 15.5px; }
+  .st-ctx textarea { width: calc(100% - 48px); margin: 0 24px 22px; font-size: 15px; }
 }
 
 /* ═══ DIARIO en PC = diseño del móvil ═══ */
@@ -1494,7 +1542,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-26'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-27'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
