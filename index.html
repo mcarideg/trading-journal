@@ -737,11 +737,11 @@ body { background: var(--t-bg); }
 .pt-c { min-width: 0; box-sizing: border-box; padding: 26px 30px 28px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); }
 .pt-c[hidden], .pt-cols[hidden] { display: none; }
 .pt-c h2 { margin: 0 0 20px; font-size: 17px; font-weight: 600; color: var(--t-text); }
-.pt-e { display: grid; grid-template-columns: minmax(0, 186px) minmax(0, 1fr) 30px; align-items: center; gap: 14px; padding: 12px 0; font-size: 16px; color: var(--t-mut); }
+.pt-e { display: grid; grid-template-columns: minmax(0, 186px) minmax(0, 1fr) 78px; align-items: center; gap: 14px; padding: 12px 0; font-size: 16px; color: var(--t-mut); }
 .pt-e i { display: block; height: 16px; min-width: 4px; border-radius: 0 6px 6px 0; background: var(--t-track); }
 .pt-e.top { color: var(--t-text); }
-.pt-e.top i { background: var(--t-acc2); }
-.pt-e b { font-family: var(--num); font-weight: 600; text-align: right; color: var(--t-text); }
+.pt-e.top i { background: var(--t-loss); opacity: .85; }
+.pt-e b { min-width: 68px; font-family: var(--num); font-weight: 600; text-align: right; color: var(--t-loss); }
 /* Barras de resultado medio: misma escala en Salidas y Ejecución, con el cero a la misma altura */
 .pt-bars { display: flex; }
 .pt-b { flex: 1; min-width: 0; padding: 0 9px; border: none; background: none; color: var(--t-mut); font-family: var(--sans); text-align: center; cursor: default; }
@@ -820,9 +820,8 @@ body { background: var(--t-bg); }
   .pt-cols { gap: 14px; }
   .pt-c { padding: 20px 20px 22px; border-radius: 20px; }
   .pt-c h2 { margin-bottom: 14px; }
-  .pt-e { display: flex; gap: 12px; padding: 9px 0; font-size: 15px; }
-  .pt-e i { order: -1; flex: 0 0 auto; height: 14px; max-width: 34%; }
-  .pt-e b { margin-left: auto; }
+  .pt-e { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; padding: 9px 0; font-size: 15px; }
+  .pt-e i { order: 3; grid-column: 1 / -1; height: 9px; }
   .pt-bx { height: 120px; }
   .pt-res { display: block; margin-top: 14px; }
   .pt-svg { height: 130px; margin-top: 16px; }
@@ -1542,7 +1541,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-27'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-28'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -4055,15 +4054,15 @@ function renderPatrones() {
   const avgPnl = list => list.length ? list.reduce((a, t) => a + pnlOf(t), 0) / list.length : null;
   const colOf = v => v === null ? C_FLAT : Math.round(v) > 0 ? C_WIN : Math.round(v) < 0 ? C_LOSS : C_FLAT;
 
-  // ── Errores: cuántas veces se marca cada uno ──
+  // ── Errores: lo perdido en las operaciones marcadas con cada uno ──
   const cnt = {};
-  pool.forEach(t => (t.mistakes || []).forEach(m => { cnt[m] = (cnt[m] || 0) + 1; }));
-  const errs = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
-  const top = errs[0];
-  big.textContent = top && top[1] >= 2 ? PT_FRASE[top[0]] || top[0] : 'Aún no se repite nada';
+  pool.forEach(t => new Set(t.mistakes || []).forEach(m => { const c = cnt[m] = cnt[m] || [0, 0]; c[0]++; c[1] += pnlOf(t); }));
+  const errs = Object.entries(cnt).map(([m, [n, v]]) => [m, n, v]).filter(e => Math.round(e[2]) < 0).sort((a, b) => a[2] - b[2]);
+  const top = errs.find(e => e[1] >= 2);
+  big.textContent = top ? PT_FRASE[top[0]] || top[0] : 'Aún no se repite nada';
   // Cada tarjeta sale solo si tiene datos
   const card = (id, title, html) => { const el = g(id); el.hidden = !html; el.innerHTML = html ? `<h2>${title}</h2>${html}` : ''; };
-  card('pat-errs', 'Errores', errs.slice(0, 5).map(([m, n], i) => `<div class="pt-e${i ? '' : ' top'}"><span>${escHtml(m)}</span><i style="width:${n / top[1] * 100}%"></i><b>${n}</b></div>`).join(''));
+  card('pat-errs', 'Lo que te cuesta', errs.slice(0, 5).map(([m, n, v]) => `<div class="pt-e${top && m === top[0] ? ' top' : ''}" title="${n} ${n === 1 ? 'operación' : 'operaciones'}"><span>${escHtml(m)}</span><i style="width:${v / errs[0][2] * 100}%"></i><b>${fmtUsd(v)}</b></div>`).join(''));
 
   // ── Resultado medio según el motivo de salida marcado y según la ejecución ──
   const ex = {};
