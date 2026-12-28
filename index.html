@@ -872,23 +872,9 @@ body { background: var(--t-bg); }
 .ct-top { display: none; }
 .ct-wrap { display: flex; gap: 24px; margin-top: 26px; align-items: flex-start; }
 .ct-menu { flex: 1 1 auto; min-width: 0; }
-.ct-sec { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t-dim); margin: 22px 4px 8px; }
-.ct-sec:first-child { margin-top: 0; }
-.ct-group { background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 16px; overflow: hidden; }
-.ct-mi { width: 100%; display: flex; align-items: center; gap: 14px; padding: 16px 18px; background: transparent; border: none; border-top: 1px solid var(--t-line); color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
+.ct-menu { background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 22px; padding: 4px 18px; }
+.ct-mi { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 58px; padding: 0; background: transparent; border: none; border-top: 1px solid var(--t-line); color: var(--t-text); font-family: var(--sans); font-size: 17px; text-align: left; cursor: pointer; }
 .ct-mi:first-child { border-top: none; }
-.ct-mi:hover { background: var(--t-hover); }
-.ct-mi.on { background: var(--t-acc-sf); }
-.ct-ic { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 10px; background: var(--t-chip); color: var(--t-soft); display: flex; align-items: center; justify-content: center; }
-.ct-ic svg { width: 19px; height: 19px; }
-.ct-mi.on .ct-ic { background: var(--t-acc-bg); color: var(--t-acc-on); }
-.ct-mt { flex: 1; min-width: 0; }
-.ct-mt b { display: block; font-size: 15px; font-weight: 500; }
-.ct-mi.on .ct-mt b { color: var(--t-acc-on); }
-.ct-mt span { display: block; font-size: 12px; color: var(--t-dim); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ct-val { font-family: var(--num); font-size: 14px; color: var(--t-soft); }
-.ct-pill { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--t-amb-bg); color: var(--t-amb); }
-.ct-pill.ok { background: var(--t-win-bg); color: var(--t-win2); }
 .ct-chev { color: var(--t-faint); flex: 0 0 16px; }
 .ct-pane { flex: 0 0 440px; min-width: 0; background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 16px; overflow: hidden; }
 .ct-ph { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 18px 16px; }
@@ -908,7 +894,6 @@ body { background: var(--t-bg); }
 .ct-pr:first-child { border-top: none; }
 .ct-pr:hover { background: var(--t-hover); }
 .ct-pd { display: block; font-size: 13px; color: var(--t-soft); }
-.ct-pd.ct-strong { font-size: 14px; font-weight: 500; color: var(--t-text); }
 .ct-pn { display: block; font-size: 12px; color: var(--t-dim); margin-top: 2px; }
 .ct-pa { font-family: var(--num); font-size: 14px; font-weight: 600; color: var(--t-win); }
 .ct-empty { padding: 18px; font-size: 13px; line-height: 1.45; color: var(--t-dim); }
@@ -930,11 +915,8 @@ body { background: var(--t-bg); }
   #page-cuenta.ct-open .ct-top { display: block; margin: -16px 0 10px; }
   #page-cuenta.ct-open .ct-pane { display: block; }
   #page-cuenta.ct-open .ct-wrap { margin-top: 0; }
-  .ct-mi .ct-chev { display: block; }
   .ct-plist { max-height: none; }
-  .ct-mi.on { background: transparent; }
-  .ct-mi.on .ct-ic { background: var(--t-chip); color: var(--t-soft); }
-  .ct-mi.on .ct-mt b { color: var(--t-text); }
+  .ct-pane.st { background: none; border: none; border-radius: 0; overflow: visible; }
 }
 
 /* Cuenta en PC: lista estrecha y panel ancho */
@@ -942,15 +924,12 @@ body { background: var(--t-bg); }
   .ct { display: grid; grid-template-columns: clamp(250px, 19.8vw, 400px) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 56px; align-items: start; padding-top: 6px; }
   .ct-wrap { display: contents; }
   .ct .ct-title { font-size: 34px; line-height: 1.1; }
-  .ct-menu { grid-row: 2; margin-top: 24px; }
-  .ct-menu .ct-sec, .ct-mi .ct-ic, .ct-mi .ct-chev, .ct-mi .ct-val, .ct-mi .ct-pill { display: none; }
-  .ct-group { border: none; border-radius: 0; background: none; overflow: visible; }
-  .ct-mi { padding: 15px 17px; border: 1px solid transparent; border-radius: 16px; }
+  .ct-menu { grid-row: 2; margin-top: 24px; padding: 0; background: none; border: none; border-radius: 0; }
+  .ct-mi { min-height: 55px; padding: 0 18px; border: 1px solid transparent; border-radius: 16px; color: var(--t-mut); font-size: 16px; font-weight: 500; }
   .ct-mi:first-child { border-top: 1px solid transparent; }
-  .ct-mi.on { background: var(--t-surf); border-color: var(--t-line); }
-  .ct-mt b { font-size: 16px; }
-  .ct-mi.on .ct-mt b { color: var(--t-text); }
-  .ct-mt span { margin-top: 4px; font-size: 13px; color: var(--t-mut); }
+  .ct-mi:hover { color: var(--t-text); }
+  .ct-mi.on { background: var(--t-surf); border-color: var(--t-line); color: var(--t-text); }
+  .ct-mi .ct-chev { display: none; }
   .ct-pane { grid-column: 2; grid-row: 1 / span 2; background: none; border: none; border-radius: 0; overflow: visible; }
   .ct-ph { max-width: 820px; padding: 0 0 22px; }
   .ct-ph .ct-k { font-family: var(--disp); font-size: 34px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; text-transform: none; color: var(--t-text); }
@@ -967,33 +946,61 @@ body { background: var(--t-bg); }
   .ct-body { padding: 22px 24px 24px; border-radius: 20px; }
   .ct-body > .ct-actions:first-child { margin-top: 0; }
 }
-/* Estrategias editables en el panel (PC) */
-.st-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 34px; }
+/* Estrategias editables en el panel */
+.st-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 32px; }
 .st-tabs .rv-chip { min-height: 42px; padding: 0 17px; font-size: 15px; }
-.st-tabs .rv-ghost { margin-left: auto; border-radius: 16px; }
-.st-name { display: block; width: 100%; box-sizing: border-box; margin: 0 0 0 -12px; padding: 4px 12px; border: 1px solid transparent; border-radius: 14px; background: transparent; color: var(--t-text); font-family: var(--disp); font-size: 40px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
-.st-name:hover { border-color: var(--t-line); }
+.st-new { width: 42px; height: 42px; flex: 0 0 42px; margin-left: 4px; padding: 0; border: 1px solid var(--t-bd); border-radius: 50%; background: none; color: var(--t-soft); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.st-new:hover { border-color: var(--t-bd2); color: var(--t-text); }
+.st-top { display: flex; align-items: flex-start; gap: 12px; }
+.st-name { display: block; flex: 1; min-width: 0; box-sizing: border-box; margin: 0 0 0 -12px; padding: 4px 12px; border: 1px solid transparent; border-radius: 14px; background: transparent; resize: none; field-sizing: content; color: var(--t-text); font-family: var(--disp); font-size: 42px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; }
+textarea.st-name:hover { border-color: var(--t-line); }
 .st-name:focus { outline: none; border-color: var(--t-acc-bd); background: var(--t-in); }
 .st-name::placeholder { color: var(--t-faint); }
-.st-n { margin: 6px 0 0; font-size: 15px; color: var(--t-mut); }
-.st-card { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px 56px; margin-top: 28px; padding: 28px 32px 24px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); }
-.st-card h2, .st-ctx label { display: block; margin: 0 0 8px; font-size: 17px; font-weight: 600; color: var(--t-text); }
+.st-first { margin-top: 20px; }
+.st-del { width: 42px; height: 42px; flex: 0 0 42px; margin-top: 8px; padding: 0; border: none; border-radius: 12px; background: none; color: var(--t-dim); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.st-del:hover { background: var(--t-loss-bg); color: var(--t-loss); }
+.st-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 18px; margin-top: 20px; }
+.st-card { min-width: 0; padding: 26px 30px 12px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); }
+.st-card h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; font-size: 20px; font-weight: 600; color: var(--t-text); }
+.st-ic { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; background: var(--t-chip); color: var(--t-soft); display: flex; align-items: center; justify-content: center; }
+.st-ic.in { background: var(--t-win-bg); color: var(--t-win2); }
+.st-ic.out { background: var(--t-loss-bg); color: var(--t-loss2); }
 .st-r { display: flex; align-items: center; border-bottom: 1px solid var(--t-line); }
-.st-r textarea, .st-add { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; padding: 13px 0; border: none; background: transparent; resize: none; field-sizing: content; color: var(--t-text); font-family: var(--sans); font-size: 16px; line-height: 1.4; }
+.st-r textarea, .st-add { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; padding: 15px 0; border: none; background: transparent; resize: none; field-sizing: content; color: var(--t-text); font-family: var(--sans); font-size: 17px; line-height: 1.35; }
 .st-r textarea:focus, .st-add:focus { outline: none; }
 .st-r:focus-within { border-color: var(--t-acc-bd); }
-.st-r button { flex: 0 0 38px; height: 38px; margin-right: -12px; padding: 0; border: none; background: none; color: var(--t-dim); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.st-r button { flex: 0 0 38px; height: 38px; margin-right: -12px; padding: 0; border: none; background: none; color: var(--t-dim); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: 0; pointer-events: none; }
+.st-r:focus-within button { opacity: 1; pointer-events: auto; }
+@media (hover: hover) { .st-r:hover button { opacity: 1; pointer-events: auto; } }
 .st-r button:hover { color: var(--t-loss); }
-.st-add::placeholder { color: var(--t-acc-tx); opacity: 1; }
-.st-ctx { margin-top: 34px; }
-.st-ctx p { margin: 0 0 10px; font-size: 14px; color: var(--t-mut); }
-.st-ctx textarea { display: block; width: 100%; min-height: 120px; max-height: 420px; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--t-bd); border-radius: 18px; background: var(--t-in); color: var(--t-text); font-family: var(--sans); font-size: 16px; line-height: 1.55; resize: vertical; field-sizing: content; }
+.st-plus { display: flex; align-items: center; gap: 12px; color: var(--t-acc-tx); cursor: pointer; }
+.st-plus svg { flex: 0 0 21px; }
+.st-ctx { margin-top: 18px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); }
+.st-ctx summary { display: flex; align-items: center; justify-content: space-between; min-height: 70px; box-sizing: border-box; padding: 0 32px; border-radius: 22px; list-style: none; font-size: 17px; font-weight: 600; color: var(--t-text); cursor: pointer; }
+.st-ctx summary::-webkit-details-marker { display: none; }
+.st-ctx summary svg { color: var(--t-mut); }
+.st-ctx[open] summary svg { transform: rotate(180deg); }
+.st-ctx textarea { display: block; width: calc(100% - 60px); min-height: 120px; max-height: 420px; margin: 0 30px 28px; box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--t-bd); border-radius: 18px; background: var(--t-in); color: var(--t-text); font-family: var(--sans); font-size: 16px; line-height: 1.55; resize: vertical; field-sizing: content; }
 .st-ctx textarea:focus { outline: none; border-color: var(--t-acc-bd); }
-.st-foot { margin-top: 18px; font-size: 14px; }
-.st-foot .rv-link { color: var(--t-loss); }
 .st-bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 18px; padding: 14px 16px 14px 22px; border: 1px solid var(--t-bd); border-radius: 18px; background: var(--t-surf); font-size: 15px; color: var(--t-soft); }
 .st-bar span { margin-right: auto; }
 .st-bar[hidden] { display: none; }
+@media (max-width: 768px) {
+  .st-tabs { gap: 7px; margin-bottom: 22px; }
+  .st-tabs .rv-chip { padding: 0 13px; }
+  .st-new { margin-left: 0; }
+  .st-name { font-size: 34px; }
+  .st-del { margin-top: 3px; }
+  .st-cards { gap: 14px; margin-top: 16px; }
+  .st-card { padding: 20px 20px 6px; }
+  .st-r textarea, .st-add { padding: 13px 0; font-size: 16px; }
+  .st-ctx { margin-top: 14px; }
+  .st-ctx summary { min-height: 62px; padding: 0 20px; }
+  .st-ctx textarea { width: calc(100% - 40px); margin: 0 20px 20px; }
+  .st-bar { padding: 12px; }
+  .st-bar span { display: none; }
+  .st-bar button { flex: 1; }
+}
 
 /* ═══ DIARIO en PC = diseño del móvil ═══ */
 @media (min-width: 769px) {
@@ -1129,34 +1136,11 @@ body { background: var(--t-bg); }
   .dtx-f { padding: 12px 20px max(14px, env(safe-area-inset-bottom)); }
 }
 
-/* ═══ Ventana de estrategia ═══ */
-.dmx.smx { width: 560px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
-.smx-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 24px; }
+/* ═══ Piezas de la ventana de payout ═══ */
 .smx-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 24px 4px; }
 .smx-title { margin: 0; font-family: var(--sans); font-size: 18px; font-weight: 600; color: var(--t-text); letter-spacing: 0; }
 .smx-in { padding: 0 24px; }
 .smx-k { display: block; font-size: 13px; color: var(--t-mut); margin: 18px 0 8px; }
-#strat-modal .smx-inp { width: 100%; box-sizing: border-box; background: var(--t-in); border: 1px solid var(--t-bd); border-radius: 12px; padding: 12px 14px; font-family: var(--sans); font-size: 15px; color: var(--t-text); outline: none; }
-#strat-modal .smx-inp:focus { border-color: var(--t-acc-fo); }
-#strat-modal .smx-ta { min-height: 120px; resize: vertical; font-size: 14px; line-height: 1.45; color: var(--t-soft); margin-top: 12px; }
-.smx-sec { display: flex; justify-content: space-between; align-items: baseline; margin-top: 24px; }
-.smx-st { font-size: 15px; font-weight: 600; color: var(--t-text); }
-.smx-n { font-family: var(--num); font-size: 13px; color: var(--t-mut); }
-.smx-hint { font-size: 13px; color: var(--t-dim); margin: 4px 0 0; }
-.smx-grp { margin-top: 14px; border: 1px solid var(--t-line2); border-radius: 14px; background: var(--t-in); overflow: hidden; }
-.smx-gh { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t-mut); border-bottom: 1px solid var(--t-line2); }
-.smx-gh i { width: 7px; height: 7px; border-radius: 50%; }
-.smx-gh span { margin-left: auto; font-family: var(--num); letter-spacing: 0; font-weight: 500; color: var(--t-faint); }
-.smx-r { display: flex; align-items: center; gap: 10px; padding: 9px 8px 9px 14px; font-size: 14px; color: var(--t-text); border-bottom: 1px solid var(--t-line2); }
-.smx-r span { flex: 1; min-width: 0; line-height: 1.35; overflow-wrap: anywhere; }
-.smx-rx { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 8px; border: none; background: transparent; color: var(--t-faint); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-.smx-rx:hover { color: var(--t-loss); background: var(--t-loss-bg); }
-.smx-addr { display: flex; align-items: center; gap: 8px; padding: 4px 14px; }
-.smx-p { font-size: 16px; line-height: 1; width: 12px; text-align: center; }
-#strat-modal .smx-add { flex: 1; min-width: 0; height: 38px; background: transparent; border: none; outline: none; padding: 0; font-family: var(--sans); font-size: 14px; color: var(--t-text); }
-#strat-modal .smx-add::placeholder { color: var(--t-faint); }
-.smx-enter { font-size: 12px; color: var(--t-faint); white-space: nowrap; }
-#strat-modal .smx-add:placeholder-shown + .smx-enter { display: none; }
 .smx-f { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 16px 24px; border-top: 1px solid var(--t-line); background: var(--t-surf); }
 .smx-b { min-height: 42px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--t-bd); background: transparent; color: var(--t-soft); font-family: var(--sans); font-size: 14px; cursor: pointer; }
 .smx-f .smx-b:not(.p) { margin-left: auto; }
@@ -1164,11 +1148,8 @@ body { background: var(--t-bg); }
 .smx-b.p { background: var(--t-acc); border-color: var(--t-acc); color: #fff; font-weight: 600; }
 .smx-b.p:hover { background: var(--t-acc-h); }
 @media (max-width: 768px) {
-  #strat-modal { align-items: flex-end; }
-  .dmx.smx { width: 100%; max-height: 92vh; padding-bottom: 0; }
   .smx-h { padding: 12px 20px 4px; }
   .smx-in { padding: 0 20px; }
-  #strat-modal .smx-inp, #strat-modal .smx-add { font-size: 16px; }
   .smx-f { padding: 12px 20px max(14px, env(safe-area-inset-bottom)); }
 }
 
@@ -1569,7 +1550,7 @@ body { background: var(--t-bg); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-23'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-24'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1818,7 +1799,7 @@ body { background: var(--t-bg); }
       <!-- CUENTA -->
       <div id="page-cuenta" class="page">
         <div class="ct">
-          <div class="ct-top"><button type="button" class="rvm-back ct-back" onclick="ctBack()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>Cuenta</button></div>
+          <div class="ct-top"><button type="button" class="rvm-back ct-back" aria-label="Volver a Cuenta" onclick="ctBack()"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button></div>
           <h1 class="pg-title ct-title">Cuenta</h1>
           <div class="ct-wrap">
             <nav class="ct-menu" id="ct-menu" aria-label="Apartados de cuenta"></nav>
@@ -1876,33 +1857,6 @@ body { background: var(--t-bg); }
 </div>
 
 <!-- Estrategia modal -->
-<div class="modal-overlay" id="strat-modal">
-  <div class="dmx smx" role="dialog" aria-modal="true" aria-labelledby="sm-title">
-    <div class="dmx-handle" aria-hidden="true"></div>
-    <div class="smx-body">
-      <div class="smx-h">
-        <h2 class="smx-title" id="sm-title">Nueva estrategia</h2>
-        <button type="button" class="dmx-x" aria-label="Cerrar" onclick="closeStratModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
-      </div>
-      <div class="smx-in">
-        <label class="smx-k" for="sm-name">Nombre</label>
-        <input type="text" id="sm-name" class="smx-inp" placeholder="ej: ICT, SMC, Breakout…" autocomplete="off">
-        <div class="smx-sec"><span class="smx-st">Checklist</span><span class="smx-n" id="sm-count">0 reglas</span></div>
-        <p class="smx-hint">Lo que marcarás al registrar cada operación.</p>
-        <div id="sm-rules-list"></div>
-        <div class="smx-sec"><label class="smx-st" for="sm-context">Contexto para Feedback IA</label><span class="smx-n">opcional</span></div>
-        <p class="smx-hint">Se envía a la IA cuando pides feedback de una operación con esta estrategia.</p>
-        <textarea id="sm-context" class="smx-inp smx-ta" placeholder="Pega aquí los puntos clave de tus fuentes: lógica del setup, qué buscar, errores típicos, contexto de mercado ideal…"></textarea>
-      </div>
-    </div>
-    <div class="smx-f">
-      <button type="button" class="dtx-ib del" id="sm-delete-btn" aria-label="Eliminar estrategia" title="Eliminar" onclick="deleteStratFromModal()" style="display:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
-      <button type="button" class="smx-b" onclick="closeStratModal()">Cancelar</button>
-      <button type="button" class="smx-b p" onclick="saveStrat()">Guardar</button>
-    </div>
-  </div>
-</div>
-
 <!-- Payout modal -->
 <div class="modal-overlay" id="reset-confirm-modal" style="display:none;" onclick="closeResetConfirm()">
   <div class="modal-box" style="width:420px;max-width:92vw;padding:26px 28px;" onclick="event.stopPropagation()">
@@ -3148,7 +3102,6 @@ function closeLightbox() { document.getElementById('lightbox').classList.remove(
 
 
 // ── Strategies ──
-let editingStratId = null, tempRules = [];
 
 // saveStrategiesLocal defined above
 
@@ -3232,86 +3185,28 @@ function syncMobileKeyRow(which) {
 window.toggleKeyEditor = toggleKeyEditor;
 window.saveApiKeyM = saveApiKeyM; window.clearApiKeyM = clearApiKeyM;
 
-function openStratModal(id = null) {
-  editingStratId = id; tempRules = [];
-  const g = k => document.getElementById(k);
-  g('sm-name').value = ''; g('sm-context').value = '';
-  g('sm-delete-btn').style.display = 'none';
-  g('sm-title').textContent = 'Nueva estrategia';
-  if (id) {
-    const s = strategies.find(x => x.id === id);
-    if (s) { g('sm-title').textContent = 'Editar estrategia'; g('sm-name').value = s.name; g('sm-context').value = s.context || ''; tempRules = [...(s.rules || [])]; g('sm-delete-btn').style.display = 'flex'; }
-  }
-  renderRulesList();
-  const body = document.querySelector('#strat-modal .smx-body'); if (body) body.scrollTop = 0;
-  g('strat-modal').classList.remove('closing'); g('strat-modal').classList.add('open');
+// Cómo se leen las reglas y las estrategias en pantalla. Lo guardado no cambia
+const REGLAS_CORTAS = [
+  [/^que el precio (haya|ha) cruzado la sl( \(safety line\))?$/i, 'Cruza la safety line'],
+  [/^que el precio (haya|ha) tocado un nivel clave( de soporte o resistencia)?$/i, 'Toca un nivel clave'],
+  [/^que el precio (haya|ha) llegado a un nivel con el que me sienta satisfecho$/i, 'Me siento satisfecho'],
+  [/^setup de (bajo|mayor) riesgo( \(precio [^)]*\))?$/i, (m, n) => n + ' riesgo'],
+  [/^mercado en tendencia$/i, 'En tendencia']
+];
+function reglaCorta(x) {
+  const t = String(x || '').trim(), c = REGLAS_CORTAS.find(([re]) => re.test(t));
+  const v = c ? t.replace(c[0], c[1]) : t.replace(/^que (el precio )?(haya|ha) /i, 'ha ');
+  return v.charAt(0).toUpperCase() + v.slice(1);
 }
-
-function closeStratModal() { editingStratId = null; tempRules = []; closeOverlay('strat-modal'); }
-document.getElementById('strat-modal').addEventListener('click', e => { if (e.target === document.getElementById('strat-modal')) closeStratModal(); });
-
-const SM_CATS = [['Market Context', 'Contexto', 'var(--t-blue)'], ['Entry Criteria', 'Entrada', 'var(--t-violet)'], ['Exit Criteria', 'Salida', 'var(--t-amb)']];
-function addRuleInput(cat) {
-  const input = document.querySelector(`#sm-rules-list .smx-add[data-cat="${cat}"]`);
-  if (!input) return;
-  const val = input.value.trim(); if (!val) return;
-  tempRules.push({ text: val, category: cat });
-  renderRulesList();
-  const again = document.querySelector(`#sm-rules-list .smx-add[data-cat="${cat}"]`); if (again) again.focus();
-}
-function smxKey(e, cat) { if (e.key === 'Enter') { e.preventDefault(); addRuleInput(cat); } }
-function smxFlush() {
-  document.querySelectorAll('#sm-rules-list .smx-add').forEach(i => { const v = i.value.trim(); if (v) tempRules.push({ text: v, category: i.dataset.cat }); i.value = ''; });
-}
-
-// "Que el precio haya cruzado la SL" → "Ha cruzado la SL"
-function reglaCorta(x) { const v = String(x || '').replace(/^que (el precio )?(haya|ha) /i, 'ha '); return v.charAt(0).toUpperCase() + v.slice(1); }
+function stratCorta(x) { return String(x || '').replace(/ trendline break$/i, ''); }
 function ruleText(r) { return typeof r === 'string' ? r : r.text; }
 function ruleCategory(r) { return typeof r === 'string' ? 'Entry Criteria' : (r.category || 'Entry Criteria'); }
-
-function renderRulesList() {
-  const X = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
-  document.getElementById('sm-rules-list').innerHTML = SM_CATS.map(([cat, name, color]) => {
-    const rules = tempRules.map((r, i) => ({ r, i })).filter(x => ruleCategory(x.r) === cat);
-    return `<div class="smx-grp"><div class="smx-gh"><i style="background:${color}"></i>${name}<span>${rules.length}</span></div>` +
-      rules.map(x => `<div class="smx-r"><span>${escHtml(ruleText(x.r))}</span><button type="button" class="smx-rx" onclick="removeRule(${x.i})" aria-label="Quitar regla">${X}</button></div>`).join('') +
-      `<div class="smx-addr"><span class="smx-p" style="color:${color}">+</span><input type="text" class="smx-add" data-cat="${cat}" placeholder="Añadir regla" aria-label="Añadir regla de ${name}" onkeydown="smxKey(event,'${cat}')" autocomplete="off"><span class="smx-enter">Enter ↵</span></div></div>`;
-  }).join('');
-  const n = tempRules.length;
-  document.getElementById('sm-count').textContent = n + (n === 1 ? ' regla' : ' reglas');
-}
-
-function removeRule(i) { tempRules.splice(i, 1); renderRulesList(); }
-window.smxKey = smxKey;
-
-async function saveStrat() {
-  smxFlush();
-  const name = document.getElementById('sm-name').value.trim();
-  const context = document.getElementById('sm-context').value.trim();
-  if (!name) { showToast('❌ Introduce un nombre'); return; }
-  let strat;
-  if (editingStratId) {
-    const idx = strategies.findIndex(s => s.id === editingStratId);
-    strat = idx >= 0 ? { ...strategies[idx], name, rules: [...tempRules], context } : { id: editingStratId, name, rules: [...tempRules], context };
-  } else {
-    strat = { id: Date.now(), name, rules: [...tempRules], context };
-  }
-  await saveStrategyToFirestore(strat);
-  closeStratModal();
-  showToast('✅ Estrategia guardada');
-}
 
 async function deleteStrat(id) {
   if (!confirm('¿Eliminar esta estrategia?')) return;
   await removeStrategyFromFirestore(id);
-  closeStratModal();
   showToast('🗑 Estrategia eliminada');
 }
-function deleteStratFromModal() {
-  if (editingStratId != null) deleteStrat(editingStratId);
-}
-window.deleteStratFromModal = deleteStratFromModal;
-
 // ── Export / Import ──
 function exportData() {
   const payload = {
@@ -3628,11 +3523,6 @@ async function resetAllData() {
 }
 window.resetAllData = resetAllData;
 window.importData = importData;
-window.openStratModal = openStratModal;
-window.closeStratModal = closeStratModal;
-window.addRuleInput = addRuleInput;
-window.removeRule = removeRule;
-window.saveStrat = saveStrat;
 window.saveStrategyToFirestore = saveStrategyToFirestore;
 window.deleteStrat = deleteStrat;
 window.migrateLocalStrategies = migrateLocalStrategies;
@@ -4412,15 +4302,6 @@ function renderDiarioMobileCal() {
 // ═══ CUENTA: lista de apartados + panel compacto ═══
 let ctSel = 'estrategias';
 let ctOpen = false;   // móvil: apartado abierto a pantalla completa
-const CT_ICONS = {
-  tema: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>',
-  payouts: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3.5" x2="12" y2="20.5"/><path d="M16 7.4c-1-1.2-2.5-1.7-4-1.7-2.2 0-4 1.1-4 3s1.8 2.7 4 3 4 1.1 4 3-1.8 3-4 3c-1.6 0-3.1-.6-4-1.8"/></svg>',
-  estrategias: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l2 2 3-3.5"/><path d="M4 15l2 2 3-3.5"/><line x1="12.5" y1="8" x2="20" y2="8"/><line x1="12.5" y1="16" x2="20" y2="16"/></svg>',
-  ia: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3l1.7 4.8L17.5 9.5 12.7 11.2 11 16l-1.7-4.8L4.5 9.5l4.8-1.7z"/><path d="M18 14.5l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z"/></svg>',
-  datos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10"/><polyline points="8 10 12 14 16 10"/><path d="M4.5 15.5v2a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-2"/></svg>',
-  avisos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
-  sesion: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.4 3.9-5 7-5s5.8 1.6 7 5"/></svg>'
-};
 const CT_CHEV = '<svg class="ct-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>';
 const MES_ES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function ctDate(ds, year) { const p = String(ds || '').split('-'); return p.length === 3 ? `${parseInt(p[2], 10)} ${MES_ES[parseInt(p[1], 10) - 1]}${year ? ' ' + p[0] : ''}` : '—'; }
@@ -4437,12 +4318,12 @@ function setTema(t) { localStorage.setItem('tema', t); aplicarTema(t); renderCue
 window.setTema = setTema;
 
 function ctPick(id) { stFlush(); ctSel = id; ctOpen = true; renderCuenta(true); const c = document.querySelector('.content'); if (c && window.innerWidth <= 768) c.scrollTop = 0; }
-function ctBack() { ctOpen = false; renderCuenta(); }
+function ctBack() { stFlush(); ctOpen = false; renderCuenta(); }
 window.ctPick = ctPick; window.ctBack = ctBack;
 
-// ── Estrategias en PC: se editan en el propio panel ──
+// ── Estrategias: se editan en el propio panel ──
 // ST.d guarda los cambios sin guardar de cada estrategia ('nueva' = una por crear)
-const ST = { id: null, d: {} };
+const ST = { id: null, d: {}, ctx: false };
 const ST_X = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
 function stFind() { return strategies.find(s => String(s.id) === ST.id); }
 function stBase() { const s = stFind() || {}; return { name: s.name || '', rules: (s.rules || []).map(r => ({ text: ruleText(r), category: ruleCategory(r) })), context: s.context || '' }; }
@@ -4453,7 +4334,8 @@ function stDirty() {
 }
 function stTouch() { const b = document.getElementById('st-bar'); if (b) b.hidden = ST.id !== 'nueva' && !stDirty(); }
 function stPick(id) { stFlush(); ST.id = String(id); renderCuenta(true); if (ST.id === 'nueva') document.getElementById('st-name').focus(); }
-function stSet(k, v) { stDraft()[k] = v; stTouch(); }
+function stSet(k, v) { stDraft()[k] = k === 'name' ? v.replace(/\s*\n\s*/g, ' ') : v; stTouch(); }
+function stCtx(on) { ST.ctx = on; }
 function stRule(i, v) { stDraft().rules[i].text = v.replace(/\s*\n\s*/g, ' '); stTouch(); }
 function stRemove(i) { stFlush(); stDraft().rules.splice(i, 1); renderCuenta(true); }
 function stFlush() { document.querySelectorAll('.st-add').forEach(i => { const v = i.value.trim(); if (v) stDraft().rules.push({ text: v, category: i.dataset.cat }); i.value = ''; }); }
@@ -4482,22 +4364,25 @@ async function stDelete() {
   const s = stFind(); if (!s) return;
   await deleteStrat(s.id);
 }
-window.stPick = stPick; window.stSet = stSet; window.stRule = stRule; window.stRemove = stRemove; window.stTouch = stTouch;
+window.stPick = stPick; window.stSet = stSet; window.stCtx = stCtx; window.stRule = stRule; window.stRemove = stRemove; window.stTouch = stTouch;
 window.stAddKey = stAddKey; window.stDiscard = stDiscard; window.stSave = stSave; window.stDelete = stDelete;
+const ST_CATS = [
+  ['Entry Criteria', 'Entrar', 'in', '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h11M11 8l4 4-4 4"/>'],
+  ['Exit Criteria', 'Salir', 'out', '<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M20 12H10M16 8l4 4-4 4"/>'],
+  ['Market Context', 'Contexto', 'mc', '<path d="M4 17l5-5 4 4 7-8"/>']
+];
 function stHtml() {
+  const ico = (p, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`, mas = '<path d="M12 5v14M5 12h14"/>';
   if (ST.id !== 'nueva' && !stFind()) ST.id = strategies.length ? String(strategies[0].id) : null;
-  if (!ST.id) return `<div class="ct-ph"><div><div class="ct-k">Estrategias</div><div class="ct-sub">Las reglas que marcas al registrar cada operación.</div></div></div><button type="button" class="rv-primary" onclick="stPick('nueva')">Crear la primera</button>`;
-  const isNew = ST.id === 'nueva', d = ST.d[ST.id] || stBase();
-  const n = isNew ? 0 : trades.filter(t => t.checklist && String(t.checklist.stratId) === ST.id).length;
+  if (!ST.id) return `<h2 class="st-name">Estrategias</h2><button type="button" class="rv-primary st-first" onclick="stPick('nueva')">Crear la primera</button>`;
+  const isNew = ST.id === 'nueva', d = ST.d[ST.id] || stBase(), enter = `onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}"`;
   const tab = (id, label) => `<button type="button" class="rv-chip${ST.id === String(id) ? ' on' : ''}" aria-pressed="${ST.id === String(id)}" onclick="stPick('${escHtml(String(id))}')">${escHtml(label)}</button>`;
-  // El contexto solo sale aparte si la estrategia ya tiene reglas de ese tipo
-  const cols = [['Market Context', 'Contexto'], ['Entry Criteria', 'Para entrar'], ['Exit Criteria', 'Para salir']].filter(([c]) => c !== 'Market Context' || d.rules.some(r => r.category === c));
-  return `<div class="st-tabs">${strategies.map(s => tab(s.id, s.name)).join('')}${isNew ? tab('nueva', 'Nueva') : '<button type="button" class="rv-ghost" onclick="stPick(\'nueva\')">Nueva estrategia</button>'}</div>
-    <input type="text" class="st-name" id="st-name" value="${escHtml(d.name)}" placeholder="Nombre de la estrategia" aria-label="Nombre de la estrategia" autocomplete="off" oninput="stSet('name',this.value)">
-    <p class="st-n">${isNew ? 'Escribe sus reglas y las verás al registrar cada operación.' : n ? `${n} ${n === 1 ? 'operación' : 'operaciones'} con esta estrategia` : 'Aún sin operaciones con esta estrategia'}</p>
-    <div class="st-card">${cols.map(([cat, name]) => `<section><h2>${name}</h2>${d.rules.map((r, i) => r.category !== cat ? '' : `<div class="st-r"><textarea rows="1" aria-label="Regla" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur()}" oninput="stRule(${i},this.value)">${escHtml(r.text)}</textarea><button type="button" aria-label="Quitar regla" title="Quitar" onclick="stRemove(${i})">${ST_X}</button></div>`).join('')}<input type="text" class="st-add" data-cat="${cat}" placeholder="Añadir regla" aria-label="Añadir regla: ${name}" autocomplete="off" enterkeyhint="done" oninput="stTouch()" onkeydown="stAddKey(event)"></section>`).join('')}</div>
-    <div class="st-ctx"><label for="st-context">Contexto para Feedback IA</label><p>Se envía a la IA cuando pides feedback de una operación con esta estrategia.</p><textarea id="st-context" placeholder="Lógica del setup, qué buscar y errores típicos" oninput="stSet('context',this.value)">${escHtml(d.context)}</textarea></div>
-    ${isNew ? '' : '<div class="st-foot"><button type="button" class="rv-link" onclick="stDelete()">Eliminar estrategia</button></div>'}
+  // El contexto solo sale si la estrategia ya tiene reglas de ese tipo
+  const cols = ST_CATS.filter(([c]) => c !== 'Market Context' || d.rules.some(r => r.category === c));
+  return `<div class="st-tabs">${strategies.map(s => tab(s.id, stratCorta(s.name))).join('')}${isNew ? tab('nueva', 'Nueva') : `<button type="button" class="st-new" aria-label="Nueva estrategia" title="Nueva estrategia" onclick="stPick('nueva')">${ico(mas, 19)}</button>`}</div>
+    <div class="st-top"><textarea rows="1" class="st-name" id="st-name" placeholder="Nombre" aria-label="Nombre de la estrategia" autocomplete="off" ${enter} oninput="stSet('name',this.value)">${escHtml(stratCorta(d.name))}</textarea>${isNew ? '' : `<button type="button" class="st-del" aria-label="Eliminar estrategia" title="Eliminar estrategia" onclick="stDelete()">${ico('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', 20)}</button>`}</div>
+    <div class="st-cards">${cols.map(([cat, name, cls, p]) => `<section class="st-card"><h2><span class="st-ic ${cls}">${ico(p, 20)}</span>${name}</h2>${d.rules.map((r, i) => r.category !== cat ? '' : `<div class="st-r"><textarea rows="1" aria-label="Regla" ${enter} oninput="stRule(${i},this.value)">${escHtml(reglaCorta(r.text))}</textarea><button type="button" aria-label="Quitar regla" title="Quitar" onmousedown="event.preventDefault()" onclick="stRemove(${i})">${ST_X}</button></div>`).join('')}<label class="st-plus">${ico(mas, 21)}<input type="text" class="st-add" data-cat="${cat}" aria-label="Añadir regla: ${name}" autocomplete="off" enterkeyhint="done" oninput="stTouch()" onkeydown="stAddKey(event)"></label></section>`).join('')}</div>
+    <details class="st-ctx"${ST.ctx ? ' open' : ''} ontoggle="stCtx(this.open)"><summary>Contexto para la IA${ico('<path d="M6 9l6 6 6-6"/>', 20)}</summary><textarea id="st-context" aria-label="Contexto para la IA" placeholder="Lógica del setup, qué buscar y errores típicos" oninput="stSet('context',this.value)">${escHtml(d.context)}</textarea></details>
     <div class="st-bar" id="st-bar"${isNew || stDirty() ? '' : ' hidden'}><span>${isNew ? 'Estrategia nueva' : 'Cambios sin guardar'}</span><button type="button" class="rv-ghost" onclick="stDiscard()">Descartar</button><button type="button" class="rv-primary" onclick="stSave()">Guardar</button></div>`;
 }
 
@@ -4512,22 +4397,9 @@ function renderCuenta(force) {
   const last = sortedP[0];
   const key = localStorage.getItem('geminiApiKey');
   const email = (auth && auth.currentUser && auth.currentUser.email) || '';
-  const item = (id, title, sub, right) => `<button type="button" class="ct-mi${ctSel === id ? ' on' : ''}" aria-current="${ctSel === id}" onclick="ctPick('${id}')">
-      <span class="ct-ic">${CT_ICONS[id]}</span><span class="ct-mt"><b>${title}</b><span>${sub}</span></span>${right || ''}${CT_CHEV}</button>`;
-  const dinero =
-    `<div class="ct-sec">Dinero</div><div class="ct-group">` +
-      item('payouts', 'Payouts', payouts.length ? `${payouts.length} ${payouts.length === 1 ? 'retiro' : 'retiros'} · último el ${ctDate(last.date)}` : 'Aún sin retiros', `<span class="ct-val">${ctMoney(total)}</span>`) +
-    `</div>`;
-  const trading = `<div class="ct-sec">Trading</div><div class="ct-group">` +
-      item('estrategias', 'Estrategias', strategies.length ? escHtml(strategies.map(s => s.name).join(', ')) : 'Ninguna creada', `<span class="ct-val">${strategies.length}</span>`) +
-    `</div>`;
-  menu.innerHTML = (djMQ.matches ? dinero + trading : trading + dinero) + `<div class="ct-sec">Aplicación</div><div class="ct-group">` +
-      item('tema', 'Apariencia', temaActual() === 'oscuro' ? 'Modo oscuro' : 'Modo claro') +
-      item('ia', 'Asistente IA', 'Feedback de cada operación · OpenRouter', `<span class="ct-pill${key ? ' ok' : ''}">${key ? 'Activa' : 'Sin clave'}</span>`) +
-      item('avisos', 'Avisos de festivos', 'Cierres del CME en hora de España', `<span class="ct-pill${('Notification' in window) && Notification.permission === 'granted' ? ' ok' : ''}">${('Notification' in window) && Notification.permission === 'granted' ? 'Activos' : 'Solo en la app'}</span>`) +
-      item('datos', 'Copia de seguridad', 'Exportar o importar en JSON') +
-      item('sesion', 'Sesión', escHtml(email || 'Tu sesión en este dispositivo')) +
-    `</div>`;
+  menu.innerHTML = [['estrategias', 'Estrategias'], ['payouts', 'Payouts'], ['tema', 'Apariencia'], ['ia', 'Asistente IA'], ['avisos', 'Avisos de festivos'], ['datos', 'Copia de seguridad'], ['sesion', 'Sesión']]
+    .map(([id, title]) => `<button type="button" class="ct-mi${ctSel === id ? ' on' : ''}" aria-current="${ctSel === id}" onclick="ctPick('${id}')">${title}${CT_CHEV}</button>`).join('');
+  pane.classList.toggle('st', ctSel === 'estrategias');
 
   const act = document.activeElement;
   if (!force && ((act && pane.contains(act) && /^(INPUT|TEXTAREA)$/.test(act.tagName)) || Array.from(pane.querySelectorAll('.st-add')).some(i => i.value.trim()))) return;
@@ -4542,14 +4414,9 @@ function renderCuenta(force) {
       <div class="ct-stats"><div><div class="ct-k">Este mes</div><div class="ct-sv">${ctMoney(month)}</div></div><div><div class="ct-k">Media</div><div class="ct-sv">${ctMoney(avg)}</div></div><div><div class="ct-k">Último</div><div class="ct-sv">${last ? ctMoney(last.amount) : '—'}</div></div></div>
       <div class="ct-plist">${sortedP.length ? sortedP.map(p => `<button type="button" class="ct-pr" onclick="openEditPayoutModal('${escHtml(String(p.id))}')"><span><span class="ct-pd">${ctDate(p.date, true)}</span>${p.notes ? `<span class="ct-pn">${escHtml(p.notes)}</span>` : ''}</span><span class="ct-pa">+${ctMoney(p.amount)}</span></button>`).join('')
         : '<div class="ct-empty">Aún no has registrado ningún payout. Pulsa + para añadir el primero.</div>'}</div>`;
-  } else if (ctSel === 'estrategias' && !djMQ.matches) {
+  } else if (ctSel === 'estrategias') {
     if (!dbReady) { pane.innerHTML = ''; return; }
     html = stHtml();
-  } else if (ctSel === 'estrategias') {
-    html = `<div class="ct-ph"><div><div class="ct-k">Estrategias</div><div class="ct-sub">Los requisitos que marcas en cada operación.</div></div>
-        <button type="button" class="ct-add" aria-label="Nueva estrategia" onclick="openStratModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
-      <div class="ct-plist">${strategies.length ? strategies.map(s => `<button type="button" class="ct-pr" onclick="openStratModal(${JSON.stringify(s.id).replace(/"/g, '&quot;')})"><span><span class="ct-pd ct-strong">${escHtml(s.name)}</span><span class="ct-pn">${(s.rules || []).length} requisitos</span></span>${CT_CHEV}</button>`).join('')
-        : '<div class="ct-empty">No tienes estrategias. Crea una con + para marcar sus requisitos en cada operación.</div>'}</div>`;
   } else if (ctSel === 'tema') {
     const opt = (v, l, c) => `<button type="button" class="tm-o${temaActual() === v ? ' on' : ''}" role="radio" aria-checked="${temaActual() === v}" onclick="setTema('${v}')"><span class="tm-p ${c}" aria-hidden="true"><i></i><i></i><i></i></span><span>${l}${temaActual() === v ? DJ_OK : ''}</span></button>`;
     html = `<div class="ct-ph"><div><div class="ct-k">Apariencia</div><div class="ct-sub">Elige cómo se ve la app en este dispositivo.</div></div></div>
