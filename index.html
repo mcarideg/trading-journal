@@ -673,20 +673,10 @@ body { background: var(--t-bg); }
 #page-revisar, #page-patrones, #page-diario, #page-cuenta { padding: 6px 4px 20px; color: var(--t-text); font-family: var(--sans); }
 .rv-wrap, .pt-wrap, .dr-wrap { max-width: none; margin: 0; }
 .rv-wrap, .pt-wrap, .dr-wrap { line-height: normal; }
-.rv-focus { margin: 0 0 14px; }
-.rv-focus:empty { display: none; }
-.rv-focus-t { font-size: 15px; color: var(--t-mut); }
-.rv-focus-t b { margin-left: 10px; font-family: var(--num); font-weight: 500; color: var(--t-text); }
 .pq-m { position: sticky; top: 0; z-index: 1; margin: 0; padding: 14px 16px 8px; background: var(--t-bg); font-size: 15px; font-weight: 400; color: var(--t-mut); }
 .pq-m:first-child { padding-top: 0; }
 .pq-i { flex: 0 0 76px; width: 76px; height: 46px; border-radius: 9px; overflow: hidden; }
 .pq-i img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.rv-fpick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-width: 380px; }
-.rv-fchip { font-family: var(--sans); font-size: 12px; min-height: 32px; padding: 0 11px; border-radius: 999px; cursor: pointer; background: var(--t-in); border: 1px solid var(--t-bd); color: var(--t-soft); }
-.rv-fchip:hover { border-color: var(--t-bd2); color: var(--t-text); }
-.rv-fchip.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
-.rv-fchip b { font-family: var(--num); font-weight: 500; color: var(--t-dim); margin-left: 4px; }
-.rv-fchip.off { border-color: var(--t-loss-bd); color: var(--t-loss); }
 .rv-check { display: flex; align-items: flex-start; gap: 10px; min-height: 40px; box-sizing: border-box; padding: 10px 0; font-size: 14px; line-height: 1.4; color: var(--t-text); cursor: pointer; }
 .rv-check input { width: 18px; height: 18px; accent-color: var(--t-acc); margin: 1px 0 0; flex: 0 0 18px; }
 .rv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1447,6 +1437,20 @@ textarea.st-name:hover { border-color: var(--t-line); }
   .nav-cta { width: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; white-space: nowrap; }
   .content { padding-top: 14px; }
 }
+/* App instalada sin barra de título: la cabecera ocupa su sitio, sirve para arrastrar la ventana y deja hueco a los botones del sistema */
+@media (display-mode: window-controls-overlay) and (min-width: 769px) {
+  :root { --wco-r: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw)); }
+  .sidebar { padding-left: max(36px, calc((100vw - 2400px) / 2), calc(env(titlebar-area-x, 0px) + 16px)); padding-right: max(36px, calc((100vw - 2400px) / 2), calc(var(--wco-r) + 20px)); -webkit-app-region: drag; app-region: drag; }
+  .login-screen::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(titlebar-area-height, 32px); -webkit-app-region: drag; app-region: drag; }
+  .nav button, .modal-overlay, .lightbox, dialog { -webkit-app-region: no-drag; app-region: no-drag; }
+  #sync-status { right: calc(var(--wco-r) + 22px) !important; }
+}
+@media (display-mode: window-controls-overlay) and (min-width: 769px) and (max-width: 990px) {
+  .sidebar { gap: 14px; }
+  .nav-item, .nav-item:hover, .nav-item.active { padding: 0 11px; }
+  .nav-cta { width: 44px; padding: 0; }
+  .nav-cta .sb-label { display: none; }
+}
 .pg-title { font-family: var(--disp); font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
 
 /* ═══ DIARIO VISUAL ═══ */
@@ -1680,7 +1684,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-35'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-36'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1769,9 +1773,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
             <aside class="dj-side">
               <header class="dj-head">
                 <h1 class="dj-month" id="rv-n">Revisar</h1>
-                <button type="button" class="dj-ib" id="rv-fb" aria-label="Foco de la semana" title="Foco de la semana" aria-expanded="false" onclick="rvFocusToggle()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg></button>
               </header>
-              <div class="rv-focus" id="rv-focus"></div>
               <div class="rv-list" id="rv-list"></div>
             </aside>
             <section class="dj-main" id="rv-main" aria-live="polite"></section>
@@ -2210,13 +2212,6 @@ function startFirestoreListeners() {
     payoutGoal = snap.exists() ? (parseFloat(snap.data().amount) || 0) : 0;
     if (document.getElementById('page-cuenta').classList.contains('active')) renderPayouts();
   });
-
-  // Foco de la semana
-  onSnapshot(doc(db, 'config', 'weeklyFocus'), (snap) => {
-    const d = snap.exists() ? snap.data() : null;
-    weeklyFocus = d && d.mistake ? d : null;
-    renderActivePage();
-  }, (err) => { console.error('Focus sync error:', err); });
 
 
   // Listen to Firestore payouts in real time
@@ -3639,8 +3634,7 @@ const MISTAKE_OPTIONS = ['FOMO', 'Salí demasiado pronto', 'No respeté el SL', 
   'Setup no válido', 'Mala gestión del riesgo', 'Entré demasiado tarde', 'No esperé confirmación'];
 const C_WIN = 'var(--t-win)', C_LOSS = 'var(--t-loss)', C_FLAT = 'var(--t-flat)';
 
-let weeklyFocus = null;            // { mistake, setAt } en config/weeklyFocus
-const RV = { sel: null, draftFor: null, draft: null, focusPick: false };
+const RV = { sel: null, draftFor: null, draft: null };
 const PT = { k: null, cmp: false, i: 0, n: 9, menu: null, busy: false, fallo: 0, top: 0 }; // causa abierta en Patrones
 let patPeriod = null; // null: aún no lo ha elegido; se abre donde haya datos
 let cuentaTab = 'ajustes';
@@ -3675,45 +3669,6 @@ function renderActivePage() {
   if (p === 'patrones') renderPatrones();
   if (p === 'cuenta') { renderPayouts(); renderStrategies(); }
 }
-
-// ── Foco de la semana ──
-function focusStats() {
-  if (!weeklyFocus || !weeklyFocus.mistake) return null;
-  const since = weeklyFocus.setAt || '0000-00-00';
-  const pool = trades.filter(t => t.reviewed && (t.date || '') >= since);
-  const ok = pool.filter(t => !(t.mistakes || []).includes(weeklyFocus.mistake)).length;
-  return { ok, n: pool.length };
-}
-async function setWeeklyFocus(mistake) {
-  const data = { mistake: mistake || null, setAt: fmtDate(new Date()) };
-  weeklyFocus = data.mistake ? data : null;
-  renderActivePage();
-  try { await setDoc(doc(db, 'config', 'weeklyFocus'), data); showToast(mistake ? 'Foco de la semana actualizado' : 'Foco quitado'); }
-  catch (e) { console.error(e); showToast('No se pudo guardar el foco'); }
-}
-window.setWeeklyFocus = setWeeklyFocus;
-// Selector de foco (en Revisar)
-function focusOptions() {
-  const lim = new Date(); lim.setDate(lim.getDate() - 30); const ls = fmtDate(lim);
-  const cnt = {};
-  trades.filter(t => (t.date || '') >= ls).forEach(t => (t.mistakes || []).forEach(m => { cnt[m] = (cnt[m] || 0) + 1; }));
-  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).map(([m, n]) => ({ m, n }));
-  MISTAKE_OPTIONS.forEach(m => { if (!cnt[m]) top.push({ m, n: 0 }); });
-  return top;
-}
-function focusPickerHtml(opts) {
-  const curM = weeklyFocus && weeklyFocus.mistake;
-  return `<div class="rv-fpick">${opts.map((o, i) => `<button type="button" class="rv-fchip${o.m === curM ? ' on' : ''}" aria-pressed="${o.m === curM}" onclick="rvFocusSet(${i})">${escHtml(o.m)}${o.n ? `<b>${o.n}</b>` : ''}</button>`).join('')}${curM ? '<button type="button" class="rv-fchip off" onclick="rvFocusSet(-1)">Quitar foco</button>' : ''}</div>`;
-}
-function rvFocusToggle() { RV.focusPick = !RV.focusPick; renderRevisar(); }
-function rvFocusSet(i) {
-  RV.focusPick = false;
-  if (i < 0) { setWeeklyFocus(null); return; }
-  const o = (window._focusOpts || [])[i]; if (!o) return;
-  if (weeklyFocus && weeklyFocus.mistake === o.m) { renderRevisar(); return; }
-  setWeeklyFocus(o.m);
-}
-window.rvFocusToggle = rvFocusToggle; window.rvFocusSet = rvFocusSet;
 
 // ── Revisar ──
 function rvDraftFor(t) {
@@ -3762,13 +3717,6 @@ function renderRevisar() {
   const mob = djMQ.matches;
   const pending = trades.filter(t => !t.reviewed).sort(byNewest), n = pending.length;
   document.getElementById('rv-n').textContent = n ? (n === 1 ? 'Queda 1' : 'Quedan ' + n) : 'Revisar';
-
-  // Foco de la semana: plegado en su icono; si hay uno puesto, se lee en una línea
-  const st = focusStats(), opts = focusOptions(); window._focusOpts = opts;
-  const fb = document.getElementById('rv-fb');
-  fb.classList.toggle('on', RV.focusPick); fb.setAttribute('aria-expanded', RV.focusPick);
-  document.getElementById('rv-focus').innerHTML = (st ? `<div class="rv-focus-t">Foco: ${escHtml(weeklyFocus.mistake)}<b>${st.ok}/${st.n}</b></div>` : RV.focusPick ? '<div class="rv-focus-t">Foco de la semana</div>' : '')
-    + (RV.focusPick ? focusPickerHtml(opts) : '');
 
   // Cola de pendientes
   if (!pending.some(t => t.id === RV.sel)) { RV.sel = n ? pending[0].id : null; DJ.op = false; }
