@@ -760,7 +760,7 @@ body { background: var(--t-bg); }
 .pt-bars .pt-b:first-child { padding-left: 0; } .pt-bars .pt-b:last-child { padding-right: 0; }
 .pt-bx { position: relative; display: block; height: clamp(180px, 23vh, 320px); margin: 28px 0 36px; }
 .pt-bx::after { content: ''; position: absolute; left: -9px; right: -9px; top: var(--z); border-top: 1px solid var(--t-bd2); }
-.pt-bx i { position: absolute; left: 0; right: 0; min-height: 2px; background: currentColor; opacity: .85; }
+.pt-bx i { position: absolute; left: max(0px, calc(50% - 60px)); right: max(0px, calc(50% - 60px)); min-height: 2px; background: currentColor; opacity: .85; }
 .pt-bx i.up { bottom: calc(100% - var(--z)); border-radius: 8px 8px 0 0; }
 .pt-bx i.dn { top: var(--z); border-radius: 0 0 8px 8px; }
 .pt-bx b { position: absolute; left: -9px; right: -9px; font-family: var(--num); font-size: 17px; font-weight: 600; line-height: 22px; }
@@ -1665,7 +1665,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-33'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-34'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1829,7 +1829,6 @@ textarea.st-name:hover { border-color: var(--t-line); }
           <div class="pt-cols" id="pat-cols">
             <section class="pt-c" id="pat-errs"></section>
             <section class="pt-c" id="pat-exits"></section>
-            <section class="pt-c" id="pat-disc"></section>
           </div>
           <section class="pt-c pt-res" id="pat-res">
             <div id="pat-stats"></div>
@@ -4161,8 +4160,9 @@ const PT_FRASE = {
 // Etiqueta corta de cada motivo de salida: agrupa también las redacciones antiguas de la misma regla
 const PT_SAL = [[/safety ?line|\bSL\b/i, 'Safety line'], [/nivel clave|soporte|resistencia/i, 'Nivel clave'], [/satisfech/i, 'Satisfecho']];
 function ptSalida(k) { const r = PT_SAL.find(([re]) => re.test(k)); return r ? r[1] : reglaCorta(k); }
-// Barras de resultado medio desde el cero. max y min son comunes a los dos gráficos
-function ptBars(rows, max, min) {
+// Barras de resultado medio desde el cero
+function ptBars(rows) {
+  const vals = rows.map(x => x[2]), max = Math.max(0, ...vals), min = Math.min(0, ...vals);
   const span = (max - min) || 1, z = max / span * 100;
   return `<div class="pt-bars">${rows.map(([l, n, v]) => {
     const u = Math.round(v), ops = n + (n === 1 ? ' operación' : ' operaciones');
@@ -4503,19 +4503,14 @@ function renderPatrones() {
   const card = (id, title, html) => { const el = g(id); el.hidden = !html; el.innerHTML = html ? `<h2>${title}</h2>${html}` : ''; };
   card('pat-errs', 'Lo que te cuesta', errs.slice(0, 5).map(([m, n, v]) => `<div class="pt-e${top && m === top[0] ? ' top' : ''}" title="${n} ${n === 1 ? 'operación' : 'operaciones'}"><span>${escHtml(m)}</span><i style="width:${v / errs[0][2] * 100}%"></i><b>${fmtUsd(v)}</b></div>`).join(''));
 
-  // ── Resultado medio según el motivo de salida marcado y según la ejecución ──
+  // ── Resultado medio según el motivo de salida marcado ──
   const ex = {};
   pool.forEach(t => new Set(((t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : [])
     .filter(it => it.checked && it.category === 'Exit Criteria').map(it => ptSalida(String(it.rule || it.text || '').trim())).filter(Boolean))
     .forEach(k => (ex[k] = ex[k] || []).push(t)));
-  const bar = ([k, l]) => [k, l.length, avgPnl(l)];
-  const exits = Object.entries(ex).sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(bar).sort((a, b) => a[2] - b[2]);
-  const rated = (a, b) => pool.filter(t => Number(t.rating) >= a && Number(t.rating) <= b);
-  const disc = [['1–2', rated(1, 2)], ['3', rated(3, 3)], ['4–5', rated(4, 5)]].filter(x => x[1].length).map(bar);
-  const vals = exits.concat(disc).map(x => x[2]), max = Math.max(0, ...vals), min = Math.min(0, ...vals);
-  card('pat-exits', 'Salidas', exits.length ? ptBars(exits, max, min) : '');
-  card('pat-disc', 'Ejecución', disc.length ? ptBars(disc, max, min) : '');
-  g('pat-cols').hidden = !errs.length && !exits.length && !disc.length;
+  const exits = Object.entries(ex).sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([k, l]) => [k, l.length, avgPnl(l)]).sort((a, b) => a[2] - b[2]);
+  card('pat-exits', 'Salidas', exits.length ? ptBars(exits) : '');
+  g('pat-cols').hidden = !errs.length && !exits.length;
 
   // ── Resultado acumulado ──
   const total = pool.reduce((a, t) => a + pnlOf(t), 0);
