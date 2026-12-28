@@ -892,7 +892,7 @@ body { background: var(--t-bg); }
   .mn-dot { display: none; }
   .mobile-nav-plus, .mobile-nav.compact .mobile-nav-plus { width: 52px; height: 52px; margin: 0; background: var(--t-acc); box-shadow: none; }
   .mobile-nav-plus svg, .mobile-nav.compact .mobile-nav-plus svg { width: 24px; height: 24px; }
-  .mn-badge { top: -4px; left: auto; right: 12px; }
+  .mn-badge { top: -5px; left: 43px; min-width: 15px; height: 15px; font-size: 9.5px; }
 
   /* Revisar · inicio */
 
@@ -1676,7 +1676,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-29'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-30'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
