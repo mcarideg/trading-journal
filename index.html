@@ -1676,7 +1676,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-30'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-31'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -2166,6 +2166,7 @@ function startFirestoreListeners() {
   const q = query(collection(db, 'trades'), orderBy('id', 'desc'));
   onSnapshot(q, (snapshot) => {
     trades = snapshot.docs.map(d => d.data());
+    if (!dbReady) setTimeout(() => ptAnalizar(true), 2000);
     dbReady = true;
     document.getElementById('total-count').textContent = trades.length + ' operaciones';
     renderActivePage();
@@ -2271,7 +2272,7 @@ function goTo(page, btn) {
   document.body.setAttribute('data-page', page);
   if (page === 'revisar') renderRevisar();
   if (page === 'diario') { renderCMEBanner(); renderCalendar(); renderTrades(); }
-  if (page === 'patrones') renderPatrones();
+  if (page === 'patrones') { renderPatrones(); ptAnalizar(true); }
   if (page === 'cuenta') setCuentaTab(cuentaTab);
   if (page === 'new') { setTimeout(function(){ populateStratSelect(); if(typeof ntApplyDefaults==='function') ntApplyDefaults(); }, 100); }
   updateNavBadges();
@@ -2790,6 +2791,7 @@ async function addTrade() {
   currentFilter = 'all';
   if (trade.date) djShow(trade);
   goTo('diario');
+  ptAnalizar(true);
 }
 
 function resetForm() {
@@ -3623,7 +3625,7 @@ const C_WIN = 'var(--t-win)', C_LOSS = 'var(--t-loss)', C_FLAT = 'var(--t-flat)'
 
 let weeklyFocus = null;            // { mistake, setAt } en config/weeklyFocus
 const RV = { sel: null, draftFor: null, draft: null, focusPick: false };
-const PT = { k: null, cmp: false, i: 0, n: 9, menu: null, busy: null, top: 0 }; // causa abierta en Patrones
+const PT = { k: null, cmp: false, i: 0, n: 9, menu: null, busy: null, fallo: 0, aviso: '', top: 0 }; // causa abierta en Patrones
 let patPeriod = null; // null: aún no lo ha elegido; se abre donde haya datos
 let cuentaTab = 'ajustes';
 
@@ -4267,34 +4269,42 @@ async function ptPide(l, key) {
     return ptLee(String(data.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, ''), l);
   } finally { clearTimeout(tm); }
 }
-async function ptAnalizar() {
+// auto: lo lanza la app al abrirse, al guardar una operación y al entrar en Patrones. No pregunta ni avisa; si falla, espera 10 minutos
+async function ptAnalizar(auto) {
   if (PT.busy) return;
   const key = localStorage.getItem('geminiApiKey');
-  if (!key) { showToast('Pon tu clave de API en Cuenta → Ajustes'); return; }
   let l = ptPend();
+  if (auto === true && (!key || !l.length || Date.now() - PT.fallo < 6e5)) return;
+  if (!key) { showToast('Pon tu clave de API en Cuenta → Ajustes'); return; }
   if (!l.length) {
     l = trades.filter(ptConNota);
     if (!l.length) { showToast('No hay notas que analizar'); return; }
     if (!await ask('¿Analizar todo otra vez?', 'Las causas que has cambiado tú se quedan como están.', 'Analizar', true)) return;
   }
+  const lotes = []; for (let i = 0; i < l.length; i += 12) lotes.push(l.slice(i, i + 12));
   PT.busy = { i: 0, n: l.length }; renderPatrones();
-  let ok = 0, err = null;
-  for (let i = 0; i < l.length && !err; i += 12) {
-    const lote = l.slice(i, i + 12);
-    let falta = lote;
-    // El modelo gratuito cambia en cada petición: lo que falte se pide una vez más
-    for (let v = 0; v < 2 && falta.length; v++) {
-      try {
-        const got = await ptPide(falta, key);
-        if (got.size) ptGuarda(got);
-        ok += got.size; falta = falta.filter(t => !got.has(t.id)); err = null;
-      } catch (e) { console.warn('Análisis:', e.message); err = e; if ([401, 402, 429].includes(e.code)) break; }
+  let ok = 0, para = null;
+  const sigue = async () => {
+    while (lotes.length && !para) {
+      const lote = lotes.shift(); let falta = lote;
+      // El modelo gratuito cambia en cada petición: lo que falte se pide una vez más
+      for (let v = 0; v < 2 && falta.length && !para; v++) {
+        try {
+          const got = await ptPide(falta, key);
+          if (got.size) ptGuarda(got);
+          ok += got.size; falta = falta.filter(t => !got.has(t.id));
+        } catch (e) { console.warn('Análisis:', e.message); if ([401, 402, 429].includes(e.code)) para = e.code; }
+      }
+      PT.busy.i += lote.length; ptBoton();
     }
-    PT.busy.i = Math.min(l.length, i + 12); ptBoton();
-  }
-  PT.busy = null; renderPatrones();
+  };
+  await Promise.all([sigue(), sigue(), sigue()]);
+  PT.busy = null;
   const q = l.length - ok;
-  showToast(err && err.code === 401 ? 'La clave de API no es válida' : err && err.code === 429 ? 'Límite gratuito de la IA alcanzado. Sigue más tarde' : q ? `Faltan ${q} por analizar. Vuelve a pulsar Analizar` : 'Análisis terminado');
+  PT.fallo = q ? Date.now() : 0;
+  PT.aviso = para === 401 ? 'La clave de API no es válida' : para === 429 && q ? 'Límite gratuito de la IA alcanzado. Sigue más tarde' : q ? `Faltan ${q} por analizar. Vuelve a pulsar Analizar` : '';
+  renderPatrones();
+  if (auto !== true) showToast(PT.aviso || 'Análisis terminado');
 }
 function ptGuarda(got) {
   const b = writeBatch(db); let n = 0;
@@ -4388,7 +4398,7 @@ function ptPinta(pool) {
   const it = c => { const col = c.k === 'nd' ? 'var(--t-dim)' : c.s === 'l' ? C_LOSS : C_WIN; return `<button type="button" class="pt-it${PT.k === c.id ? ' on' : ''}" aria-current="${PT.k === c.id}" onclick="ptAbre('${c.id}')"><span>${CAU[c.k].t}<b style="color:${col}">${fmtUsd(c.v)}</b></span><i style="width:${(Math.abs(c.v) / mx * 100).toFixed(1)}%;background:${col}"></i></button>`; };
   const lado = (s, t) => { const l = gr.filter(c => c.s === s); return l.length ? `<h2>${t}</h2>${l.map(it).join('')}` : ''; };
   g('pt-nav').innerHTML = gr.length ? `<button type="button" class="pt-it sum${sel ? '' : ' on'}" aria-current="${!sel}" onclick="ptAbre(null)">Resumen</button>${lado('l', 'Por qué pierdes')}${lado('w', 'Por qué ganas')}`
-    : pool.length && !PT.busy ? '<p>Pulsa Analizar para ver por qué pierdes y por qué ganas. Tus notas se envían a OpenRouter.</p>' : '';
+    : !pool.length ? '' : `<p>${PT.busy ? 'Leyendo tus notas para ver por qué pierdes y por qué ganas. La primera vez puede tardar unos minutos.' : PT.aviso ? PT.aviso + '.' : localStorage.getItem('geminiApiKey') ? 'Pulsa Analizar para ver por qué pierdes y por qué ganas. Tus notas se envían a OpenRouter.' : 'Pon tu clave de OpenRouter en Cuenta → Ajustes para ver por qué pierdes y por qué ganas. Tus notas se envían a OpenRouter.'}</p>`;
   g('pt-g').classList.toggle('op', !!sel);
   g('pt-sum').hidden = !!sel; g('pt-cau').hidden = !sel;
   const mes = pool.length ? ptMesHtml(pool, gr.find(c => c.s === 'l' && c.k !== 'nd')) : '';
