@@ -1437,19 +1437,13 @@ textarea.st-name:hover { border-color: var(--t-line); }
   .nav-cta { width: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; white-space: nowrap; }
   .content { padding-top: 14px; }
 }
-/* App instalada sin barra de título: la cabecera ocupa su sitio, sirve para arrastrar la ventana y deja hueco a los botones del sistema */
+/* App instalada sin barra de título: la cabecera ocupa su sitio y sirve para arrastrar la ventana. "Nueva operación" va debajo de los botones del sistema */
 @media (display-mode: window-controls-overlay) and (min-width: 769px) {
-  :root { --wco-r: calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw)); }
-  .sidebar { padding-left: max(36px, calc((100vw - 2400px) / 2), calc(env(titlebar-area-x, 0px) + 16px)); padding-right: max(36px, calc((100vw - 2400px) / 2), calc(var(--wco-r) + 20px)); -webkit-app-region: drag; app-region: drag; }
-  .login-screen::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(titlebar-area-height, 32px); -webkit-app-region: drag; app-region: drag; }
+  .sidebar { padding-left: max(36px, calc((100vw - 2400px) / 2), calc(env(titlebar-area-x, 0px) + 16px)); -webkit-app-region: drag; app-region: drag; }
+  .nav-cta-wrap { margin-top: calc(env(titlebar-area-height, 33px) + 3px - 18px); margin-bottom: -14px; }
+  .login-screen::before { content: ''; position: fixed; top: 0; left: 0; right: 0; height: env(titlebar-area-height, 33px); -webkit-app-region: drag; app-region: drag; }
   .nav button, .modal-overlay, .lightbox, dialog { -webkit-app-region: no-drag; app-region: no-drag; }
-  #sync-status { right: calc(var(--wco-r) + 22px) !important; }
-}
-@media (display-mode: window-controls-overlay) and (min-width: 769px) and (max-width: 990px) {
-  .sidebar { gap: 14px; }
-  .nav-item, .nav-item:hover, .nav-item.active { padding: 0 11px; }
-  .nav-cta { width: 44px; padding: 0; }
-  .nav-cta .sb-label { display: none; }
+  #sync-status { top: calc(env(titlebar-area-height, 33px) + 8px) !important; }
 }
 .pg-title { font-family: var(--disp); font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
 
@@ -1684,7 +1678,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-36'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-37'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
