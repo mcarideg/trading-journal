@@ -1345,6 +1345,20 @@ textarea.st-name:hover { border-color: var(--t-line); }
 .nt-chip:hover { border-color: var(--t-bd2); }
 .nt-chip.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
 .nt-strats:empty { display: none; }
+.nt-ln { margin-bottom: 20px; }
+.nt-lr { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; margin-bottom: 16px; }
+.nt-seg.nt-rp { height: 48px; border-radius: 14px; }
+.nt-rp button { padding: 0; border-radius: 11px; }
+.nt-rp button.on { background: var(--t-acc-bg); box-shadow: inset 0 0 0 1px var(--t-acc-bd); color: var(--t-acc-on); }
+.nt-inf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.nt-inf label { font-size: 13px; text-align: center; color: var(--t-mut); }
+#page-new .nt-inf .nt-in, #page-new .nt-lr .nt-in { padding: 0 6px; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+.nt-ln input::-webkit-inner-spin-button, .nt-ln input::-webkit-outer-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
+#page-new .nt-inf .nt-in { margin-bottom: 5px; }
+.nt-asi, .nt-rk { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; font-size: 14.5px; color: var(--t-mut); }
+.nt-asi[hidden], .nt-rk[hidden] { display: none; }
+.nt-asi b, .nt-rk b { font-family: var(--num); font-size: 17px; font-weight: 600; white-space: nowrap; }
+.nt-rk b.al { font-family: var(--sans); font-size: 14.5px; color: var(--t-amb); }
 .nt-cks h2 { display: flex; align-items: center; gap: 12px; margin: 26px 0 8px; font-size: 20px; font-weight: 600; color: var(--t-text); }
 .nt-cks [hidden] { display: none; }
 .nt-ck { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 5px 0; border: none; background: none; font-family: var(--sans); font-size: 16px; line-height: 1.3; text-align: left; color: var(--t-soft); cursor: pointer; }
@@ -1385,9 +1399,10 @@ textarea.st-name:hover { border-color: var(--t-line); }
   .nt { padding: 22px 0 0; }
   .nt-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
   .nt-side, .nt-left { display: contents; }
-  .nt-can, .nt-what, .nt-ctx { order: -1; }
+  .nt-can, .nt-what, .nt-ctx, .nt-ln { order: -1; }
   .nt-strats, .nt-cks { order: 1; }
   .nt-strats { margin-top: 26px; }
+  .nt-ln { margin-bottom: 24px; }
   .nt-can { display: block; align-self: flex-start; min-height: 44px; margin-top: -10px; font-size: 16px; }
   .nt-what { align-self: flex-start; margin: 4px 0 18px; }
   .nt-what b { font-size: 34px; }
@@ -1665,7 +1680,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-34'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-35'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1829,6 +1844,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
           <div class="pt-cols" id="pat-cols">
             <section class="pt-c" id="pat-errs"></section>
             <section class="pt-c" id="pat-exits"></section>
+            <section class="pt-c" id="pat-reg"></section>
           </div>
           <section class="pt-c pt-res" id="pat-res">
             <div id="pat-stats"></div>
@@ -1855,6 +1871,15 @@ textarea.st-name:hover { border-color: var(--t-line); }
                 <div class="nt-chips" id="nt-ses-chips"></div>
                 <select id="f-session" class="nt-in nt-ses-sel" aria-label="Sesión"><option value="">— Sesión —</option><optgroup label="Horario España (CET/CEST)"><option value="Apertura Frankfurt (09:00)">Apertura Frankfurt (09:00)</option><option value="London Open (10:00)">London Open (10:00)</option><option value="Sesión Europea (10:00-13:00)">Sesión Europea (10:00-13:00)</option><option value="NY Open (15:00)">NY Open (15:00)</option><option value="London/NY Overlap (15:00-19:00)">London/NY Overlap (15:00-19:00)</option><option value="London Close (19:00)">London Close (19:00)</option><option value="Sesión Americana (15:00-22:00)">Sesión Americana (15:00-22:00)</option><option value="NY Close (22:00)">NY Close (22:00)</option><option value="Sesión Asiática (01:00-09:00)">Sesión Asiática (01:00-09:00)</option></optgroup><optgroup label="General"><option value="London">London</option><option value="New York">New York</option><option value="Asian">Asian</option><option value="Pre-market">Pre-market</option></optgroup></select>
               </div>
+              <div class="nt-ln" id="nt-ln">
+                <div class="nt-lr">
+                  <div><label class="nt-k" for="f-ln-c">Contactos</label><input type="number" id="f-ln-c" class="nt-in nt-mono" min="1" step="1" inputmode="numeric" oninput="ntLinea()"></div>
+                  <div><span class="nt-k">La rompe</span><div class="nt-seg nt-rp" id="nt-rp" role="group" aria-label="La rompe"><button type="button" data-r="cuerpo" aria-pressed="false" onclick="ntRompe('cuerpo')">El cuerpo</button><button type="button" data-r="mecha" aria-pressed="false" onclick="ntRompe('mecha')">La mecha</button></div></div>
+                </div>
+                <span class="nt-k">Información</span>
+                <div class="nt-inf" role="group" aria-label="Información"><label><input type="number" id="f-ln-m" class="nt-in nt-mono" min="0" step="any" inputmode="decimal" oninput="ntLinea()">Meses</label><label><input type="number" id="f-ln-s" class="nt-in nt-mono" min="0" step="any" inputmode="decimal" oninput="ntLinea()">Semanas</label><label><input type="number" id="f-ln-d" class="nt-in nt-mono" min="0" step="any" inputmode="decimal" oninput="ntLinea()">Días</label><label><input type="number" id="f-ln-h" class="nt-in nt-mono" min="0" step="any" inputmode="decimal" oninput="ntLinea()">Horas</label></div>
+                <div class="nt-asi" id="nt-asi" hidden></div>
+              </div>
               <div class="nt-chips nt-strats" id="nt-strat-chips" role="group" aria-label="Estrategia"></div>
               <select id="f-strat-select" class="nt-hide" onchange="loadStratChecklist()" aria-hidden="true" tabindex="-1"><option value="">— Ninguna —</option></select>
               <div class="nt-cks" id="nt-cks">
@@ -1880,6 +1905,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
                 <div><label class="nt-k" for="f-size">Contratos</label><input type="number" id="f-size" class="nt-in nt-mono" placeholder="1" step="any" inputmode="decimal" oninput="ntAutoCalc()"></div>
                 <div><label class="nt-k" for="f-sl-final">Stop final</label><input type="number" id="f-sl-final" class="nt-in nt-mono" placeholder="Opcional" step="any" inputmode="decimal" oninput="calcRR()"></div>
               </div>
+              <div class="nt-rk" id="nt-rk" hidden></div>
               <div class="nt-mv" id="nt-mv"></div>
               <div class="nt-res"><div><span>Resultado</span><button type="button" class="rv-link" id="nt-pm" onclick="ntPnlMode()">Poner a mano</button></div><span class="nt-u" id="nt-u">—</span></div>
               <div class="nt-pnl" id="nt-pnl" hidden><label class="nt-k" for="f-pnl">P&amp;L en dólares</label><input type="number" id="f-pnl" class="nt-in nt-mono" placeholder="0.00" step="0.01" inputmode="decimal" oninput="calcRR();ntPnlManual()"></div>
@@ -2462,6 +2488,7 @@ function buildTradeSummaryForAI(t) {
   if (t.rr) lines.push(`Ratio riesgo/recompensa: 1:${t.rr}`);
   if (t.session) lines.push(`Sesión: ${t.session}`);
   if (t.date) lines.push(`Fecha: ${t.date}`);
+  if (lnTexto(t.linea)) lines.push(lnTexto(t.linea).trim());
   if (t.checklist && t.checklist.items && t.checklist.items.length) {
     lines.push(`Estrategia: ${t.checklist.stratName}`);
     lines.push('Checklist de la estrategia:');
@@ -2749,6 +2776,7 @@ async function addTrade() {
     session: document.getElementById('f-session').value,
     checklist: getChecklistState(),
     ...ntReadNotes(),
+    linea: lnLee(),
     images: [...pendingImages],
     rating: currentRating || 0,
     mistakes: [...currentMistakes],
@@ -2785,7 +2813,7 @@ async function addTrade() {
 function resetForm() {
   ['f-pair','f-pnl','f-entry','f-exit','f-sl','f-sl-final','f-tp','f-size'].forEach(id => { const el=document.getElementById(id); if(el){ el.value=''; el.classList.remove('nt-filled','nt-computed'); } });
   ntPnlIsAuto = true; ntCtx(false);
-  ntFillNotes(null);
+  ntFillNotes(null); lnPon(null);
   document.getElementById('f-res').value = 'win';
   document.getElementById('f-dir').value = 'LONG';
   document.getElementById('f-session').value = '';
@@ -3357,7 +3385,7 @@ function editTrade(id) {
     document.getElementById('f-tp').value = t.tp || '';
     document.getElementById('f-size').value = t.size || '';
     document.getElementById('f-session').value = t.session || '';
-    ntFillNotes(t);
+    ntFillNotes(t); lnPon(t.linea);
     // Restore rating and mistakes
     resetRatingMistakes();
     if(typeof resetRatingSuggestion==='function') resetRatingSuggestion();
@@ -4067,7 +4095,7 @@ function renderDjMain(t, el = document.getElementById('dj-main'), cola = 0) {
       <div class="dj-more">${parts.length ? fold('note') : `<button type="button" class="rv-link" onclick="editTrade(${t.id})">Añadir nota</button>`}${fold('px')}<span data-ail="${t.id}"${ai ? '' : ' hidden'}>${fold('ai')}</span>
         <div class="dj-mn"><button type="button" class="dj-ib" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false" onclick="djMenu(this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
           <div class="dj-pop" role="menu" hidden>${cola > 1 ? item('Saltar', 'rvSkip()') : ''}${item('Editar', `editTrade(${t.id})`)}${item('Feedback IA', `djAskAi(${t.id})`, '', ` data-aib="${t.id}"${ai ? ' hidden' : ''}`)}${t.reviewed ? item('Dejar por revisar', 'djUnreview()') : ''}${item('Eliminar', `deleteTrade(${t.id})`, 'del')}</div></div></div>
-      <div class="dj-lvs">${tx('Par', t.pair && t.pair !== 'MCL1!' ? t.pair : '')}${tx('Dirección', isLongT(t) ? 'Long' : 'Short')}${tx('Contratos', t.size)}${lv('Entrada', num(t.entry))}${lv('Salida', num(t.exit))}${lv('Stop', sl)}${moved ? lv('Stop final', slF, 'var(--t-amb)') : ''}${lv('Objetivo', num(t.tp))}${tx('Estrategia', strat)}</div>
+      <div class="dj-lvs">${tx('Par', t.pair && t.pair !== 'MCL1!' ? t.pair : '')}${tx('Dirección', isLongT(t) ? 'Long' : 'Short')}${tx('Contratos', t.size)}${lv('Entrada', num(t.entry))}${lv('Salida', num(t.exit))}${lv('Stop', sl)}${moved ? lv('Stop final', slF, 'var(--t-amb)') : ''}${lv('Objetivo', num(t.tp))}${tx('Estrategia', strat)}${tx('Contactos', t.linea && t.linea.c)}${tx('Información', lnInfo(t.linea))}${tx('La rompe', t.linea && t.linea.r ? (t.linea.r === 'mecha' ? 'La mecha' : 'El cuerpo') : '')}</div>
       <div class="dj-ai" data-ai="${t.id}">${ai}</div></div>`;
   el.querySelectorAll('img[data-i]').forEach(im => { im.src = imgs[im.dataset.i]; });
   djFolds(el, parts.length > 1);
@@ -4160,13 +4188,13 @@ const PT_FRASE = {
 // Etiqueta corta de cada motivo de salida: agrupa también las redacciones antiguas de la misma regla
 const PT_SAL = [[/safety ?line|\bSL\b/i, 'Safety line'], [/nivel clave|soporte|resistencia/i, 'Nivel clave'], [/satisfech/i, 'Satisfecho']];
 function ptSalida(k) { const r = PT_SAL.find(([re]) => re.test(k)); return r ? r[1] : reglaCorta(k); }
-// Barras de resultado medio desde el cero
-function ptBars(rows) {
+// Barras de resultado desde el cero, medio o total: [nombre, operaciones, resultado, texto al pasar el ratón]
+function ptBars(rows, total) {
   const vals = rows.map(x => x[2]), max = Math.max(0, ...vals), min = Math.min(0, ...vals);
   const span = (max - min) || 1, z = max / span * 100;
-  return `<div class="pt-bars">${rows.map(([l, n, v]) => {
+  return `<div class="pt-bars">${rows.map(([l, n, v, al]) => {
     const u = Math.round(v), ops = n + (n === 1 ? ' operación' : ' operaciones');
-    return `<button type="button" class="pt-b" aria-label="${escHtml(l)}: ${fmtUsd(v)} de media en ${ops}"><span class="pt-bx" style="--z:${z.toFixed(2)}%;--h:${(Math.abs(v) / span * 100).toFixed(2)}%;color:${u > 0 ? C_WIN : u < 0 ? C_LOSS : C_FLAT}"><i class="${v < 0 ? 'dn' : 'up'}" style="height:var(--h)"></i><b>${fmtUsd(v)}</b></span><small><span>${escHtml(l)}</span><span>${ops}</span></small></button>`;
+    return `<button type="button" class="pt-b" aria-label="${escHtml(l)}: ${fmtUsd(v)} ${total ? 'en total' : 'de media'} en ${ops}${al ? ', ' + al : ''}"><span class="pt-bx" style="--z:${z.toFixed(2)}%;--h:${(Math.abs(v) / span * 100).toFixed(2)}%;color:${u > 0 ? C_WIN : u < 0 ? C_LOSS : C_FLAT}"><i class="${v < 0 ? 'dn' : 'up'}" style="height:var(--h)"></i><b>${fmtUsd(v)}</b></span><small><span>${escHtml(l)}</span><span>${al || ops}</span></small></button>`;
   }).join('')}</div>`;
 }
 function patPool(p) {
@@ -4195,7 +4223,7 @@ const ptPnl = t => Number(t.pnl) || 0, ptSum = l => l.reduce((a, t) => a + ptPnl
 const ptOps = n => n + (n === 1 ? ' operación' : ' operaciones');
 // Lectura rápida de la nota, sin IA: da una causa al momento para que Patrones nunca salga vacío
 const PT_NUM = { un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 };
-function ptRapida(t) {
+function ptRapida(t, cuerpo) {
   const n = ptNota(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), v = x => PT_NUM[x] || Number(x) || 0;
   const N = '(\\d+|una?|dos|tres|cuatro|cinco|seis)';
   const c = [...n.matchAll(new RegExp('\\b' + N + ' (?:apr\\w*\\.? )?(?:touch|pu?n?tos? de (?:contacto|tendencia)|untos)', 'g'))].map(m => v(m[1])).find(x => x > 1) || null;
@@ -4205,7 +4233,7 @@ function ptRapida(t) {
     const poca = d ? d < 5 : /recient|poca informacion/.test(n), mucha = d ? d >= 5 : /(mucha|bastante|tanta) informacion/.test(n);
     return r(c === 2 ? (mucha ? 'dos' : 'nd') : mucha ? 'solida' : poca ? 'reciente' : 'nd');
   }
-  if (/mecha|cuerpo[^.]*\bno\b|\bno\b[^.]*cuerpo|(acab|result|actu|form)[^.]{0,70}(punto de contacto|touchpoint)|(no fue|no|confundi) una rotura/.test(n)) return r('mecha');
+  if (!cuerpo && /mecha|cuerpo[^.]*\bno\b|\bno\b[^.]*cuerpo|(acab|result|actu|form)[^.]{0,70}(punto de contacto|touchpoint)|(no fue|no|confundi) una rotura/.test(n)) return r('mecha');
   if (/viernes|noticias|tweet|trump/.test(n)) return r('momento');
   if (/revenge|frustr|recuperar/.test(n)) return r('impulso');
   if (c === 2 || /(solo|solamente|ni si ?quiera)[^.]*2 puntos|insuficiente|poca informacion|informacion tan reciente|debil/.test(n)) return r('debil');
@@ -4214,15 +4242,26 @@ function ptRapida(t) {
   if (d && d < 3) return r('debil');
   return r('nd');
 }
-// La causa que vale: la que puso el usuario, la de la IA o, si no hay, la lectura rápida. Si el resultado cambia de signo, la guardada deja de valer
+// La causa que vale: la que puso el usuario, la que sale de la línea, la de la IA o la lectura rápida. Si el resultado cambia de signo, la guardada deja de valer
 const PT_RAP = new Map();
 function ptDe(t) {
-  const g = t.causa;
-  if (g && CAU[g.k] && (g.k === 'nd' ? g.by === 'tu' : CAU[g.k].s === ptLado(t))) return g;
-  const sig = ptLado(t) + ptNota(t);
+  const sig = ptLado(t) + JSON.stringify([ptNota(t), t.causa, t.linea]);
   let x = PT_RAP.get(t.id);
-  if (!x || x.sig !== sig) PT_RAP.set(t.id, x = { sig, v: ptRapida(t) });
+  if (!x || x.sig !== sig) PT_RAP.set(t.id, x = { sig, v: ptCalc(t) });
   return x.v;
+}
+function ptCalc(t) {
+  const g = t.causa, L = t.linea, w = ptLado(t) === 'w', cuerpo = !!L && L.r === 'cuerpo';
+  const vale = g && CAU[g.k] && (g.k === 'nd' ? g.by === 'tu' : CAU[g.k].s === ptLado(t)) && !(cuerpo && g.k === 'mecha' && g.by !== 'tu');
+  const x = vale ? g : ptRapida(t, cuerpo);
+  if (!L) return x;
+  const c = L.c || x.c, dias = lnDias(L), d = dias ? Math.max(1, Math.floor(dias)) : x.d;
+  let k = x.k;
+  if (!(vale && g.by === 'tu')) {
+    if (w && c && d) k = c >= 3 ? (d >= 5 ? 'solida' : 'reciente') : c === 2 && d >= 5 ? 'dos' : 'nd';
+    if (!w && L.r === 'mecha') k = 'mecha';
+  }
+  return { ...x, k, c, d };
 }
 function ptCausa(t) { return ptDe(t).k; }
 function ptGrupos(pool) {
@@ -4233,7 +4272,7 @@ function ptGrupos(pool) {
 
 // ── Análisis con IA: solo pone la causa; las cuentas las hace la app ──
 const ptNota = t => String(t.notes || '').trim();
-const ptConNota = t => ptPnl(t) && ptNota(t).length >= 15 && !(t.causa && t.causa.by === 'tu');
+const ptConNota = t => ptPnl(t) && ptNota(t).length >= 15 && !(t.causa && t.causa.by === 'tu') && !(t.linea && (ptLado(t) === 'l' ? t.linea.r === 'mecha' : t.linea.c && lnDias(t.linea)));
 function ptPend() { return trades.filter(t => ptConNota(t) && !(t.causa && t.causa.n === ptNota(t).length)); }
 function ptPrompt(l) {
   const op = s => Object.entries(CAU).filter(([, c]) => c.s === s).map(([k, c]) => `${k} = ${c.ia}`).join('\n');
@@ -4257,7 +4296,7 @@ Ejemplo: 1|mecha|3|21
 OPERACIONES
 ${l.map((t, i) => {
     const items = (t.checklist && Array.isArray(t.checklist.items) ? t.checklist.items : []).filter(x => x.checked && x.category !== 'Exit Criteria').map(x => x.rule || x.text);
-    return `${i + 1}. ${ptLado(t) === 'l' ? 'PIERDE' : 'GANA'}. ${t.dir || ''}, ${new Date(t.date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long' })}, ${t.size || '?'} contratos.${items.length ? ' Cumplía: ' + items.join('; ') + '.' : ''}${(t.mistakes || []).length ? ' Errores marcados: ' + t.mistakes.join(', ') + '.' : ''} Nota: ${ptNota(t).replace(/\s+/g, ' ').slice(0, 1200)}`;
+    return `${i + 1}. ${ptLado(t) === 'l' ? 'PIERDE' : 'GANA'}. ${t.dir || ''}, ${new Date(t.date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long' })}, ${t.size || '?'} contratos.${items.length ? ' Cumplía: ' + items.join('; ') + '.' : ''}${(t.mistakes || []).length ? ' Errores marcados: ' + t.mistakes.join(', ') + '.' : ''} ${lnTexto(t.linea)}Nota: ${ptNota(t).replace(/\s+/g, ' ').slice(0, 1200)}`;
   }).join('\n')}`;
 }
 function ptLee(text, l) {
@@ -4510,7 +4549,13 @@ function renderPatrones() {
     .forEach(k => (ex[k] = ex[k] || []).push(t)));
   const exits = Object.entries(ex).sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(([k, l]) => [k, l.length, avgPnl(l)]).sort((a, b) => a[2] - b[2]);
   card('pat-exits', 'Salidas', exits.length ? ptBars(exits) : '');
-  g('pat-cols').hidden = !errs.length && !exits.length;
+
+  // ── Total con todas las reglas de entrada marcadas y con alguna sin marcar ──
+  const reg = [[], []];
+  pool.forEach(t => { const l = ((t.checklist && t.checklist.items) || []).filter(i => i.category !== 'Exit Criteria'); if (l.length) reg[l.every(i => i.checked) ? 0 : 1].push(t); });
+  const filas = [['Todas', reg[0]], ['Falta alguna', reg[1]]].filter(x => x[1].length).map(([l, x]) => [`${l} · ${x.length} ops.`, x.length, x.reduce((a, t) => a + pnlOf(t), 0), `${x.filter(t => pnlOf(t) > 0).length} de ${x.length} ganadas`]);
+  card('pat-reg', 'Tus reglas de entrada', filas.length ? ptBars(filas, true) : '');
+  g('pat-cols').hidden = !errs.length && !exits.length && !filas.length;
 
   // ── Resultado acumulado ──
   const total = pool.reduce((a, t) => a + pnlOf(t), 0);
@@ -4786,7 +4831,100 @@ let ntSesMoreOn = false;
 function ntSetDir(d) { const el = document.getElementById('f-dir'); if (!el) return; el.value = d; ntAutoCalc(); ntRefresh(); }
 function ntSetSes(i) { const s = document.getElementById('f-session'); if (!s) return; s.value = NT_SES[i][0]; ntSesMoreOn = false; ntRefresh(); }
 function ntSesMore() { ntSesMoreOn = !ntSesMoreOn; ntRefresh(); if (ntSesMoreOn) { const s = document.getElementById('f-session'); if (s) s.focus(); } }
-function ntSetStrat(id) { const s = document.getElementById('f-strat-select'); if (!s) return; s.value = id; loadStratChecklist(); ntRefresh(); }
+function ntSetStrat(id) { const s = document.getElementById('f-strat-select'); if (!s) return; s.value = id; loadStratChecklist(); lnReglas(); ntRefresh(); }
+
+// ── La línea: contactos, información y qué la rompe ──
+// linea = { c: contactos, m, s, d, h: meses, semanas, días y horas de información, r: 'cuerpo' | 'mecha' }
+const LN_K = ['c', 'm', 's', 'd', 'h'];
+let lnR = null;
+function lnLee() {
+  const o = {};
+  LN_K.forEach(k => { const v = parseFloat(document.getElementById('f-ln-' + k).value); if (v > 0) o[k] = v; });
+  if (lnR) o.r = lnR;
+  return Object.keys(o).length ? o : null;
+}
+function lnPon(l) {
+  LN_K.forEach(k => { document.getElementById('f-ln-' + k).value = (l && l[k]) || ''; });
+  lnR = (l && l.r) || null; lnPinta();
+}
+function lnPinta() { document.querySelectorAll('#nt-rp button').forEach(b => { const on = b.dataset.r === lnR; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+function lnDias(l) { return l ? (l.m || 0) * 30 + (l.s || 0) * 7 + (l.d || 0) + (l.h || 0) / 24 : 0; }
+// "3 meses y 12 días"
+function lnInfo(l) {
+  const p = [['m', 'mes', 'meses'], ['s', 'semana', 'semanas'], ['d', 'día', 'días'], ['h', 'hora', 'horas']].filter(([k]) => l && l[k]).map(([k, u, us]) => String(l[k]).replace('.', ',') + ' ' + (l[k] === 1 ? u : us));
+  return p.length > 1 ? p.slice(0, -1).join(', ') + ' y ' + p[p.length - 1] : p[0] || '';
+}
+// Una frase para la IA
+function lnTexto(l) {
+  const p = l ? [l.c && l.c + ' contactos', lnInfo(l) && lnInfo(l) + ' de información', l.r && (l.r === 'mecha' ? 'solo la cruzó la mecha' : 'la rompió el cuerpo de la vela')].filter(Boolean) : [];
+  return p.length ? `Línea: ${p.join(', ')}. ` : '';
+}
+// Lo que pide una regla sobre la línea: { c, mas, d, cuerpo }
+function lnPide(text) {
+  const x = String(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), v = n => PT_NUM[n] || Number(n), N = '(\\d+|dos|tres|cuatro|cinco|seis)', o = {};
+  const c = x.match(new RegExp('\\b' + N + '\\s*(o \\+|o mas|\\+)?\\s*(?:touch|contact|puntos? de contacto)')), d = /informacion/.test(x) && x.match(new RegExp('\\b' + N + '\\s*(dias?|semanas?|mes(?:es)?)\\b'));
+  if (c) { o.c = v(c[1]); o.mas = !!c[2] || o.c > 2; }
+  if (d) o.d = v(d[1]) * { d: 1, s: 7, m: 30 }[d[2][0]];
+  if (/cuerpo/.test(x)) o.cuerpo = true;
+  return o;
+}
+// true o false si la línea lo decide; null si faltan datos o la regla va de otra cosa
+function lnCumple(p, l) {
+  const r = [], dias = lnDias(l);
+  if (p.c) r.push(!l || !l.c ? null : p.mas ? l.c >= p.c : l.c === p.c);
+  if (p.d) r.push(!dias ? null : dias >= p.d);
+  if (p.cuerpo) r.push(!l || !l.r ? null : l.r === 'cuerpo');
+  return !r.length ? null : r.includes(false) ? false : r.includes(null) ? null : true;
+}
+const lnEntrada = rules => rules.filter(r => r.category !== 'Exit Criteria').map(r => lnPide(r.text));
+function lnReglas() {
+  const id = document.getElementById('f-strat-select').value, l = lnLee();
+  if (!id || !l) return;
+  ntRulesOf(id).forEach((r, i) => { const ok = r.category === 'Exit Criteria' ? null : lnCumple(lnPide(r.text), l); if (ok !== null) ntSetCheck(i, ok); });
+  updateChecklistScore();
+}
+// Los contactos eligen la estrategia. Las reglas que marcaste y también están en la nueva se conservan
+function ntLinea() {
+  const l = lnLee(), sel = document.getElementById('f-strat-select');
+  if (l && l.c) {
+    const pide = s => lnEntrada((s.rules || []).map(r => ({ text: ruleText(r), category: ruleCategory(r) }))).find(p => p.c);
+    const cabe = s => { const p = pide(s); return !!p && lnCumple({ c: p.c, mas: p.mas }, l); };
+    const cur = strategies.find(s => s.id == sel.value), otra = strategies.find(cabe);
+    if (otra && !(cur && (cabe(cur) || !pide(cur)))) {
+      const on = new Set(sel.value ? ntRulesOf(sel.value).filter((r, i) => ntIsOn(i)).map(r => r.text) : []);
+      sel.value = otra.id; loadStratChecklist();
+      ntRulesOf(sel.value).forEach((r, i) => { if (on.has(r.text)) ntSetCheck(i, true); });
+    }
+  }
+  lnReglas(); ntRefresh();
+}
+function ntRompe(r) { lnR = lnR === r ? null : r; lnPinta(); ntLinea(); }
+// Cómo han ido las líneas parecidas: mismos contactos (2, o 3 y más) y si llegan o no a la información que pide la estrategia
+function ntAsi() {
+  const el = document.getElementById('nt-asi'), l = lnLee(), dias = lnDias(l), id = document.getElementById('f-strat-select').value;
+  let h = '';
+  if (l && l.c >= 2 && dias) {
+    const min = ((id ? lnEntrada(ntRulesOf(id)) : []).find(p => p.d) || {}).d || 5, tres = l.c >= 3, llega = dias >= min;
+    const ig = trades.filter(t => { if (t.id === editingTradeId || !ptPnl(t)) return false; const x = ptDe(t); return x.c >= 2 && x.d && (x.c >= 3) === tres && (x.d >= min) === llega; });
+    if (ig.length >= 3) {
+      const v = ptSum(ig);
+      el.title = `Operaciones con ${tres ? '3 o más' : '2'} contactos y ${llega ? min + ' días o más' : 'menos de ' + min + ' días'} de información`;
+      h = `<span>Líneas así: ${ig.filter(t => ptPnl(t) > 0).length} de ${ig.length} ganadas</span><b style="color:${v < 0 ? C_LOSS : C_WIN}">${fmtUsd(v)}</b>`;
+    }
+  }
+  el.hidden = !h; el.innerHTML = h;
+}
+// Lo que se pierde si salta el stop
+function ntRiesgo() {
+  const n = k => { const v = parseFloat(document.getElementById(k).value); return v > 0 ? v : null; }, el = document.getElementById('nt-rk');
+  const e = n('f-entry'), sl = n('f-sl');
+  el.hidden = !e || !sl;
+  if (el.hidden) return;
+  const d = document.getElementById('f-dir').value === 'SHORT' ? sl - e : e - sl;
+  el.innerHTML = '<span>Riesgo</span>' + (d > 0 ? `<b style="color:${C_LOSS}">${fmtUsd(-ntUsd(d))}</b>` : '<b class="al">El stop está en el lado contrario</b>');
+}
+window.ntLinea = ntLinea; window.ntRompe = ntRompe;
+
 function ntRefresh() {
   const g = k => document.getElementById(k);
   if (!g('nt-u')) return;
@@ -4794,7 +4932,7 @@ function ntRefresh() {
   // Solo se repinta si cambia: al salir de un campo, repintar el botón que se está pulsando se comía el clic
   const put = (k, h) => { const el = g(k); if (el._h !== h) { el._h = h; el.innerHTML = h; } };
   const dir = (g('f-dir').value || 'LONG').toUpperCase();
-  document.querySelectorAll('#page-new .nt-seg button').forEach(b => { const on = b.dataset.dir === dir; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.querySelectorAll('#page-new .nt-seg [data-dir]').forEach(b => { const on = b.dataset.dir === dir; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   // Sesión
   const ses = g('f-session').value;
   const sesIdx = NT_SES.findIndex(x => x[0] === ses);
@@ -4830,7 +4968,8 @@ function ntRefresh() {
   document.querySelector('#page-new .nt-save').textContent = ed ? 'Guardar cambios' : 'Guardar';
   document.querySelector('#page-new .nt-bar-save').textContent = ed ? 'Guardar cambios' : 'Guardar';
   g('nt-clr').textContent = ed ? 'Cancelar edición' : 'Limpiar';
-  g('nt-clr').hidden = !ed && !pendingImages.length && !['f-entry', 'f-exit', 'f-sl', 'f-tp', 'f-sl-final', 'f-pnl', 'f-notes', 'f-why-in', 'f-manage', 'f-why-out'].some(k => g(k).value);
+  g('nt-clr').hidden = !ed && !pendingImages.length && !['f-entry', 'f-exit', 'f-sl', 'f-tp', 'f-sl-final', 'f-pnl', 'f-notes', 'f-why-in', 'f-manage', 'f-why-out'].some(k => g(k).value) && !lnLee();
+  ntAsi(); ntRiesgo();
 }
 // Par, fecha y sesión: plegados porque casi siempre son los mismos
 function ntCtx(on) {
@@ -4928,10 +5067,15 @@ function ntPnlManual(){
 // P&L que sale de entrada, salida y contratos (null si falta algún precio)
 function ntCalcPnl(){
   const v=id=>(document.getElementById(id)||{}).value||'';
-  const e=parseFloat(v('f-entry')), x=parseFloat(v('f-exit')), s=parseFloat(v('f-size'))||1;
+  const e=parseFloat(v('f-entry')), x=parseFloat(v('f-exit'));
   if(isNaN(e)||isNaN(x)) return null;
+  return ntUsd((v('f-dir')||'LONG')==='LONG' ? x-e : e-x);
+}
+// Puntos a dólares, con el activo y los contratos del formulario
+function ntUsd(puntos){
+  const v=id=>(document.getElementById(id)||{}).value||'', s=parseFloat(v('f-size'))||1;
   const cfg=NT_TICKS[(v('f-pair')||'MCL').toUpperCase().replace(/[^A-Z]/g,'')]||NT_TICKS['MCL'];
-  return ((v('f-dir')||'LONG')==='LONG' ? x-e : e-x)/cfg.tick*cfg.val*s;
+  return puntos/cfg.tick*cfg.val*s;
 }
 // Cambia entre el resultado calculado y uno puesto a mano
 function ntPnlMode(){
