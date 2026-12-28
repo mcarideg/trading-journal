@@ -732,15 +732,12 @@ body { background: var(--t-bg); }
 .pt-tools .pt-per select { width: 100%; }
 .pt-an { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--t-bd); border-radius: 999px; background: none; color: var(--t-soft); font-family: var(--sans); font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer; }
 .pt-an:hover { border-color: var(--t-bd2); color: var(--t-text); }
-.pt-an.p { border-color: var(--t-acc); background: var(--t-acc); color: #fff; }
-.pt-an.p:hover { background: var(--t-acc-h); color: #fff; }
 .pt-an:disabled { cursor: default; opacity: .8; }
 .pt-an svg { flex: 0 0 auto; }
 .pt-an:disabled svg { animation: ptgira 1.6s linear infinite; }
 @keyframes ptgira { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .pt-an:disabled svg { animation: none; } }
 #pt-nav h2 { margin: 20px 0 6px; font-size: 14.5px; font-weight: 600; color: var(--t-mut); }
-#pt-nav p { margin: 14px 0 0; padding: 0 2px; font-size: 15px; line-height: 1.45; color: var(--t-mut); }
 .pt-it { display: block; width: 100%; box-sizing: border-box; min-height: 48px; margin: 0 0 2px; padding: 11px 16px 12px; border: 1px solid transparent; border-radius: 14px; background: none; color: var(--t-soft); font-family: var(--sans); font-size: 15.5px; text-align: left; cursor: pointer; }
 .pt-it:hover { background: var(--t-hover); }
 .pt-it > span { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -1676,7 +1673,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-31'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-32'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -3625,7 +3622,7 @@ const C_WIN = 'var(--t-win)', C_LOSS = 'var(--t-loss)', C_FLAT = 'var(--t-flat)'
 
 let weeklyFocus = null;            // { mistake, setAt } en config/weeklyFocus
 const RV = { sel: null, draftFor: null, draft: null, focusPick: false };
-const PT = { k: null, cmp: false, i: 0, n: 9, menu: null, busy: null, fallo: 0, aviso: '', top: 0 }; // causa abierta en Patrones
+const PT = { k: null, cmp: false, i: 0, n: 9, menu: null, busy: null, fallo: 0, top: 0 }; // causa abierta en Patrones
 let patPeriod = null; // null: aún no lo ha elegido; se abre donde haya datos
 let cuentaTab = 'ajustes';
 
@@ -4204,10 +4201,39 @@ const ptIco = (p, s = 18, w = 1.9) => `<svg width="${s}" height="${s}" viewBox="
 const PT_OK = ptIco('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 20);
 const ptPnl = t => Number(t.pnl) || 0, ptSum = l => l.reduce((a, t) => a + ptPnl(t), 0), ptLado = t => ptPnl(t) < 0 ? 'l' : 'w';
 const ptOps = n => n + (n === 1 ? ' operación' : ' operaciones');
-// Si el resultado cambia de signo, la causa guardada deja de valer
-function ptCausa(t) { const k = t.causa && t.causa.k; return k && CAU[k] && CAU[k].s === ptLado(t) ? k : 'nd'; }
+// Lectura rápida de la nota, sin IA: da una causa al momento para que Patrones nunca salga vacío
+const PT_NUM = { un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6 };
+function ptRapida(t) {
+  const n = ptNota(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), v = x => PT_NUM[x] || Number(x) || 0;
+  const N = '(\\d+|una?|dos|tres|cuatro|cinco|seis)';
+  const c = [...n.matchAll(new RegExp('\\b' + N + ' (?:apr\\w*\\.? )?(?:touch|pu?n?tos? de (?:contacto|tendencia)|untos)', 'g'))].map(m => v(m[1])).find(x => x > 1) || null;
+  const md = [...n.matchAll(new RegExp('(menos de )?\\b' + N + ' ?(horas?|h|dias?|semanas?|mes(?:es)?)\\b(?=([^.]{0,45}informacion)?)', 'g'))], m = md.find(x => x[4]) || md[0];
+  const d = m ? Math.max(1, Math.round(v(m[2]) * ({ h: 1 / 24, d: 1, s: 7, m: 30 })[m[3][0]]) - (m[1] ? 3 : 0)) : null, r = k => ({ k, c, d });
+  if (ptLado(t) === 'w') {
+    const poca = d ? d < 5 : /recient|poca informacion/.test(n), mucha = d ? d >= 5 : /(mucha|bastante|tanta) informacion/.test(n);
+    return r(c === 2 ? (mucha ? 'dos' : 'nd') : mucha ? 'solida' : poca ? 'reciente' : 'nd');
+  }
+  if (/mecha|cuerpo[^.]*\bno\b|\bno\b[^.]*cuerpo|(acab|result|actu|form)[^.]{0,70}(punto de contacto|touchpoint)|(no fue|no|confundi) una rotura/.test(n)) return r('mecha');
+  if (/viernes|noticias|tweet|trump/.test(n)) return r('momento');
+  if (/revenge|frustr|recuperar/.test(n)) return r('impulso');
+  if (c === 2 || /(solo|solamente|ni si ?quiera)[^.]*2 puntos|insuficiente|poca informacion|informacion tan reciente|debil/.test(n)) return r('debil');
+  if (/fomo|impuls/.test(n)) return r('impulso');
+  if (/demasiados contratos|arriesg\w* demasiado|demasiado riesgo/.test(n)) return r('contratos');
+  if (d && d < 3) return r('debil');
+  return r('nd');
+}
+// La causa que vale: la que puso el usuario, la de la IA o, si no hay, la lectura rápida. Si el resultado cambia de signo, la guardada deja de valer
+const PT_RAP = new Map();
+function ptDe(t) {
+  const g = t.causa;
+  if (g && CAU[g.k] && (g.k === 'nd' ? g.by === 'tu' : CAU[g.k].s === ptLado(t))) return g;
+  const sig = ptLado(t) + ptNota(t);
+  let x = PT_RAP.get(t.id);
+  if (!x || x.sig !== sig) PT_RAP.set(t.id, x = { sig, v: ptRapida(t) });
+  return x.v;
+}
+function ptCausa(t) { return ptDe(t).k; }
 function ptGrupos(pool) {
-  if (!trades.some(t => t.causa)) return [];
   const m = {};
   pool.filter(ptPnl).forEach(t => { const s = ptLado(t), k = ptCausa(t), id = k === 'nd' ? 'nd-' + s : k; (m[id] = m[id] || { id, k, s, l: [] }).l.push(t); });
   return Object.values(m).map(c => ({ ...c, v: ptSum(c.l) })).sort((a, b) => (a.k === 'nd') - (b.k === 'nd') || Math.abs(b.v) - Math.abs(a.v));
@@ -4302,9 +4328,9 @@ async function ptAnalizar(auto) {
   PT.busy = null;
   const q = l.length - ok;
   PT.fallo = q ? Date.now() : 0;
-  PT.aviso = para === 401 ? 'La clave de API no es válida' : para === 429 && q ? 'Límite gratuito de la IA alcanzado. Sigue más tarde' : q ? `Faltan ${q} por analizar. Vuelve a pulsar Analizar` : '';
+  const aviso = para === 401 ? 'La clave de API no es válida' : para === 429 && q ? 'Límite gratuito de la IA alcanzado. Sigue más tarde' : q ? `Faltan ${q} por analizar. Vuelve a pulsar Analizar` : '';
   renderPatrones();
-  if (auto !== true) showToast(PT.aviso || 'Análisis terminado');
+  if (auto !== true) showToast(aviso || 'Análisis terminado');
 }
 function ptGuarda(got) {
   const b = writeBatch(db); let n = 0;
@@ -4315,10 +4341,9 @@ function ptGuarda(got) {
   if (n) b.commit().catch(e => { console.error(e); showToast('El análisis no se ha podido guardar'); });
 }
 function ptBoton() {
-  const b = document.getElementById('pt-an'), p = ptPend().length, hay = trades.some(t => t.causa);
+  const b = document.getElementById('pt-an'), p = ptPend().length;
   b.disabled = !!PT.busy;
-  b.className = 'pt-an' + (!hay && !PT.busy ? ' p' : '');
-  b.innerHTML = ptIco(AJ.ia) + (PT.busy ? `${PT.busy.i} de ${PT.busy.n}` : hay && p ? `Analizar ${p}` : 'Analizar');
+  b.innerHTML = ptIco(AJ.ia) + (PT.busy ? `${PT.busy.i} de ${PT.busy.n}` : p ? `Analizar ${p}` : 'Analizar');
 }
 
 // ── Dibujo de cada causa ──
@@ -4397,8 +4422,7 @@ function ptPinta(pool) {
   const mx = Math.max(1, ...gr.map(c => Math.abs(c.v)));
   const it = c => { const col = c.k === 'nd' ? 'var(--t-dim)' : c.s === 'l' ? C_LOSS : C_WIN; return `<button type="button" class="pt-it${PT.k === c.id ? ' on' : ''}" aria-current="${PT.k === c.id}" onclick="ptAbre('${c.id}')"><span>${CAU[c.k].t}<b style="color:${col}">${fmtUsd(c.v)}</b></span><i style="width:${(Math.abs(c.v) / mx * 100).toFixed(1)}%;background:${col}"></i></button>`; };
   const lado = (s, t) => { const l = gr.filter(c => c.s === s); return l.length ? `<h2>${t}</h2>${l.map(it).join('')}` : ''; };
-  g('pt-nav').innerHTML = gr.length ? `<button type="button" class="pt-it sum${sel ? '' : ' on'}" aria-current="${!sel}" onclick="ptAbre(null)">Resumen</button>${lado('l', 'Por qué pierdes')}${lado('w', 'Por qué ganas')}`
-    : !pool.length ? '' : `<p>${PT.busy ? 'Leyendo tus notas para ver por qué pierdes y por qué ganas. La primera vez puede tardar unos minutos.' : PT.aviso ? PT.aviso + '.' : localStorage.getItem('geminiApiKey') ? 'Pulsa Analizar para ver por qué pierdes y por qué ganas. Tus notas se envían a OpenRouter.' : 'Pon tu clave de OpenRouter en Cuenta → Ajustes para ver por qué pierdes y por qué ganas. Tus notas se envían a OpenRouter.'}</p>`;
+  g('pt-nav').innerHTML = gr.length ? `<button type="button" class="pt-it sum${sel ? '' : ' on'}" aria-current="${!sel}" onclick="ptAbre(null)">Resumen</button>${lado('l', 'Por qué pierdes')}${lado('w', 'Por qué ganas')}` : '';
   g('pt-g').classList.toggle('op', !!sel);
   g('pt-sum').hidden = !!sel; g('pt-cau').hidden = !sel;
   const mes = pool.length ? ptMesHtml(pool, gr.find(c => c.s === 'l' && c.k !== 'nd')) : '';
@@ -4413,14 +4437,14 @@ function ptTile(t, menu) {
 }
 // La operación del otro lado que más se parece: mismo sentido y contactos y días de información parecidos
 function ptPareja(t, pool) {
-  const c = t.causa || {}, dif = (a, b, k) => a && b ? Math.abs(Math.log(a / b)) * k : 1;
-  const pts = x => { const q = x.causa || {}; return (x.dir === t.dir ? 0 : 3) + dif(c.c, q.c, 1.5) + dif(c.d, q.d, 1) + (djImgs(x).length ? 0 : 2); };
+  const c = ptDe(t), dif = (a, b, k) => a && b ? Math.abs(Math.log(a / b)) * k : 1;
+  const pts = x => { const q = ptDe(x); return (x.dir === t.dir ? 0 : 3) + dif(c.c, q.c, 1.5) + dif(c.d, q.d, 1) + (djImgs(x).length ? 0 : 2); };
   return pool.filter(x => ptPnl(x) && ptLado(x) !== ptLado(t) && ptCausa(x) !== 'nd').sort((a, b) => pts(a) - pts(b) || Math.abs(ptPnl(b)) - Math.abs(ptPnl(a)))[0];
 }
 function ptCompara(t, o) {
   const [a, b] = ptLado(t) === 'l' ? [t, o] : [o, t], ka = ptCausa(a), kb = ptCausa(b), n = v => v || '—', dias = v => v ? v + (v === 1 ? ' día' : ' días') : '—';
   const fila = (x, l, y, d) => `<div${d ? ' class="d"' : ''}>${d ? `<b style="color:${C_LOSS}">${x}</b>` : `<span>${x}</span>`}<small>${l}</small>${d ? `<b style="color:${C_WIN}">${y}</b>` : `<span>${y}</span>`}</div>`;
-  const ca = a.causa || {}, cb = b.causa || {};
+  const ca = ptDe(a), cb = ptDe(b);
   return `<div class="pt-cm">${ptTile(a)}${ptTile(b)}</div><div class="pt-ct">${fila(n(ca.c), 'Contactos', n(cb.c), ka === 'debil')}${fila(dias(ca.d), 'Información', dias(cb.d), ka === 'debil')}${ka === 'contratos' ? fila(n(a.size), 'Contratos', n(b.size), 1) : ka === 'mecha' ? fila('Solo la mecha', 'Qué cruza la línea', 'El cuerpo', 1) : fila(CAU[ka].t, 'Causa', CAU[kb].t, 1)}</div>`;
 }
 function ptReglas(k) { return [...new Set(strategies.flatMap(s => (s.rules || []).map(ruleText)).filter(x => CAU[k].re.test(x)).map(reglaCorta))].slice(0, 3); }
@@ -4462,7 +4486,7 @@ function ptCambia(id, k) {
   const t = trades.find(x => x.id === id); if (!t) return;
   PT.menu = null;
   if (ptCausa(t) === k) { renderPatrones(); return; }
-  const old = t.causa || {}, causa = { k, c: old.c || null, d: old.d || null, by: 'tu', n: ptNota(t).length };
+  const old = ptDe(t), causa = { k, c: old.c || null, d: old.d || null, by: 'tu', n: ptNota(t).length };
   t.causa = causa; renderPatrones(); showToast('Movida a ' + CAU[k].t);
   updateDoc(doc(db, 'trades', String(id)), { causa }).catch(e => { console.error(e); showToast('Error al guardar'); });
 }
