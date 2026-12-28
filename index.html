@@ -730,13 +730,6 @@ body { background: var(--t-bg); }
 .pt-tools { display: flex; gap: 8px; margin-bottom: 16px; }
 .pt-tools .pt-per { flex: 1; min-width: 0; }
 .pt-tools .pt-per select { width: 100%; }
-.pt-an { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--t-bd); border-radius: 999px; background: none; color: var(--t-soft); font-family: var(--sans); font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer; }
-.pt-an:hover { border-color: var(--t-bd2); color: var(--t-text); }
-.pt-an:disabled { cursor: default; opacity: .8; }
-.pt-an svg { flex: 0 0 auto; }
-.pt-an:disabled svg { animation: ptgira 1.6s linear infinite; }
-@keyframes ptgira { to { transform: rotate(1turn); } }
-@media (prefers-reduced-motion: reduce) { .pt-an:disabled svg { animation: none; } }
 #pt-nav h2 { margin: 20px 0 6px; font-size: 14.5px; font-weight: 600; color: var(--t-mut); }
 .pt-it { display: block; width: 100%; box-sizing: border-box; min-height: 48px; margin: 0 0 2px; padding: 11px 16px 12px; border: 1px solid transparent; border-radius: 14px; background: none; color: var(--t-soft); font-family: var(--sans); font-size: 15.5px; text-align: left; cursor: pointer; }
 .pt-it:hover { background: var(--t-hover); }
@@ -850,7 +843,6 @@ body { background: var(--t-bg); }
 @media (min-width: 769px) and (max-width: 1500px) {
   .pt-g { grid-template-columns: 252px minmax(0, 1fr); gap: 28px; }
   .pt-cau { grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; }
-  .pt-tools { flex-wrap: wrap; } .pt-tools .pt-per { flex: 1 1 108px; } .pt-an { padding: 0 13px; justify-content: center; }
   .pt-per select { padding-left: 15px; }
   .pt-e { grid-template-columns: minmax(0, 1fr) auto; gap: 7px 12px; padding: 8px 0; font-size: 15px; }
   .pt-e i { order: 3; grid-column: 1 / -1; height: 9px; }
@@ -1673,7 +1665,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-32'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-33'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1827,7 +1819,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
         <div class="pt-wrap">
           <div class="pt-g" id="pt-g">
           <aside class="pt-l">
-            <div class="pt-tools"><label class="pt-per"><select id="pat-period" aria-label="Periodo" onchange="setPatPeriod(this.value)"><option value="30d">30 días</option><option value="3m">3 meses</option><option value="all">Todo</option></select><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></label><button type="button" class="pt-an" id="pt-an" onclick="ptAnalizar()"></button></div>
+            <div class="pt-tools"><label class="pt-per"><select id="pat-period" aria-label="Periodo" onchange="setPatPeriod(this.value)"><option value="30d">30 días</option><option value="3m">3 meses</option><option value="all">Todo</option></select><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></label></div>
             <nav id="pt-nav" aria-label="Causas"></nav>
           </aside>
           <div class="pt-cau" id="pt-cau" hidden></div>
@@ -2163,7 +2155,7 @@ function startFirestoreListeners() {
   const q = query(collection(db, 'trades'), orderBy('id', 'desc'));
   onSnapshot(q, (snapshot) => {
     trades = snapshot.docs.map(d => d.data());
-    if (!dbReady) setTimeout(() => ptAnalizar(true), 2000);
+    if (!dbReady) setTimeout(() => ptAnalizar(), 2000);
     dbReady = true;
     document.getElementById('total-count').textContent = trades.length + ' operaciones';
     renderActivePage();
@@ -2269,7 +2261,7 @@ function goTo(page, btn) {
   document.body.setAttribute('data-page', page);
   if (page === 'revisar') renderRevisar();
   if (page === 'diario') { renderCMEBanner(); renderCalendar(); renderTrades(); }
-  if (page === 'patrones') { renderPatrones(); ptAnalizar(true); }
+  if (page === 'patrones') { renderPatrones(); ptAnalizar(); }
   if (page === 'cuenta') setCuentaTab(cuentaTab);
   if (page === 'new') { setTimeout(function(){ populateStratSelect(); if(typeof ntApplyDefaults==='function') ntApplyDefaults(); }, 100); }
   updateNavBadges();
@@ -2788,7 +2780,7 @@ async function addTrade() {
   currentFilter = 'all';
   if (trade.date) djShow(trade);
   goTo('diario');
-  ptAnalizar(true);
+  ptAnalizar();
 }
 
 function resetForm() {
@@ -3622,7 +3614,7 @@ const C_WIN = 'var(--t-win)', C_LOSS = 'var(--t-loss)', C_FLAT = 'var(--t-flat)'
 
 let weeklyFocus = null;            // { mistake, setAt } en config/weeklyFocus
 const RV = { sel: null, draftFor: null, draft: null, focusPick: false };
-const PT = { k: null, cmp: false, i: 0, n: 9, menu: null, busy: null, fallo: 0, top: 0 }; // causa abierta en Patrones
+const PT = { k: null, cmp: false, i: 0, n: 9, menu: null, busy: false, fallo: 0, top: 0 }; // causa abierta en Patrones
 let patPeriod = null; // null: aún no lo ha elegido; se abre donde haya datos
 let cuentaTab = 'ajustes';
 
@@ -4295,42 +4287,29 @@ async function ptPide(l, key) {
     return ptLee(String(data.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, ''), l);
   } finally { clearTimeout(tm); }
 }
-// auto: lo lanza la app al abrirse, al guardar una operación y al entrar en Patrones. No pregunta ni avisa; si falla, espera 10 minutos
-async function ptAnalizar(auto) {
-  if (PT.busy) return;
-  const key = localStorage.getItem('geminiApiKey');
-  let l = ptPend();
-  if (auto === true && (!key || !l.length || Date.now() - PT.fallo < 6e5)) return;
-  if (!key) { showToast('Pon tu clave de API en Cuenta → Ajustes'); return; }
-  if (!l.length) {
-    l = trades.filter(ptConNota);
-    if (!l.length) { showToast('No hay notas que analizar'); return; }
-    if (!await ask('¿Analizar todo otra vez?', 'Las causas que has cambiado tú se quedan como están.', 'Analizar', true)) return;
-  }
+// Afina las causas en segundo plano: al abrir la app, al guardar una operación y al entrar en Patrones. No avisa; si falla, espera 10 minutos
+async function ptAnalizar() {
+  const key = localStorage.getItem('geminiApiKey'), l = ptPend();
+  if (PT.busy || !key || !l.length || Date.now() - PT.fallo < 6e5) return;
   const lotes = []; for (let i = 0; i < l.length; i += 12) lotes.push(l.slice(i, i + 12));
-  PT.busy = { i: 0, n: l.length }; renderPatrones();
-  let ok = 0, para = null;
+  PT.busy = true;
+  let ok = 0, para = false;
   const sigue = async () => {
     while (lotes.length && !para) {
-      const lote = lotes.shift(); let falta = lote;
+      let falta = lotes.shift();
       // El modelo gratuito cambia en cada petición: lo que falte se pide una vez más
       for (let v = 0; v < 2 && falta.length && !para; v++) {
         try {
           const got = await ptPide(falta, key);
           if (got.size) ptGuarda(got);
           ok += got.size; falta = falta.filter(t => !got.has(t.id));
-        } catch (e) { console.warn('Análisis:', e.message); if ([401, 402, 429].includes(e.code)) para = e.code; }
+        } catch (e) { console.warn('Análisis:', e.message); if ([401, 402, 429].includes(e.code)) para = true; }
       }
-      PT.busy.i += lote.length; ptBoton();
     }
   };
   await Promise.all([sigue(), sigue(), sigue()]);
-  PT.busy = null;
-  const q = l.length - ok;
-  PT.fallo = q ? Date.now() : 0;
-  const aviso = para === 401 ? 'La clave de API no es válida' : para === 429 && q ? 'Límite gratuito de la IA alcanzado. Sigue más tarde' : q ? `Faltan ${q} por analizar. Vuelve a pulsar Analizar` : '';
-  renderPatrones();
-  if (auto !== true) showToast(aviso || 'Análisis terminado');
+  PT.busy = false;
+  PT.fallo = ok < l.length ? Date.now() : 0;
 }
 function ptGuarda(got) {
   const b = writeBatch(db); let n = 0;
@@ -4339,11 +4318,6 @@ function ptGuarda(got) {
     t.causa = causa; n++; b.update(doc(db, 'trades', String(id)), { causa });
   });
   if (n) b.commit().catch(e => { console.error(e); showToast('El análisis no se ha podido guardar'); });
-}
-function ptBoton() {
-  const b = document.getElementById('pt-an'), p = ptPend().length;
-  b.disabled = !!PT.busy;
-  b.innerHTML = ptIco(AJ.ia) + (PT.busy ? `${PT.busy.i} de ${PT.busy.n}` : p ? `Analizar ${p}` : 'Analizar');
 }
 
 // ── Dibujo de cada causa ──
@@ -4418,7 +4392,6 @@ function ptPinta(pool) {
   const g = id => document.getElementById(id), gr = ptGrupos(pool);
   const sel = gr.find(c => c.id === PT.k);
   if (!sel) PT.k = null;
-  ptBoton();
   const mx = Math.max(1, ...gr.map(c => Math.abs(c.v)));
   const it = c => { const col = c.k === 'nd' ? 'var(--t-dim)' : c.s === 'l' ? C_LOSS : C_WIN; return `<button type="button" class="pt-it${PT.k === c.id ? ' on' : ''}" aria-current="${PT.k === c.id}" onclick="ptAbre('${c.id}')"><span>${CAU[c.k].t}<b style="color:${col}">${fmtUsd(c.v)}</b></span><i style="width:${(Math.abs(c.v) / mx * 100).toFixed(1)}%;background:${col}"></i></button>`; };
   const lado = (s, t) => { const l = gr.filter(c => c.s === s); return l.length ? `<h2>${t}</h2>${l.map(it).join('')}` : ''; };
@@ -4500,7 +4473,7 @@ async function ptRegla(k) {
 }
 document.addEventListener('click', e => { if (PT.menu && !e.target.closest('.pt-mn') && e.target.isConnected) ptMenu(PT.menu); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && PT.menu) ptMenu(PT.menu); });
-Object.assign(window, { ptAnalizar, ptAbre, ptVista, ptPasa, ptMas, ptMenu, ptVer, ptCambia, ptRegla });
+Object.assign(window, { ptAbre, ptVista, ptPasa, ptMas, ptMenu, ptVer, ptCambia, ptRegla });
 function renderPatrones() {
   if (!document.getElementById('page-patrones')) return;
   const per = patPeriod || (patPool('3m').length >= 10 ? '3m' : 'all');
