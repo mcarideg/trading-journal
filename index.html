@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-maskable-512.png">
 <meta name="theme-color" content="#F4F3F9">
 <script>
-// Tema elegido en Cuenta → Apariencia (claro por defecto). Va aquí para que no parpadee al abrir.
+// Tema elegido en Cuenta → Ajustes (claro por defecto). Va aquí para que no parpadee al abrir.
 function aplicarTema(t) {
   var osc = t === 'oscuro';
   if (osc) document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
@@ -55,7 +55,7 @@ try { aplicarTema(localStorage.getItem('tema')); } catch (e) {}
   --radius: 5px;
   --radius-lg: 8px;
 }
-/* Tema oscuro: se elige en Cuenta → Apariencia */
+/* Tema oscuro: se elige en Cuenta → Ajustes */
 html[data-theme="dark"] {
   color-scheme: dark;
   --t-bg: #0B0B0D; --t-surf: #141417; --t-line: #232328; --t-line2: #1E1E22; --t-text: #EDEDF0; --t-mut: #9A9AA3;
@@ -162,8 +162,6 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 .btn-primary.btn-solid:hover { background: var(--t-acc); border-color: transparent; color: #fff; transform: translateY(-1px); box-shadow: 0 8px 22px rgba(var(--c-a),.5); }
 .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border2); }
 .btn-ghost:hover { background: var(--bg3); color: var(--text); }
-.btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid transparent; font-size: 12px; padding: 5px 12px; }
-.btn-danger:hover { background: var(--red); color: #fff; }
 .btn-sm { padding: 5px 12px; font-size: 12px; }
 .btn-icon-sm { background: transparent; border: 1px solid var(--border); border-radius: 6px; width: 28px; height: 28px; cursor: pointer; color: var(--muted); display: flex; align-items: center; justify-content: center; font-size: 13px; transition: all 0.15s; }
 .btn-icon-sm:hover { background: var(--bg3); color: var(--text); }
@@ -223,7 +221,6 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 .cal-cell.has-data { cursor: pointer; }
 .cal-cell.has-data:hover { border-color: var(--border2); }
 /* ── Preview de operación (día) rediseñada ── */
-#day-modal .modal-box{border-radius:16px;animation:mkIn .22s ease;}
 .dm-pnl.pos{color:var(--green);} .dm-pnl.neg{color:var(--red);} .dm-pnl.flat{color:var(--muted);font-size:16px;}
 .dm-accent.pos{background:linear-gradient(90deg,rgba(var(--c-g),.7),transparent);}
 .dm-accent.neg{background:linear-gradient(90deg,rgba(var(--c-r),.7),transparent);}
@@ -304,10 +301,6 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 
 /* ── Zella Score ── */
 /* ═══ Modal Nuevo/Editar payout (rediseño A · verde) ═══ */
-#payout-modal .modal-box { padding: 24px; }
-.pm-amount { background: linear-gradient(180deg,var(--t-in),var(--t-in)); border: 1px solid var(--t-line2); border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
-@media (max-width:480px){ .pm-row2 { grid-template-columns: 1fr; } }
-#payout-modal .form-group input:focus { border-color: var(--green); }
 
 /* ═══ Detalle rediseñado ═══ */
 /* Actividad · barra ganadas/perdidas (opción 1) */
@@ -390,11 +383,6 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 /* ── Settings page ── */
 .key-dot.on { background: var(--t-win); }
 @media (max-width: 768px) { .settings-row { grid-template-columns: 1fr; gap: 14px; } }
-.settings-nav-item { padding: 9px 12px; border-radius: 7px; font-size: 13px; color: var(--muted); cursor: pointer; background: transparent; border: none; text-align: left; transition: all .15s; font-family: inherit; }
-.settings-nav-item:hover { color: var(--text); }
-.settings-nav-item.active { background: rgba(var(--c-a),0.10); color: var(--t-acc-tx); box-shadow: inset 2px 0 0 var(--t-acc-tx); }
-.settings-panel { display: none; }
-.settings-panel.active { display: block; animation: fadeUp .2s ease; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (max-width: 768px) {
 }
@@ -473,12 +461,8 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 /* ── Detail modal ── */
 .modal-overlay { display: none; position: fixed; inset: 0; background: var(--scrim); z-index: 200; align-items: center; justify-content: center; }
 .modal-overlay.open { display: flex; animation: ovFade .2s ease; }
-.modal-box { background: var(--t-surf); -webkit-backdrop-filter: none; backdrop-filter: none; border: 1px solid var(--border2); border-radius: var(--radius-lg); padding: 28px; width: 560px; max-height: 85vh; overflow-y: auto; position: relative; }
-.modal-close { background: transparent; border: 1px solid var(--border); border-radius: var(--radius); width: 30px; height: 30px; cursor: pointer; color: var(--muted); font-size: 16px; display: flex; align-items: center; justify-content: center; }
-.modal-close:hover { background: var(--bg3); color: var(--text); }
 
 /* ── Detalle de operación (rediseño tv-*) ── */
-#detail-modal .modal-box{border-radius:16px;padding:24px;animation:detailIn .26s cubic-bezier(.2,.8,.25,1);}
 .tv-dir.long{color:var(--green);} .tv-dir.short{color:var(--red);}
 .tv-review.done{border-color:var(--t-win-bd);color:var(--t-win);background:rgba(var(--c-g),.1);}
 .tv-pill.win{color:var(--green);background:rgba(var(--c-g),.12);}
@@ -554,23 +538,11 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 .checklist-item label{font-size:13px;cursor:pointer;flex:1;}
 .checklist-item.checked label{text-decoration:line-through;color:var(--muted2);}
 /* ===== Ajustes móvil (rediseño) — ahora también en PC ===== */
-.mset-pill.ok{color:var(--green);background:rgba(var(--c-g),.13);}
-.mset-pill.warn{color:var(--t-amb);background:rgba(var(--c-y),.14);}
-.mset-editor{ overflow:hidden; max-height:0; opacity:0; padding:0 4px; transition:max-height .32s ease, opacity .24s ease, padding .32s ease; }
-.mset-editor.open{ max-height:720px; opacity:1; padding:6px 4px 12px; }
-.mset-editor input{width:100%;box-sizing:border-box;background:var(--t-in);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:13px;font-family:var(--sans);}
-.mset-brow .btn{flex:0 0 auto;}
 /* ── Modal estrategia rediseñado ── */
-@keyframes mkIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
 @keyframes ovFade{from{opacity:0;}to{opacity:1;}}
-@keyframes detailIn{from{opacity:0;transform:translateY(12px) scale(.985);}to{opacity:1;transform:none;}}
 /* Cierre animado de modales */
 .modal-overlay.closing{animation:ovFadeOut .2s ease forwards;}
 @keyframes ovFadeOut{from{opacity:1;}to{opacity:0;}}
-.modal-overlay.closing .modal-box,
-.modal-overlay.closing .strat-modal-box{animation:boxOut .2s cubic-bezier(.4,0,1,1) forwards !important;}
-@keyframes boxOut{from{transform:none;}to{transform:translateY(8px) scale(.98);}}
-.strat-modal-box .rule-input-row > .btn{background:rgba(var(--c-a),.12);border:1px solid rgba(var(--c-a),.3);color:var(--t-acc-tx);border-radius:10px;font-weight:600;}
 .modal-cl-check.done{background:var(--green);border-color:var(--green);color:#000;}
 
 /* ── Mobile responsive ── */
@@ -594,13 +566,10 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
   .dr-timeline { overflow-x: auto; }
 
   /* Detalle rediseñado (tv-*) en móvil */
-  #detail-modal .modal-box { padding: 20px 16px; }
 
   /* Calendario — gestionado en el primer @media block */
 
   /* Modal */
-  .modal-box { width: 95vw; padding: 20px 16px; }
-  .strat-modal-box .rule-input-row > .btn { flex: 0 0 auto; white-space: nowrap; }
 
   /* Table: hide less important columns on mobile */
   .trades-table th:nth-child(6),
@@ -666,9 +635,6 @@ html, body { height: 100%; background: var(--bg); color: var(--text); font-famil
 @media (max-width:640px){ .quote-bar{ padding:13px 18px 4px; } .quote-txt{ font-size:10px; letter-spacing:.14em; } }
 
 /* ═══ NUEVA OPERACIÓN · aceleradores ═══ */
-.nt-tag { font-family:var(--mono); font-size:7px; padding:1px 6px; border-radius:20px; letter-spacing:.06em;
-  text-transform:uppercase; margin-left:5px; vertical-align:middle; }
-.nt-tag.auto { background:rgba(var(--c-a),0.16); color:var(--t-acc-tx); }
 input.nt-computed { background:rgba(var(--c-g),0.05)!important; border-color:rgba(var(--c-g),0.25)!important;
   color:var(--t-win)!important; font-weight:600; }
 input.nt-filled { border-color:rgba(var(--c-a),0.32)!important; }
@@ -756,11 +722,6 @@ body { background: var(--t-bg); }
 .dr-filters { display: flex; gap: 6px; flex-wrap: wrap; }
 .dr-filters button { min-height: 38px; padding: 0 14px; border-radius: 10px; font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer; background: var(--t-surf); border: 1px solid var(--t-line); color: var(--t-soft); white-space: nowrap; }
 .dr-filters button.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
-.dr-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; box-sizing: border-box; }
-.dr-dot.rev { background: var(--t-bd2); }
-.dr-dot.pend { border: 1.5px solid var(--t-amb); }
-.dr-pair { font-family: var(--num); font-size: 14px; font-weight: 600; }
-.dr-dir { font-size: 13px; color: var(--t-mut); }
 .dr-empty { padding: 22px 2px; color: var(--t-dim); font-size: 13px; }
 
 /* Patrones */
@@ -876,38 +837,84 @@ body { background: var(--t-bg); }
 .ct-mi { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 58px; padding: 0; background: transparent; border: none; border-top: 1px solid var(--t-line); color: var(--t-text); font-family: var(--sans); font-size: 17px; text-align: left; cursor: pointer; }
 .ct-mi:first-child { border-top: none; }
 .ct-chev { color: var(--t-faint); flex: 0 0 16px; }
-.ct-pane { flex: 0 0 440px; min-width: 0; background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 16px; overflow: hidden; }
-.ct-ph { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 18px 16px; }
-.ct-k { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t-mut); }
-.ct-tot { font-family: var(--num); font-size: 28px; font-weight: 600; color: var(--t-win); margin-top: 4px; }
-.ct-sub { font-size: 13px; color: var(--t-mut); margin-top: 6px; line-height: 1.4; }
-.ct-add { width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px; border: none; background: var(--t-acc); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
-.ct-add:hover { background: var(--t-acc-h); }
-.ct-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--t-line); }
-.ct-stats > div { padding: 11px 18px; border-left: 1px solid var(--t-line); }
-.ct-stats > div:first-child { border-left: none; }
-.ct-stats .ct-k { font-size: 10px; }
-.ct-sv { font-family: var(--num); font-size: 14px; margin-top: 4px; color: var(--t-text); }
-.ct-num { font-family: var(--num); color: var(--t-text); }
-.ct-plist { border-top: 1px solid var(--t-line); max-height: calc(100vh - 380px); overflow-y: auto; }
-.ct-pr { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 18px; background: transparent; border: none; border-top: 1px solid var(--t-line2); color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
-.ct-pr:first-child { border-top: none; }
-.ct-pr:hover { background: var(--t-hover); }
-.ct-pd { display: block; font-size: 13px; color: var(--t-soft); }
-.ct-pn { display: block; font-size: 12px; color: var(--t-dim); margin-top: 2px; }
-.ct-pa { font-family: var(--num); font-size: 14px; font-weight: 600; color: var(--t-win); }
-.ct-empty { padding: 18px; font-size: 13px; line-height: 1.45; color: var(--t-dim); }
-.ct-body { padding: 4px 18px 18px; }
-.ct-status { font-size: 13px; color: var(--t-soft); margin-bottom: 14px; }
-.ct-lbl { display: block; font-size: 12px; color: var(--t-mut); margin-bottom: 6px; }
-.ct-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-.ct-actions .rv-primary, .ct-actions .rv-ghost { min-height: 40px; }
-.ct-note { margin: 10px 0 0; font-size: 12px; color: var(--t-dim); }
-.ct-danger { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--t-line); }
-.ct-danger b { display: block; font-size: 14px; font-weight: 500; color: var(--t-loss); }
-.ct-danger span { display: block; font-size: 12px; color: var(--t-dim); margin-top: 3px; line-height: 1.4; }
-.ct-del { flex: 0 0 auto; min-height: 40px; padding: 0 14px; border-radius: 10px; background: transparent; border: 1px solid var(--t-loss-bd); color: var(--t-loss); font-family: var(--sans); font-size: 13px; font-weight: 500; cursor: pointer; }
-.ct-del:hover { background: var(--t-loss-bg); }
+.ct-pane { flex: 1; min-width: 0; }
+.ct-h { margin: 0; font-family: var(--disp); font-size: 42px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; color: var(--t-text); }
+/* Confirmar */
+.ask { width: 420px; max-width: calc(100vw - 40px); box-sizing: border-box; margin: auto; padding: 30px; border: 1px solid var(--t-line); border-radius: 26px; background: var(--t-surf); color: var(--t-text); font-family: var(--sans); text-align: center; box-shadow: 0 24px 60px rgba(var(--c-sh), calc(.5 * var(--sh-k))); }
+.ask[open] { animation: askIn .2s ease; }
+.ask::backdrop { background: var(--scrim, rgba(20,16,40,.42)); animation: ovFade .2s ease; }
+@keyframes askIn { from { opacity: 0; transform: scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .ask[open], .ask::backdrop { animation: none; } }
+.ask-ic { width: 58px; height: 58px; margin: 0 auto 20px; border-radius: 18px; background: var(--t-loss-bg); color: var(--t-loss); display: flex; align-items: center; justify-content: center; }
+.ask .imp, .ask.imp .del { display: none; }
+.ask.imp .imp { display: block; }
+.ask.imp .ask-ic { background: var(--t-acc-bg); color: var(--t-acc-on); }
+.ask h2 { margin: 0; font-family: var(--disp); font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+.ask p { margin: 10px 0 26px; font-size: 16px; line-height: 1.45; color: var(--t-mut); }
+.ask p:empty { margin-bottom: 14px; }
+.ask-b { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ask-b .aj-b { min-height: 52px; font-size: 16px; font-weight: 600; }
+.ask:not(.imp) .aj-b.p { border-color: var(--ask-d); background: var(--ask-d); }
+.ask { --ask-d: #B42318; }
+/* Ajustes: una lista con todo */
+.aj { margin-top: 26px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); }
+.aj-r { display: flex; align-items: center; gap: 12px; min-height: 88px; box-sizing: border-box; padding: 16px 28px; border-top: 1px solid var(--t-line); }
+.aj-r:first-child { border-top: none; }
+.aj-r h2 { margin: 0 0 0 6px; font-size: 18px; font-weight: 500; color: var(--t-text); white-space: nowrap; }
+.aj-ic { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: var(--t-acc-bg); color: var(--t-acc-on); display: flex; align-items: center; justify-content: center; }
+.aj-ic.avisos { background: var(--t-amb-bg); color: var(--t-amb); }
+.aj-ic.datos { background: var(--t-win-bg); color: var(--t-win2); }
+.aj-ic.sesion { background: var(--t-chip); color: var(--t-soft); }
+.aj-n { flex: 1; min-width: 0; padding-right: 8px; text-align: right; font-size: 16px; color: var(--t-mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aj-n a { display: inline-flex; align-items: center; gap: 7px; color: var(--t-acc-tx); text-decoration: none; }
+.aj-c { display: flex; align-items: center; gap: 10px; }
+.aj-c input { width: clamp(180px, 20vw, 380px); height: 46px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--t-bd); border-radius: 14px; background: var(--t-in); color: var(--t-text); font-family: var(--sans); font-size: 16px; }
+.aj-c input:focus { outline: none; border-color: var(--t-acc-bd); }
+.aj-b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 20px; border: 1px solid var(--t-bd); border-radius: 14px; background: var(--t-surf); color: var(--t-text); font-family: var(--sans); font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer; }
+.aj-b:hover { border-color: var(--t-bd2); }
+.aj-b.p { border-color: var(--t-acc); background: var(--t-acc); color: #fff; font-weight: 600; }
+.aj-b.p:hover { background: var(--t-acc-h); }
+.aj-seg { display: flex; padding: 4px; border: 1px solid var(--t-line); border-radius: 14px; background: var(--t-in); }
+.aj-seg button { height: 38px; padding: 0 20px; border: none; border-radius: 10px; background: none; color: var(--t-mut); font-family: var(--sans); font-size: 15px; cursor: pointer; }
+.aj-seg button[aria-checked="true"] { background: var(--t-acc-bg); color: var(--t-acc-on); font-weight: 600; }
+.aj-sw { position: relative; width: 52px; height: 30px; padding: 0; border: none; border-radius: 99px; background: var(--t-bd2); cursor: pointer; }
+.aj-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: transform .18s; }
+.aj-sw[aria-checked="true"] { background: var(--t-acc); }
+.aj-sw[aria-checked="true"]::after { transform: translateX(22px); }
+.aj-del { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin: 12px 0 0 16px; padding: 0 12px; border: none; border-radius: 12px; background: none; color: var(--t-loss); font-family: var(--sans); font-size: 16px; cursor: pointer; }
+.aj-del:hover { background: var(--t-loss-bg); }
+@media (max-width: 1000px) {
+  .aj-pc { display: none; }
+  .aj-r.w { flex-wrap: wrap; }
+  .aj-r.w .aj-c { width: 100%; }
+  .aj-r.w input { flex: 1; width: auto; min-width: 0; }
+}
+/* Payouts: el año por meses */
+.py-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.py-c { margin-top: 26px; padding: 28px 32px 32px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); }
+.py-t { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+.py-t b { display: block; font-family: var(--num); font-size: 54px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; color: var(--t-win); }
+.py-t b.z { color: var(--t-mut); }
+.py-t div > span { display: block; margin-top: 4px; font-size: 15px; color: var(--t-mut); }
+.py-y { display: flex; align-items: center; gap: 4px; font-size: 17px; color: var(--t-text); }
+.py-y strong { font-weight: 600; }
+.py-y button { width: 42px; height: 42px; padding: 0; border: none; border-radius: 12px; background: none; color: var(--t-soft); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.py-y button:hover { background: var(--t-hover); }
+.py-y button:disabled { background: none; color: var(--t-faint); opacity: .5; cursor: default; }
+.py-g { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.py-m { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; height: 104px; box-sizing: border-box; padding: 15px 18px; border-radius: 16px; background: var(--t-chip); font-size: 15px; color: var(--t-mut); }
+.py-m.on { background: var(--t-win-bg); color: var(--t-text); }
+.py-m.hoy { box-shadow: inset 0 0 0 1.5px var(--t-acc-bd); }
+.py-m b { font-family: var(--num); font-size: clamp(15px, 1.15vw, 22px); font-weight: 600; letter-spacing: -0.03em; color: var(--t-win); }
+.py-m b i { font-style: normal; }
+@media (min-width: 769px) and (max-width: 1240px) { .py-g { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.py-l { margin-top: 18px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); overflow: hidden; }
+.py-l button { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 80px; padding: 12px 28px; border: none; border-top: 1px solid var(--t-line); background: none; color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
+.py-l button:first-child { border-top: none; }
+.py-l button:hover { background: var(--t-hover); }
+.py-l b { display: block; font-size: 18px; font-weight: 500; }
+.py-l small { display: block; margin-top: 3px; font-size: 15px; color: var(--t-mut); }
+.py-l em { font-family: var(--num); font-size: 19px; font-style: normal; font-weight: 600; color: var(--t-win); }
 @media (max-width: 768px) {
   .ct-wrap { display: block; margin-top: 18px; }
   .ct-pane { display: none; }
@@ -915,8 +922,28 @@ body { background: var(--t-bg); }
   #page-cuenta.ct-open .ct-top { display: block; margin: -16px 0 10px; }
   #page-cuenta.ct-open .ct-pane { display: block; }
   #page-cuenta.ct-open .ct-wrap { margin-top: 0; }
-  .ct-plist { max-height: none; }
-  .ct-pane.st { background: none; border: none; border-radius: 0; overflow: visible; }
+  .ct-h { font-size: 34px; }
+  .aj, .py-c { margin-top: 20px; }
+  .aj-r { gap: 9px; min-height: 0; padding: 15px 18px; }
+  .aj-r h2 { margin-left: 2px; font-size: 17px; }
+  .aj-n { padding-right: 0; font-size: 14px; white-space: normal; }
+  .aj-n svg, #settings-user-email { display: none; }
+  .aj-seg button { padding: 0 13px; }
+  .aj-c { gap: 8px; }
+  .aj-c .aj-b { padding: 0 12px; }
+  .aj-del { margin-left: 6px; }
+  .py-c { padding: 20px 18px; }
+  .py-t { margin-bottom: 18px; }
+  .py-t b { font-size: 40px; }
+  .py-g { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .py-m { height: 66px; padding: 10px 8px; border-radius: 13px; font-size: 13px; }
+  .py-m b { font-family: var(--sans); font-size: 13.5px; }
+  .py-m b i { display: none; }
+  .py-l button { min-height: 72px; padding: 12px 18px; }
+}
+@media (max-width: 379px) {
+  .aj .aj-r { padding-left: 15px; padding-right: 15px; }
+  .aj-seg button, .aj-c .aj-b { padding: 0 10px; font-size: 14px; }
 }
 
 /* Cuenta en PC: lista estrecha y panel ancho */
@@ -930,21 +957,7 @@ body { background: var(--t-bg); }
   .ct-mi:hover { color: var(--t-text); }
   .ct-mi.on { background: var(--t-surf); border-color: var(--t-line); color: var(--t-text); }
   .ct-mi .ct-chev { display: none; }
-  .ct-pane { grid-column: 2; grid-row: 1 / span 2; background: none; border: none; border-radius: 0; overflow: visible; }
-  .ct-ph { max-width: 820px; padding: 0 0 22px; }
-  .ct-ph .ct-k { font-family: var(--disp); font-size: 34px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; text-transform: none; color: var(--t-text); }
-  .ct-ph .ct-sub { margin-top: 10px; font-size: 15px; }
-  .ct-tot { margin-top: 10px; font-size: 32px; }
-  .ct-stats, .ct-plist, .ct-body { max-width: 820px; box-sizing: border-box; background: var(--t-surf); border: 1px solid var(--t-line); }
-  .ct-stats { border-radius: 20px 20px 0 0; }
-  .ct-stats > div { padding: 16px 24px; }
-  .ct-stats .ct-k { font-size: 13px; font-weight: 400; letter-spacing: 0; text-transform: none; }
-  .ct-sv { font-size: 17px; }
-  .ct-plist { border-top: none; border-radius: 0 0 20px 20px; max-height: none; overflow: hidden; }
-  .ct-pr { padding: 14px 24px; }
-  .ct-pd { font-size: 15px; } .ct-pn { font-size: 13px; } .ct-pa { font-size: 16px; }
-  .ct-body { padding: 22px 24px 24px; border-radius: 20px; }
-  .ct-body > .ct-actions:first-child { margin-top: 0; }
+  .ct-pane { grid-column: 2; grid-row: 1 / span 2; }
 }
 /* Estrategias editables en el panel */
 .st-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 32px; }
@@ -1046,21 +1059,13 @@ textarea.st-name:hover { border-color: var(--t-line); }
 .dmx-handle { display: none; }
 .dmx-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 20px 22px 16px; }
 .dmx-d { font-size: 13px; color: var(--t-mut); }
-.dmx-p { font-family: var(--num); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; margin-top: 6px; }
-.dmx-p.dmx-none { font-family: var(--sans); font-size: 20px; color: var(--t-mut); letter-spacing: 0; }
+.dmx-p { margin-top: 6px; font-family: var(--disp); font-size: 26px; font-weight: 700; letter-spacing: -0.03em; }
 .dmx-x { width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; border: 1px solid var(--t-bd); background: transparent; color: var(--t-mut); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .dmx-x:hover { color: var(--t-text); border-color: var(--t-bd2); }
 .dmx-hol { margin: 0 22px 16px; padding: 11px 14px; border-radius: 12px; display: flex; gap: 10px; align-items: center; font-size: 13px; color: var(--t-soft); }
 .dmx-hol i { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
 .dmx-hol.e { background: var(--t-amb-sf); border: 1px solid var(--t-amb-bd); } .dmx-hol.e i { background: var(--t-amb); } .dmx-hol.e b { color: var(--t-amb); font-weight: 600; }
 .dmx-hol.c { background: var(--t-loss-sf); border: 1px solid var(--t-loss-bd); } .dmx-hol.c i { background: var(--t-loss); } .dmx-hol.c b { color: var(--t-loss); font-weight: 600; }
-.dmx-list { border-top: 1px solid var(--t-line); }
-.dmx-r { width: 100%; display: flex; align-items: center; gap: 10px; padding: 13px 22px; min-height: 48px; background: transparent; border: none; border-top: 1px solid var(--t-line2); color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
-.dmx-r:first-child { border-top: none; }
-.dmx-r:hover { background: var(--t-hover); }
-.dmx-st { flex: 1; min-width: 0; font-size: 12px; color: var(--t-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dmx-usd { font-family: var(--num); font-size: 14px; font-weight: 600; }
-.dmx-chev { color: var(--t-faint); flex: 0 0 14px; }
 @media (max-width: 768px) {
   #day-modal { align-items: flex-end; }
   .dmx { width: 100%; max-width: none; max-height: 85vh; border-radius: 20px 20px 0 0; border-bottom: none; padding-bottom: max(16px, env(safe-area-inset-bottom)); animation: dmxUp .26s cubic-bezier(.2,.8,.2,1); }
@@ -1068,72 +1073,15 @@ textarea.st-name:hover { border-color: var(--t-line); }
   .modal-overlay.closing .dmx { animation: dmxDown .2s ease forwards; }
   @keyframes dmxDown { to { transform: translateY(100%); } }
   .dmx-handle { display: block; width: 40px; height: 4px; border-radius: 2px; background: var(--t-bd2); margin: 10px auto 0; }
-  .dmx-st { visibility: hidden; }
 }
 
 /* ═══ Ventana de detalle de operación ═══ */
-.dmx.dtx { width: 600px; max-height: 88vh; display: flex; flex-direction: column; overflow: hidden; }
-.dtx-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 22px; }
-.dtx-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 22px 24px 0; }
-.dtx-hl { min-width: 0; }
-.dtx-t { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.dtx-pair { font-family: var(--num); font-size: 24px; font-weight: 600; color: var(--t-text); }
-.dtx-dir { font-size: 15px; font-weight: 500; }
-.dtx-rv { display: inline-flex; align-items: center; gap: 6px; font-family: var(--sans); font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: transparent; border: 1px solid var(--t-amb-bd); color: var(--t-amb); cursor: pointer; }
-.dtx-rv i { width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid var(--t-amb); box-sizing: border-box; }
-.dtx-rv.ok { border-color: var(--t-win-bd); color: var(--t-win); }
-.dtx-rv:hover { filter: brightness(var(--hov)); }
-.dtx-res { display: flex; align-items: baseline; gap: 12px; margin-top: 12px; }
-.dtx-usd { font-family: var(--num); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
-.dtx-meta { font-size: 13px; color: var(--t-mut); margin-top: 6px; }
-.dtx-in { padding: 0 24px; }
-.dtx-lvs { display: grid; grid-template-columns: 1fr 1.55fr 1.2fr 1fr; gap: 8px; margin-top: 20px; }
-.dtx-lv { padding: 10px 12px; border-radius: 12px; background: var(--t-in); border: 1px solid var(--t-line2); min-width: 0; }
-.dtx-k { font-size: 12px; color: var(--t-mut); }
-.dtx-v { font-family: var(--num); font-size: 15px; color: var(--t-text); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dtx-v small { font-size: 12px; color: var(--t-mut); margin-left: 5px; }
-.dtx-arr { color: var(--t-faint); margin: 0 4px; }
-.dtx-mv { font-size: 13px; color: var(--t-win2); margin-top: 10px; }
-.dtx-mv.bad { color: var(--t-loss2); }
-.dtx-sec { margin-top: 24px; }
-.dtx-sh { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 600; color: var(--t-text); margin-bottom: 8px; }
-.dtx-sh span { font-family: var(--num); font-weight: 500; color: var(--t-mut); }
-.dtx-strat { font-size: 13px; color: var(--t-mut); margin: -6px 0 4px; }
-.dtx-cat { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t-dim); margin: 12px 0 2px; }
-.dtx-ck { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; font-size: 14px; color: var(--t-text); line-height: 1.35; }
-.dtx-ic { width: 16px; flex: 0 0 16px; text-align: center; font-family: var(--num); font-size: 13px; color: var(--t-acc2); }
-.dtx-ck.no { color: var(--t-dim); }
-.dtx-ck.no .dtx-ic { color: var(--t-loss); }
-.dtx-ev { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-items: center; font-size: 13px; color: var(--t-text); }
-.dtx-evk { color: var(--t-mut); }
-.dtx-evv { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.dtx-chips { flex-wrap: wrap; gap: 6px; }
-.dtx-dots { display: flex; gap: 5px; }
-.dtx-dots i { width: 22px; height: 6px; border-radius: 3px; background: var(--t-track); }
-.dtx-dots i.on { background: var(--t-acc2); }
-.dtx-num { font-family: var(--num); }
-.dtx-chip { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--t-acc-bg); border: 1px solid var(--t-acc-bd); color: var(--t-acc-on); }
-.dtx-notes { padding: 12px 14px; border-radius: 12px; background: var(--t-in); border: 1px solid var(--t-line2); font-size: 14px; line-height: 1.45; color: var(--t-text); white-space: pre-wrap; word-break: break-word; }
-.dtx-imgs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.dtx-img { width: 110px; height: 72px; padding: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--t-line2); background: var(--t-chip); cursor: zoom-in; }
-.dtx-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.dtx-ai { margin-top: 20px; }
-.dtx-f { flex: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 24px; border-top: 1px solid var(--t-line); background: var(--t-surf); }
-.dtx-fr { display: flex; gap: 8px; }
-.dtx-aib { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--t-acc-ln); background: var(--t-acc-sf); color: var(--t-acc-on); font-family: var(--sans); font-size: 14px; font-weight: 500; cursor: pointer; }
-.dtx-aib:hover { border-color: var(--t-acc-fo); }
-.dtx-aib:disabled { opacity: .7; cursor: default; }
 .dtx-ib { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--t-bd); background: transparent; color: var(--t-soft); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
 .dtx-ib:hover { border-color: var(--t-bd2); color: var(--t-text); }
 .dtx-ib.del { border-color: var(--t-loss-bd); color: var(--t-loss); }
 .dtx-ib.del:hover { border-color: var(--t-loss-bd); }
 @media (max-width: 768px) {
   #detail-modal { align-items: flex-end; }
-  .dmx.dtx { width: 100%; max-height: 92vh; padding-bottom: 0; }
-  .dtx-h { padding: 14px 20px 0; }
-  .dtx-in { padding: 0 20px; }
-  .dtx-lvs { grid-template-columns: repeat(2, 1fr); }
-  .dtx-f { padding: 12px 20px max(14px, env(safe-area-inset-bottom)); }
 }
 
 /* ═══ Piezas de la ventana de payout ═══ */
@@ -1186,13 +1134,11 @@ textarea.st-name:hover { border-color: var(--t-line); }
 #page-new { color: var(--t-text); font-family: var(--sans); }
 .nt { line-height: normal; padding: 0 0 20px; }
 .nt-hide { display: none !important; }
-.nt-nk { display: block; font-size: 13px; font-weight: 500; color: var(--t-mut); margin-bottom: 2px; }
-.nt-nb + .nt-nb { margin-top: 12px; }
 .nt-h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.nt-grid { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 22vw, 480px); grid-template-areas: "shot side" "notes side"; grid-template-rows: auto 1fr; gap: 26px 36px; align-items: start; }
+.nt-left { grid-area: left; min-width: 0; }
 .nt-shots { grid-area: shot; min-width: 0; }
 .nt-notes { grid-area: notes; min-width: 0; }
-.nt-side { grid-area: side; position: sticky; top: 0; box-sizing: border-box; max-height: calc(100vh - 118px); overflow-y: auto; padding: 22px 24px 24px; border-radius: 22px; background: var(--t-surf); border: 1px solid var(--t-line); }
+.nt-side { grid-area: side; box-sizing: border-box; padding: 28px 26px 26px; border-radius: 22px; background: var(--t-surf); border: 1px solid var(--t-line); }
 .nt-k { display: block; margin-bottom: 7px; font-family: var(--sans); font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--t-mut); }
 #page-new .nt-in { display: block; width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--t-bd); border-radius: 14px; background: var(--t-in); box-shadow: none; color: var(--t-text); font-family: var(--sans); font-size: 15px; outline: none; }
 #page-new .nt-in.nt-mono { font-family: var(--num); font-size: 17px; }
@@ -1200,30 +1146,41 @@ textarea.st-name:hover { border-color: var(--t-line); }
 #page-new .nt-in:focus { border-color: var(--t-acc-fo); }
 
 /* Captura */
-#page-new .nt-drop { width: 100%; height: clamp(230px, 45vh, 600px); margin: 0; padding: 20px; box-sizing: border-box; border: 1.5px dashed var(--t-bd2); border-radius: 22px; background: var(--t-surf); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 14px; text-align: center; color: var(--t-mut); cursor: pointer; }
+#page-new .nt-drop { width: 100%; height: max(300px, calc(100vh - 438px)); margin: 0; padding: 20px; box-sizing: border-box; border: 1.5px dashed var(--t-bd2); border-radius: 22px; background: var(--t-surf); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-family: var(--sans); font-size: 14px; text-align: center; color: var(--t-mut); cursor: pointer; }
 #page-new .nt-drop[hidden] { display: none; }
 #page-new .nt-drop b { margin-top: 8px; font-size: 18px; font-weight: 600; color: var(--t-text); }
 #page-new .nt-drop:hover, .nt.drag #nt-drop { border-color: var(--t-acc-fo); background: var(--t-acc-sf); }
 .nt-drop svg { color: var(--t-dim); }
 .nt.drag .nt-shot { outline: 2px solid var(--t-acc-fo); outline-offset: 2px; }
-.nt-shot img { height: clamp(230px, 45vh, 600px); max-height: none; min-height: 0; }
+.nt-shot img { height: max(300px, calc(100vh - 438px)); max-height: none; min-height: 0; }
 .nt-th { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 10px; font-size: 14px; }
 .nt-th .dj-thumbs { margin: 0; }
 .nt-th .del { margin-left: auto; color: var(--t-loss); }
 
 /* Datos de la operación */
-.nt-line { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: 14px; }
-.nt-what { flex: 1; min-width: 0; padding: 0; border: none; background: none; font-family: var(--sans); font-size: 15px; line-height: 1.35; text-align: left; color: var(--t-text); cursor: pointer; }
-.nt-what small { display: block; margin-top: 2px; font-size: 13px; color: var(--t-mut); }
+.nt-what { display: block; max-width: 100%; margin: 0 0 22px; padding: 0; border: none; background: none; font-family: var(--sans); text-align: left; color: var(--t-text); cursor: pointer; }
+.nt-what b { display: block; font-family: var(--disp); font-size: 33px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
+.nt-what small { display: flex; align-items: center; gap: 5px; margin-top: 7px; font-size: 15px; color: var(--t-mut); }
+.nt-what svg { transition: transform .18s; }
+.nt-what:hover small { color: var(--t-text); }
+.nt-what[aria-expanded="true"] svg { transform: rotate(180deg); }
 .nt-can { display: none; }
-.nt-ctx { margin-bottom: 18px; padding-bottom: 20px; border-bottom: 1px solid var(--t-line); }
+.nt-ctx { margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--t-line); }
 .nt-ctx[hidden] { display: none; }
-.nt-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.nt-two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 12px; }
 .nt-ctx .nt-k-sp { margin-top: 16px; }
 .nt-chips { display: flex; flex-wrap: wrap; gap: 7px; }
 .nt-chip { min-height: 36px; padding: 7px 13px; box-sizing: border-box; border-radius: 18px; border: 1px solid var(--t-bd); background: transparent; font-family: var(--sans); font-size: 14px; line-height: 1.3; text-align: left; color: var(--t-soft); cursor: pointer; }
 .nt-chip:hover { border-color: var(--t-bd2); }
 .nt-chip.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
+.nt-strats:empty { display: none; }
+.nt-cks h2 { display: flex; align-items: center; gap: 12px; margin: 26px 0 8px; font-size: 20px; font-weight: 600; color: var(--t-text); }
+.nt-cks [hidden] { display: none; }
+.nt-ck { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 5px 0; border: none; background: none; font-family: var(--sans); font-size: 16px; line-height: 1.3; text-align: left; color: var(--t-soft); cursor: pointer; }
+.nt-ck i { display: flex; align-items: center; justify-content: center; width: 23px; height: 23px; flex: 0 0 23px; box-sizing: border-box; border: 1.5px solid var(--t-bd2); border-radius: 7px; background: var(--t-in); color: transparent; }
+.nt-ck:hover i { border-color: var(--t-acc-bd); }
+.nt-ck.on { color: var(--t-text); }
+.nt-ck.on i { border-color: var(--t-acc); background: var(--t-acc); color: #fff; }
 #page-new .nt-ses-sel { display: none; margin-top: 10px; }
 #page-new .nt-ses-sel.show { display: block; }
 .nt-seg { display: flex; gap: 3px; height: 50px; box-sizing: border-box; padding: 3px; border: 1px solid var(--t-bd); border-radius: 15px; background: var(--t-in); }
@@ -1236,36 +1193,34 @@ textarea.st-name:hover { border-color: var(--t-line); }
 .nt-mv.bad { color: var(--t-loss2); }
 .nt-res { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--t-line); font-size: 14.5px; color: var(--t-mut); }
 .nt-res .rv-link { display: block; margin-top: 4px; font-size: 13px; }
-.nt-u { font-family: var(--num); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+.nt-u { font-family: var(--num); font-size: 34px; font-weight: 600; letter-spacing: -0.04em; white-space: nowrap; }
 .nt-pnl { margin-top: 14px; }
 .nt-pnl[hidden] { display: none; }
 #page-new .nt-save { display: flex; align-items: center; justify-content: center; width: 100%; height: 52px; margin-top: 18px; padding: 0; border: none; border-radius: 16px; background: var(--t-acc); box-shadow: none; color: #fff; font-family: var(--sans); font-size: 16px; font-weight: 600; cursor: pointer; }
 #page-new .nt-save:hover { background: var(--t-acc-h); }
 .nt-clr { display: block; width: 100%; margin: 6px 0 -10px; min-height: 36px; background: none; border: none; color: var(--t-dim); font-family: var(--sans); font-size: 13px; cursor: pointer; }
+.nt-clr[hidden] { display: none; }
 .nt-clr:hover { color: var(--t-text); }
 #page-new .form-error { margin-top: 14px; font-size: 14px; color: var(--t-loss2); }
 
 /* Notas con las reglas de la estrategia al lado */
-.nt-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px 26px; }
+.nt-guide { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 22px 16px; }
 .nt-col { min-width: 0; }
 .nt-col > label, .nt-col > h2 { display: block; margin: 0 0 11px; font-size: 16px; font-weight: 600; color: var(--t-text); }
-.nt-rules { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
-.nt-rules:empty { display: none; }
-.nt-empty { margin: 0; font-size: 13px; line-height: 1.45; color: var(--t-dim); }
-#page-new .nt-ta { height: auto; min-height: clamp(110px, 19vh, 260px); field-sizing: content; padding: 13px 15px; border-radius: 16px; font-size: 16px; line-height: 1.55; resize: vertical; }
-#page-new .nt-guide.old .nt-ta, .nt-guide.old .nt-mid, .nt-guide.old .nt-col:not(:has(.nt-ck)) { display: none; }
-.nt-old { margin-top: 14px; }
+#page-new .nt-ta { height: auto; min-height: clamp(110px, 15vh, 240px); field-sizing: content; padding: 13px 15px; border-radius: 16px; font-size: 16px; line-height: 1.55; resize: none; }
+.nt-guide.old { display: none; }
 .nt-bar { display: none; }
 @media (max-width: 768px) {
   .nt { padding: 22px 0 0; }
   .nt-grid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .nt-side { display: contents; }
-  .nt-line, .nt-ctx { order: -1; }
-  .nt-line { min-height: 44px; margin-bottom: 10px; }
-  .nt-can { display: block; min-height: 44px; font-size: 16px; }
-  .nt-chg { display: none; }
-  .nt-what { padding: 6px 0; text-align: right; }
-  .nt-what span::after { content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 2px 3px 9px; border-right: 2px solid var(--t-dim); border-bottom: 2px solid var(--t-dim); transform: rotate(45deg); }
+  .nt-side, .nt-left { display: contents; }
+  .nt-can, .nt-what, .nt-ctx { order: -1; }
+  .nt-strats, .nt-cks { order: 1; }
+  .nt-strats { margin-top: 26px; }
+  .nt-can { display: block; align-self: flex-start; min-height: 44px; margin-top: -10px; font-size: 16px; }
+  .nt-what { align-self: flex-start; margin: 4px 0 18px; }
+  .nt-what b { font-size: 34px; }
+  .nt-guide .nt-col > label { margin-bottom: 9px; }
   .nt-shots { margin-bottom: 16px; }
   #page-new .nt-drop { height: 150px; }
   .nt-drop-pc { display: none; }
@@ -1275,9 +1230,10 @@ textarea.st-name:hover { border-color: var(--t-line); }
   .nt-fields .nt-in { padding: 0 12px; }
   .nt-chip { min-height: 44px; padding: 10px 15px; border-radius: 22px; }
   .nt-res { margin-top: 14px; padding: 0; border: none; }
+  .nt-res > div { flex: 1; display: flex; align-items: center; justify-content: space-between; }
   .nt-res .rv-link { min-height: 36px; margin: 0; font-size: 14px; }
   .nt-u, #page-new .nt-save { display: none; }
-  .nt-notes { order: 1; margin-top: 18px; }
+  .nt-notes { order: 1; margin-top: 28px; }
   .nt-guide { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   #page-new .nt-ta { min-height: 92px; }
   .nt-clr { order: 2; margin: 14px 0 0; min-height: 44px; font-size: 14px; }
@@ -1307,15 +1263,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 }
 .pg-title { font-family: var(--disp); font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
 
-/* Resto de pantallas: aprovechan el alto y el ancho de la ventana */
-@media (min-width: 769px) {
-}
-  #page-new .nt-left { gap: 12px; }
-  .nt-card { padding-top: 17px; padding-bottom: 17px; }
-}
-
 /* ═══ DIARIO VISUAL ═══ */
-.dj { line-height: normal; }
 .dj-head { display: flex; align-items: center; margin-bottom: 14px; }
 .dj-month { flex: 1; min-width: 0; margin: 0; font-family: var(--disp); font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; color: var(--t-text); }
 .dj-month small { margin-left: 8px; font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--t-dim); }
@@ -1439,7 +1387,12 @@ textarea.st-name:hover { border-color: var(--t-line); }
 .dj-empty button { border-radius: 999px; }
 
 @media (min-width: 769px) {
-  .dj { display: grid; grid-template-columns: var(--dj-l) minmax(0, 1fr) var(--dj-r); gap: clamp(28px, 2.3vw, 52px); align-items: start; --dj-l: clamp(270px, 15.2vw, 350px); --dj-r: clamp(330px, 19.8vw, 460px); }
+  .nt-grid { grid-template-areas: "left shot side" "left notes side"; grid-template-rows: auto 1fr; }
+  .nt-grid > .nt-notes { margin-top: 0; }
+  .nt-strats { flex-direction: column; }
+  .nt-strats .nt-chip { min-height: 42px; border-radius: 21px; padding: 7px 17px; font-size: 15px; background: var(--t-in); }
+  .nt-strats .nt-chip.on { background: var(--t-acc-bg); }
+  .dj, .nt-grid { display: grid; grid-template-columns: var(--dj-l) minmax(0, 1fr) var(--dj-r); gap: clamp(28px, 2.3vw, 52px); align-items: start; --dj-l: clamp(270px, 15.2vw, 350px); --dj-r: clamp(330px, 19.8vw, 460px); }
   #page-diario, #page-revisar { padding-top: 0; padding-bottom: 0; }
   .dj-side, .dj-rev { position: sticky; top: 0; max-height: calc(100vh - 118px); overflow-y: auto; }
   .dj-rev { box-sizing: border-box; padding: 28px 26px 26px; border-radius: 22px; background: var(--t-surf); border: 1px solid var(--t-line); }
@@ -1469,7 +1422,10 @@ textarea.st-name:hover { border-color: var(--t-line); }
   .rvq .rv-list { flex: 1 1 auto; min-height: 220px; overflow-y: auto; }
 }
 @media (min-width: 769px) and (max-width: 1240px) {
-  .dj, .dj.none { grid-template-columns: 270px minmax(0, 1fr); }
+  .dj, .dj.none, .nt-grid { grid-template-columns: 270px minmax(0, 1fr); }
+  .nt-grid { grid-template-areas: "left shot" "left side" "left notes"; grid-template-rows: auto auto 1fr; }
+  .nt-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nt-what b { font-size: 28px; }
   .dj-side { grid-row: 1 / span 2; }
   .dj-month { font-size: 28px; }
   .dj .dr-filters button { padding: 0 10px; font-size: 12px; }
@@ -1532,24 +1488,13 @@ textarea.st-name:hover { border-color: var(--t-line); }
 @media (max-width: 768px) { body.op-open .toast { bottom: auto; top: 64px; } }
 @media (min-width: 769px) { .toast { right: auto; left: 40px; } }
 
-/* Cuenta → Apariencia */
-.tm-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.tm-o { padding: 10px 10px 12px; border: 1px solid var(--t-bd); border-radius: 16px; background: transparent; color: var(--t-text); font-family: var(--sans); font-size: 15px; font-weight: 500; text-align: left; cursor: pointer; }
-.tm-o:hover { border-color: var(--t-bd2); }
-.tm-o.on { border-color: var(--t-acc-bd); background: var(--t-acc-sf); box-shadow: inset 0 0 0 1px var(--t-acc-bd); }
-.tm-o > span:last-child { display: flex; justify-content: space-between; align-items: center; padding: 0 4px; }
-.tm-p { display: block; height: 84px; margin-bottom: 10px; padding: 12px; box-sizing: border-box; border-radius: 10px; border: 1px solid var(--t-line); }
-.tm-p i { display: block; height: 8px; border-radius: 4px; margin-bottom: 8px; }
-.tm-p.c { background: #F4F3F9; } .tm-p.c i { background: #FFFFFF; } .tm-p.c i:first-child { background: #1B1726; } .tm-p.c i:last-child { background: #6D28D9; }
-.tm-p.o { background: #0B0B0D; } .tm-p.o i { background: #232328; } .tm-p.o i:first-child { background: #EDEDF0; } .tm-p.o i:last-child { background: #7C3AED; }
-.tm-p i:first-child { width: 46%; } .tm-p i:last-child { width: 30%; margin: 0; }
 </style>
 </head>
 <body data-page="diario">
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-25'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-26'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1721,6 +1666,26 @@ textarea.st-name:hover { border-color: var(--t-line); }
         <div class="nt" id="nt">
           <h1 class="nt-h1" id="nt-title">Nueva operación</h1>
           <div class="nt-grid">
+            <section class="nt-left" aria-label="Día, estrategia y reglas">
+              <button type="button" class="rv-link nt-can" onclick="ntCancel()">Cancelar</button>
+              <button type="button" class="nt-what" id="nt-what" aria-expanded="false" aria-controls="nt-ctx" title="Cambiar par, fecha o sesión" onclick="ntCtx()"></button>
+              <div class="nt-ctx" id="nt-ctx" hidden>
+                <div class="nt-two">
+                  <div><label class="nt-k" for="f-date">Fecha</label><input type="date" id="f-date" class="nt-in"></div>
+                  <div><label class="nt-k" for="f-pair">Par</label><input type="text" id="f-pair" class="nt-in nt-mono" placeholder="MCL1!" autocomplete="off"></div>
+                </div>
+                <span class="nt-k nt-k-sp">Sesión</span>
+                <div class="nt-chips" id="nt-ses-chips"></div>
+                <select id="f-session" class="nt-in nt-ses-sel" aria-label="Sesión"><option value="">— Sesión —</option><optgroup label="Horario España (CET/CEST)"><option value="Apertura Frankfurt (09:00)">Apertura Frankfurt (09:00)</option><option value="London Open (10:00)">London Open (10:00)</option><option value="Sesión Europea (10:00-13:00)">Sesión Europea (10:00-13:00)</option><option value="NY Open (15:00)">NY Open (15:00)</option><option value="London/NY Overlap (15:00-19:00)">London/NY Overlap (15:00-19:00)</option><option value="London Close (19:00)">London Close (19:00)</option><option value="Sesión Americana (15:00-22:00)">Sesión Americana (15:00-22:00)</option><option value="NY Close (22:00)">NY Close (22:00)</option><option value="Sesión Asiática (01:00-09:00)">Sesión Asiática (01:00-09:00)</option></optgroup><optgroup label="General"><option value="London">London</option><option value="New York">New York</option><option value="Asian">Asian</option><option value="Pre-market">Pre-market</option></optgroup></select>
+              </div>
+              <div class="nt-chips nt-strats" id="nt-strat-chips" role="group" aria-label="Estrategia"></div>
+              <select id="f-strat-select" class="nt-hide" onchange="loadStratChecklist()" aria-hidden="true" tabindex="-1"><option value="">— Ninguna —</option></select>
+              <div class="nt-cks" id="nt-cks">
+                <h2 hidden><span class="st-ic in"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h11M11 8l4 4-4 4"/></svg></span>Entrar</h2><div id="nt-rules-in"></div>
+                <h2 hidden><span class="st-ic out"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M20 12H10M16 8l4 4-4 4"/></svg></span>Salir</h2><div id="nt-rules-out"></div>
+              </div>
+            </section>
+
             <section class="nt-shots" aria-label="Capturas">
               <button type="button" class="nt-drop" id="nt-drop" onclick="document.getElementById('f-images').click()"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><b>Añade la captura</b><span class="nt-drop-pc">Pégala con Ctrl+V, arrástrala aquí o haz clic</span></button>
               <input type="file" id="f-images" accept="image/*" multiple style="display:none" onchange="handleImages(event)">
@@ -1728,46 +1693,29 @@ textarea.st-name:hover { border-color: var(--t-line); }
             </section>
 
             <aside class="nt-side" aria-label="Datos de la operación">
-              <div class="nt-line">
-                <button type="button" class="rv-link nt-can" onclick="ntCancel()">Cancelar</button>
-                <button type="button" class="nt-what" id="nt-what" aria-expanded="false" aria-controls="nt-ctx" title="Cambiar par, fecha, sesión o estrategia" onclick="ntCtx()"></button>
-                <button type="button" class="rv-link nt-chg" id="nt-chg" onclick="ntCtx()">Cambiar</button>
-              </div>
-              <div class="nt-ctx" id="nt-ctx" hidden>
-                <div class="nt-two">
-                  <div><label class="nt-k" for="f-pair">Par</label><input type="text" id="f-pair" class="nt-in nt-mono" placeholder="MCL1!" autocomplete="off"></div>
-                  <div><label class="nt-k" for="f-date">Fecha</label><input type="date" id="f-date" class="nt-in"></div>
-                </div>
-                <span class="nt-k nt-k-sp">Sesión</span>
-                <div class="nt-chips" id="nt-ses-chips"></div>
-                <select id="f-session" class="nt-in nt-ses-sel" aria-label="Sesión"><option value="">— Sesión —</option><optgroup label="Horario España (CET/CEST)"><option value="Apertura Frankfurt (09:00)">Apertura Frankfurt (09:00)</option><option value="London Open (10:00)">London Open (10:00)</option><option value="Sesión Europea (10:00-13:00)">Sesión Europea (10:00-13:00)</option><option value="NY Open (15:00)">NY Open (15:00)</option><option value="London/NY Overlap (15:00-19:00)">London/NY Overlap (15:00-19:00)</option><option value="London Close (19:00)">London Close (19:00)</option><option value="Sesión Americana (15:00-22:00)">Sesión Americana (15:00-22:00)</option><option value="NY Close (22:00)">NY Close (22:00)</option><option value="Sesión Asiática (01:00-09:00)">Sesión Asiática (01:00-09:00)</option></optgroup><optgroup label="General"><option value="London">London</option><option value="New York">New York</option><option value="Asian">Asian</option><option value="Pre-market">Pre-market</option></optgroup></select>
-                <span class="nt-k nt-k-sp">Estrategia</span>
-                <div class="nt-chips" id="nt-strat-chips"></div>
-                <select id="f-strat-select" class="nt-hide" onchange="loadStratChecklist()" aria-hidden="true" tabindex="-1"><option value="">— Ninguna —</option></select>
-              </div>
               <input type="hidden" id="f-dir" value="LONG"><input type="hidden" id="f-res" value="win">
               <div class="nt-seg" role="group" aria-label="Dirección"><button type="button" class="nt-L" data-dir="LONG" onclick="ntSetDir('LONG')">Long</button><button type="button" class="nt-S" data-dir="SHORT" onclick="ntSetDir('SHORT')">Short</button></div>
               <div class="nt-fields">
-                <div><label class="nt-k" for="f-size">Contratos</label><input type="number" id="f-size" class="nt-in nt-mono" placeholder="1" step="any" inputmode="decimal" oninput="ntAutoCalc()"></div>
                 <div><label class="nt-k" for="f-entry">Entrada</label><input type="number" id="f-entry" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR();ntAutoCalc()"></div>
+                <div><label class="nt-k" for="f-exit">Salida</label><input type="number" id="f-exit" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="ntAutoCalc()"></div>
                 <div><label class="nt-k" for="f-sl">Stop</label><input type="number" id="f-sl" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR()"></div>
                 <div><label class="nt-k" for="f-tp">Objetivo</label><input type="number" id="f-tp" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="calcRR()"></div>
-                <div><label class="nt-k" for="f-exit">Salida</label><input type="number" id="f-exit" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal" oninput="ntAutoCalc()"></div>
+                <div><label class="nt-k" for="f-size">Contratos</label><input type="number" id="f-size" class="nt-in nt-mono" placeholder="1" step="any" inputmode="decimal" oninput="ntAutoCalc()"></div>
                 <div><label class="nt-k" for="f-sl-final">Stop final</label><input type="number" id="f-sl-final" class="nt-in nt-mono" placeholder="Opcional" step="any" inputmode="decimal" oninput="calcRR()"></div>
               </div>
               <div class="nt-mv" id="nt-mv"></div>
-              <div class="nt-res"><div><span id="nt-rk">Resultado</span><button type="button" class="rv-link" id="nt-pm" onclick="ntPnlMode()">Poner a mano</button></div><span class="nt-u" id="nt-u">—</span></div>
+              <div class="nt-res"><div><span>Resultado</span><button type="button" class="rv-link" id="nt-pm" onclick="ntPnlMode()">Poner a mano</button></div><span class="nt-u" id="nt-u">—</span></div>
               <div class="nt-pnl" id="nt-pnl" hidden><label class="nt-k" for="f-pnl">P&amp;L en dólares</label><input type="number" id="f-pnl" class="nt-in nt-mono" placeholder="0.00" step="0.01" inputmode="decimal" oninput="calcRR();ntPnlManual()"></div>
               <p class="form-error" id="form-error" role="alert"></p>
-              <button type="button" class="btn-primary nt-save" onclick="addTrade()">Guardar operación</button>
+              <button type="button" class="btn-primary nt-save" onclick="addTrade()">Guardar</button>
               <button type="button" class="nt-clr" id="nt-clr" onclick="ntClear()">Limpiar</button>
             </aside>
 
             <section class="nt-notes" id="nt-notes" aria-label="Notas">
               <div class="nt-guide" id="nt-guide">
-                <div class="nt-col"><label for="f-why-in">Por qué entré</label><div class="nt-rules" id="nt-rules-in"></div><textarea id="f-why-in" class="nt-in nt-ta" placeholder="Puntos de contacto, información, riesgo…"></textarea></div>
-                <div class="nt-col nt-mid"><label for="f-manage">Cómo la gestioné</label><textarea id="f-manage" class="nt-in nt-ta" placeholder="¿Aguantaste? ¿Moviste el stop?"></textarea></div>
-                <div class="nt-col"><label for="f-why-out">Por qué salí</label><div class="nt-rules" id="nt-rules-out"></div><textarea id="f-why-out" class="nt-in nt-ta" placeholder="Nivel clave, safety line, cierre…"></textarea></div>
+                <div class="nt-col"><label for="f-why-in">Por qué entré</label><textarea id="f-why-in" class="nt-in nt-ta"></textarea></div>
+                <div class="nt-col nt-mid"><label for="f-manage">Cómo la gestioné</label><textarea id="f-manage" class="nt-in nt-ta"></textarea></div>
+                <div class="nt-col"><label for="f-why-out">Por qué salí</label><textarea id="f-why-out" class="nt-in nt-ta"></textarea></div>
               </div>
               <div class="nt-col nt-old nt-hide" id="nt-old"><label for="f-notes">Notas</label><textarea id="f-notes" class="nt-in nt-ta"></textarea></div>
             </section>
@@ -1814,64 +1762,30 @@ textarea.st-name:hover { border-color: var(--t-line); }
 </div><!-- /app -->
 
 <!-- Detail modal -->
-<div class="modal-overlay" id="detail-modal">
-  <div class="dmx dtx" role="dialog" aria-modal="true" aria-labelledby="dtx-pair">
-    <div class="dmx-handle" aria-hidden="true"></div>
-    <div class="dtx-body">
-      <div class="dtx-h">
-        <div class="dtx-hl">
-          <div class="dtx-t"><span class="dtx-pair" id="dtx-pair">—</span><span class="dtx-dir" id="dtx-dir"></span><button type="button" class="dtx-rv" id="dtx-rv"></button></div>
-          <div class="dtx-res"><span class="dtx-usd" id="dtx-usd"></span></div>
-          <div class="dtx-meta" id="dtx-meta"></div>
-        </div>
-        <button type="button" class="dmx-x" aria-label="Cerrar" onclick="closeModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
-      </div>
-      <div class="dtx-in" id="dtx-in"></div>
-      <div class="dtx-in"><div id="m-ai-result" class="dtx-ai"></div></div>
-    </div>
-    <div class="dtx-f">
-      <button type="button" class="dtx-aib" id="m-ai-btn" onclick="requestAIFeedback()">Feedback IA</button>
-      <div class="dtx-fr">
-        <button type="button" class="dtx-ib" aria-label="Editar operación" title="Editar" onclick="editTradeFromModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
-        <button type="button" class="dtx-ib del" id="m-delete-btn" aria-label="Eliminar operación" title="Eliminar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Día - lista de operaciones -->
+<!-- Festivo del calendario -->
 <div class="modal-overlay" id="day-modal">
   <div class="dmx" role="dialog" aria-modal="true" aria-labelledby="dmx-date">
     <div class="dmx-handle" aria-hidden="true"></div>
     <div class="dmx-h">
       <div>
         <div class="dmx-d" id="dmx-date">—</div>
-        <div class="dmx-p" id="dmx-pnl"></div>
+        <div class="dmx-p" id="dmx-name"></div>
       </div>
       <button type="button" class="dmx-x" aria-label="Cerrar" onclick="closeDayModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
     </div>
     <div id="dmx-hol"></div>
-    <div class="dmx-list" id="dmx-list"></div>
   </div>
 </div>
 
-<!-- Estrategia modal -->
-<!-- Payout modal -->
-<div class="modal-overlay" id="reset-confirm-modal" style="display:none;" onclick="closeResetConfirm()">
-  <div class="modal-box" style="width:420px;max-width:92vw;padding:26px 28px;" onclick="event.stopPropagation()">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-      <span style="font-size:16px;font-weight:600;color:var(--text);">¿Borrar todo?</span>
-      <button class="modal-close" onclick="closeResetConfirm()">✕</button>
-    </div>
-    <p style="font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 24px;">
-      Esto eliminará <strong style="color:var(--text);">permanentemente</strong> todas tus operaciones, payouts y estrategias. Esta acción <strong style="color:var(--text);">no se puede deshacer</strong>.
-    </p>
-    <div style="display:flex;gap:10px;justify-content:flex-end;">
-      <button class="btn btn-ghost" onclick="closeResetConfirm()">Cancelar</button>
-      <button class="btn btn-danger" onclick="resetAllData()">Sí, borrar todo</button>
-    </div>
-  </div>
-</div>
+<!-- Confirmar -->
+<dialog class="ask" id="ask" aria-labelledby="ask-t" aria-describedby="ask-d">
+  <span class="ask-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="del" d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path class="imp" d="M12 4v11M8 11l4 4 4-4M5 19h14"/></svg></span>
+  <h2 id="ask-t"></h2>
+  <p id="ask-d"></p>
+  <div class="ask-b"><button type="button" class="aj-b" id="ask-no">Cancelar</button><button type="button" class="aj-b p" id="ask-si"></button></div>
+</dialog>
+
+<!-- Payout -->
 <div class="modal-overlay" id="payout-modal">
   <div class="dmx pmx" role="dialog" aria-modal="true" aria-labelledby="pm-title">
     <div class="dmx-handle" aria-hidden="true"></div>
@@ -1968,13 +1882,20 @@ async function doLogin() {
     await signInWithEmailAndPassword(auth, email, password);
     // onAuthStateChanged se encarga de mostrar la app
   } catch (err) {
-    errEl.textContent = 'Email o contraseña incorrectos.';
+    errEl.textContent = lgError(err, 'Email o contraseña incorrectos.');
     errEl.style.display = 'block';
     btn.disabled = false;
     btn.textContent = 'Entrar';
   }
 }
 window.doLogin = doLogin;
+function lgError(err, otro) {
+  const c = (err && err.code) || '';
+  if (c === 'auth/network-request-failed') return 'Sin conexión. Vuelve a intentarlo.';
+  if (c === 'auth/too-many-requests') return 'Demasiados intentos. Espera unos minutos.';
+  if (/invalid|wrong-password|user-not-found/.test(c)) return otro;
+  return 'No se ha podido conectar. Vuelve a intentarlo.';
+}
 
 const LG_EYE = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const LG_EYE_OFF = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2"/><path d="M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
@@ -2000,10 +1921,10 @@ async function forgotPassword() {
   }
   try {
     await sendPasswordResetEmail(auth, email);
-    errEl.textContent = 'Te hemos enviado un email para cambiar la contraseña.';
+    errEl.textContent = 'Te hemos enviado un email. Mira también en spam.';
     errEl.classList.add('ok');
   } catch (err) {
-    errEl.textContent = 'No se pudo enviar el email. Revisa la dirección.';
+    errEl.textContent = lgError(err, 'No se pudo enviar el email. Revisa la dirección.');
   }
   errEl.style.display = 'block';
 }
@@ -2024,8 +1945,6 @@ onAuthStateChanged(auth, (user) => {
     if (btn) { btn.disabled = false; btn.textContent = 'Entrar'; }
     const emailEl = document.getElementById('settings-user-email');
     if (emailEl) emailEl.textContent = user.email || '';
-    const emailElM = document.getElementById('mset-email');
-    if (emailElM) emailElM.textContent = user.email || '';
     if (!firestoreListenersStarted) {
       firestoreListenersStarted = true;
       startFirestoreListeners();
@@ -2043,7 +1962,6 @@ let payouts = [];
 let payoutGoal = 0; // sincronizado con Firestore config/payoutGoal
 let currentFilter = 'all';
 let pendingImages = [];
-let currentModalId = null;
 let activeNavItem = null;
 let dbReady = false;
 
@@ -2065,7 +1983,7 @@ function startFirestoreListeners() {
     setLoading(false);
   }, (err) => {
     console.error('Firestore error:', err);
-    showToast('⚠️ Error de conexión con la nube');
+    showToast('Error de conexión con la nube');
     setLoading(false);
   });
 
@@ -2114,26 +2032,24 @@ async function saveTrade(trade) {
     await setDoc(doc(db, 'trades', String(trade.id)), trade);
   } catch(e) {
     console.error(e);
-    showToast('❌ Error al guardar en la nube');
+    showToast('Error al guardar en la nube');
   }
 }
 
 async function removeTrade(id) {
   try {
     await deleteDoc(doc(db, 'trades', String(id)));
+    return true;
   } catch(e) {
     console.error(e);
-    showToast('❌ Error al eliminar');
+    showToast('Error al eliminar');
   }
 }
 
-function saveStrategiesLocal() {
-  // strategies now saved to Firestore directly
-}
 async function saveStrategyToFirestore(strat) {
   try {
     await setDoc(doc(db, 'strategies', String(strat.id)), strat);
-  } catch(e) { console.error(e); showToast('❌ Error al guardar estrategia'); }
+  } catch(e) { console.error(e); showToast('Error al guardar estrategia'); }
 }
 async function removeStrategyFromFirestore(id) {
   try {
@@ -2174,38 +2090,6 @@ function goTo(page, btn) {
 }
 document.getElementById('f-date').valueAsDate = new Date();
 
-// ── Asistente IA (feedback sobre operaciones) ──
-function refreshApiKeyStatus() {
-  const key = localStorage.getItem('geminiApiKey');
-  const status = document.getElementById('ai-key-status');
-  const input = document.getElementById('ai-api-key');
-  const dot = document.getElementById('ai-key-dot');
-  if (!status || !input) return;
-  if (key) {
-    input.value = '';
-    input.placeholder = '••••••••••••' + key.slice(-4);
-    status.textContent = 'Clave guardada.';
-    if (dot) dot.classList.add('on');
-  } else {
-    input.placeholder = 'sk-or-...';
-    status.textContent = 'Sin clave · gratis en openrouter.ai → Settings → Keys.';
-    if (dot) dot.classList.remove('on');
-  }
-  if (typeof syncMobileKeyRow === 'function') syncMobileKeyRow('ai');
-}
-function saveApiKey() {
-  const val = document.getElementById('ai-api-key').value.trim();
-  if (!val) { showToast('Introduce una clave de API'); return; }
-  localStorage.setItem('geminiApiKey', val);
-  refreshApiKeyStatus();
-  showToast('✅ Clave de OpenRouter guardada');
-}
-function clearApiKey() {
-  localStorage.removeItem('geminiApiKey');
-  refreshApiKeyStatus();
-  showToast('Clave eliminada');
-}
-refreshApiKeyStatus();
 function updateOpSummary() {
   const g = id => document.getElementById(id);
   if (!g('sum-pair')) return;
@@ -2464,19 +2348,12 @@ function aiHtml(t) {
   return `<div class="ai-c"><div class="ai-h"><h3>Feedback IA</h3><span>${busy ? 'Generando…' : f ? `Guardado el ${ctDate(f.date)}. ${ask('Pedir otro')}` : ask('Reintentar')}</span></div>
     ${err ? `<p class="err">No se ha podido generar: ${escHtml(err)}</p>` : ''}${txt ? `<p>${txt}</p>` : busy ? '<p>Leyendo la operación. Suele tardar unos segundos.</p>' : ''}</div>`;
 }
-// Repinta el feedback donde se esté viendo esa operación (Diario y ventana de detalle)
+// Repinta el feedback donde se esté viendo esa operación (Diario y Revisar)
 function aiPaint(id) {
   const t = trades.find(x => x.id === id); if (!t) return;
   document.querySelectorAll(`[data-ai="${id}"]`).forEach(el => { el.innerHTML = aiHtml(t); });
   document.querySelectorAll(`[data-ail="${id}"]`).forEach(el => { el.hidden = !aiHtml(t); });
   document.querySelectorAll(`[data-aib="${id}"]`).forEach(b => { b.hidden = !!(t.aiFeedback || AI.busy === id || (AI.err && AI.err.id === id)); });
-  const btn = document.getElementById('m-ai-btn');
-  if (btn && currentModalId === id) { btn.disabled = AI.busy === id; btn.innerHTML = ICO_STAR + (AI.busy === id ? ' Analizando…' : t.aiFeedback ? ' Pedir otro' : ' Feedback IA'); }
-}
-function requestAIFeedback() {
-  if (currentModalId == null) return;
-  aiAsk(currentModalId);
-  const b = document.querySelector('#detail-modal .dtx-body'); if (b) b.scrollTop = b.scrollHeight;
 }
 async function aiAsk(id) {
   const t = trades.find(x => x.id === id);
@@ -2484,7 +2361,7 @@ async function aiAsk(id) {
   if (AI.busy !== null) { if (AI.busy !== id) showToast('Espera a que termine el feedback anterior'); return; }
   const apiKey = localStorage.getItem('geminiApiKey');
   if (!apiKey) {
-    showToast('⚠️ Pon tu clave de API en Cuenta → Asistente IA');
+    showToast('Pon tu clave de API en Cuenta → Ajustes');
     return;
   }
   AI.busy = id; AI.err = null; aiPaint(id);
@@ -2525,7 +2402,7 @@ ${buildTradeSummaryForAI(t)}`;
     if (!text) throw new Error('la IA no ha respondido');
     const aiFeedback = { text, date: fmtDate(new Date()) };
     const now = trades.find(x => x.id === id); if (now) now.aiFeedback = aiFeedback;
-    updateDoc(doc(db, 'trades', String(id)), { aiFeedback }).catch(e => { console.error(e); showToast('❌ El feedback no se ha podido guardar'); });
+    updateDoc(doc(db, 'trades', String(id)), { aiFeedback }).catch(e => { console.error(e); showToast('El feedback no se ha podido guardar'); });
   } catch (err) {
     AI.err = { id, msg: err.message };
   } finally {
@@ -2635,6 +2512,7 @@ function renderImgGrid() {
   document.getElementById('nt-drop').hidden = n > 0;
   grid.innerHTML = !n ? '' : `<button type="button" class="dj-shot nt-shot" onclick="ntZoom()" aria-label="Ampliar captura"><img src="${escHtml(pendingImages[ntImg])}" alt="Captura de la operación"></button>
     <div class="nt-th">${n > 1 ? `<div class="dj-thumbs">${pendingImages.map((src, i) => `<button type="button" class="${i === ntImg ? 'on' : ''}" onclick="ntShow(${i})" aria-label="Ver captura ${i + 1}"><img src="${escHtml(src)}" alt=""></button>`).join('')}</div>` : ''}<button type="button" class="rv-link" onclick="document.getElementById('f-images').click()">Añadir otra</button><button type="button" class="rv-link del" onclick="removeImg(${ntImg})">Quitar${n > 1 ? ' esta' : ''}</button></div>`;
+  ntRefresh();
 }
 let ntImg = 0; // captura que se ve en grande en Nueva operación
 function ntShow(i) { ntImg = i; renderImgGrid(); }
@@ -2662,10 +2540,6 @@ function ntReadNotes() {
   NT_GUIDE.forEach(([k, id]) => { guide[k] = document.getElementById(id).value.trim(); });
   const filled = NT_GUIDE.filter(([k]) => guide[k]);
   return { notes: filled.map(([k, , label]) => `${label}: ${guide[k]}`).join('\n\n'), guide: filled.length ? guide : null };
-}
-function notesHtml(t) {
-  if (!t.guide) return escHtml(String(t.notes || '').trim());
-  return NT_GUIDE.filter(([k]) => t.guide[k]).map(([k, , label]) => `<div class="nt-nb"><span class="nt-nk">${label}</span>${escHtml(t.guide[k])}</div>`).join('');
 }
 
 async function addTrade() {
@@ -2712,12 +2586,12 @@ async function addTrade() {
     await saveTrade(trade);
     editingTradeId = null;
     resetForm();
-    showToast('✅ Operación actualizada');
+    showToast('Operación actualizada');
   } else {
     if(typeof ntSaveDefaults==='function') ntSaveDefaults();
     await saveTrade(trade);
     resetForm();
-    showToast('✅ Operación guardada');
+    showToast('Operación guardada');
   }
   // Vuelve al Diario con la operación abierta (la revisión se vuelve a leer por si cambió el checklist)
   RV.draft = null; RV.draftFor = null;
@@ -2772,31 +2646,31 @@ function calGoToday() {
 // 'closed' = mercado cerrado todo el día | 'early' = cierre temprano (~12:30 CT energía)
 const CME_HOLIDAYS = {
   // 2026
-  '2026-01-19': { type: 'early',  name: 'MLK Day', note: 'Cierre ~12:30 CT' },
-  '2026-02-16': { type: 'early',  name: 'Presidents Day', note: 'Cierre ~12:30 CT' },
-  '2026-04-03': { type: 'closed', name: 'Good Friday', note: 'Cerrado todo el día (NFP especial)' },
-  '2026-05-25': { type: 'early',  name: 'Memorial Day', note: 'Cierre ~12:30 CT' },
+  '2026-01-19': { type: 'early',  name: 'Martin Luther King', note: 'Cierre ~12:30 CT' },
+  '2026-02-16': { type: 'early',  name: 'Día de los Presidentes', note: 'Cierre ~12:30 CT' },
+  '2026-04-03': { type: 'closed', name: 'Viernes Santo', note: 'Cerrado todo el día (NFP especial)' },
+  '2026-05-25': { type: 'early',  name: 'Día de los Caídos', note: 'Cierre ~12:30 CT' },
   '2026-06-19': { type: 'early',  name: 'Juneteenth', note: 'Cierre ~12:30 CT' },
-  '2026-07-03': { type: 'early',  name: 'Independence Day', note: 'Cierre ~12:30 CT (Jul 4 en sábado)' },
-  '2026-09-07': { type: 'early',  name: 'Labor Day', note: 'Cierre ~12:30 CT' },
-  '2026-11-26': { type: 'early',  name: 'Thanksgiving', note: 'Cierre 13:30 CT' },
-  '2026-11-27': { type: 'early',  name: 'Day After Thanksgiving', note: 'Cierre 13:45 CT' },
-  '2026-12-24': { type: 'early',  name: 'Christmas Eve', note: 'Cierre 12:45 CT' },
-  '2026-12-25': { type: 'closed', name: 'Christmas Day', note: 'Cerrado todo el día' },
+  '2026-07-03': { type: 'early',  name: 'Día de la Independencia', note: 'Cierre ~12:30 CT (Jul 4 en sábado)' },
+  '2026-09-07': { type: 'early',  name: 'Día del Trabajo', note: 'Cierre ~12:30 CT' },
+  '2026-11-26': { type: 'early',  name: 'Acción de Gracias', note: 'Cierre 13:30 CT' },
+  '2026-11-27': { type: 'early',  name: 'Día después de Acción de Gracias', note: 'Cierre 13:45 CT' },
+  '2026-12-24': { type: 'early',  name: 'Nochebuena', note: 'Cierre 12:45 CT' },
+  '2026-12-25': { type: 'closed', name: 'Navidad', note: 'Cerrado todo el día' },
   // 2027
-  '2027-01-01': { type: 'closed', name: 'New Year\'s Day', note: 'Cerrado todo el día' },
-  '2027-01-18': { type: 'early',  name: 'MLK Day', note: 'Cierre ~12:30 CT' },
-  '2027-02-15': { type: 'early',  name: 'Presidents Day', note: 'Cierre ~12:30 CT' },
-  '2027-03-26': { type: 'closed', name: 'Good Friday', note: 'Cerrado todo el día' },
-  '2027-05-31': { type: 'early',  name: 'Memorial Day', note: 'Cierre ~12:30 CT' },
+  '2027-01-01': { type: 'closed', name: 'Año Nuevo', note: 'Cerrado todo el día' },
+  '2027-01-18': { type: 'early',  name: 'Martin Luther King', note: 'Cierre ~12:30 CT' },
+  '2027-02-15': { type: 'early',  name: 'Día de los Presidentes', note: 'Cierre ~12:30 CT' },
+  '2027-03-26': { type: 'closed', name: 'Viernes Santo', note: 'Cerrado todo el día' },
+  '2027-05-31': { type: 'early',  name: 'Día de los Caídos', note: 'Cierre ~12:30 CT' },
   '2027-06-18': { type: 'early',  name: 'Juneteenth', note: 'Cierre ~12:30 CT' },
-  '2027-07-05': { type: 'early',  name: 'Independence Day', note: 'Cierre ~12:30 CT (Jul 4 en domingo)' },
-  '2027-09-06': { type: 'early',  name: 'Labor Day', note: 'Cierre ~12:30 CT' },
-  '2027-11-25': { type: 'early',  name: 'Thanksgiving', note: 'Cierre ~12:30 CT' },
-  '2027-11-26': { type: 'early',  name: 'Day After Thanksgiving', note: 'Cierre temprano' },
-  '2027-12-24': { type: 'early',  name: 'Christmas Eve', note: 'Cierre ~13:30 CT' },
-  '2027-12-25': { type: 'closed', name: 'Christmas Day', note: 'Cerrado todo el día' },
-  '2027-12-31': { type: 'early',  name: 'New Year\'s Eve', note: 'Cierre temprano' },
+  '2027-07-05': { type: 'early',  name: 'Día de la Independencia', note: 'Cierre ~12:30 CT (Jul 4 en domingo)' },
+  '2027-09-06': { type: 'early',  name: 'Día del Trabajo', note: 'Cierre ~12:30 CT' },
+  '2027-11-25': { type: 'early',  name: 'Acción de Gracias', note: 'Cierre ~12:30 CT' },
+  '2027-11-26': { type: 'early',  name: 'Día después de Acción de Gracias', note: 'Cierre temprano' },
+  '2027-12-24': { type: 'early',  name: 'Nochebuena', note: 'Cierre ~13:30 CT' },
+  '2027-12-25': { type: 'closed', name: 'Navidad', note: 'Cerrado todo el día' },
+  '2027-12-31': { type: 'early',  name: 'Nochevieja', note: 'Cierre temprano' },
 };
 
 // ── Hora de cierre en España (convierte hora de Chicago con los cambios de horario de cada país) ──
@@ -2818,6 +2692,7 @@ function cmeCloseEs(dateStr, h) {
   const m = /(\d{1,2}):(\d{2})\s*CT/.exec((h && h.note) || '');
   return m ? chicagoToMadrid(dateStr, +m[1], +m[2]) : null;
 }
+function cmeOn() { return 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem('avisosOff') !== '1'; }
 function cmeNoteEs(dateStr, h) {
   if (!h) return '';
   if (h.type === 'closed') return 'Cerrado todo el día';
@@ -2866,9 +2741,7 @@ function cmeDismiss() {
 window.cmeDismiss = cmeDismiss;
 
 // ── Notificación en el dispositivo ──
-let cmeNotifErr = '';
 async function cmeShowNotif(title, body) {
-  cmeNotifErr = '';
   if ('serviceWorker' in navigator) {
     try {
       let reg = await navigator.serviceWorker.getRegistration();
@@ -2876,13 +2749,12 @@ async function cmeShowNotif(title, body) {
       const ready = await Promise.race([navigator.serviceWorker.ready, new Promise(r => setTimeout(() => r(null), 5000))]);
       const r2 = ready || reg;
       if (r2 && r2.active && r2.showNotification) { await r2.showNotification(title, { body, tag: 'cme-aviso' }); return true; }
-      cmeNotifErr = 'el service worker no está activo';
-    } catch (e) { cmeNotifErr = (e && e.message) || 'error del service worker'; console.error(e); }
-  } else cmeNotifErr = 'el navegador no tiene service worker';
-  try { new Notification(title, { body }); return true; } catch (e) { if (!cmeNotifErr) cmeNotifErr = (e && e.message) || 'error'; return false; }
+    } catch (e) { console.error(e); }
+  }
+  try { new Notification(title, { body }); return true; } catch (e) { console.error(e); return false; }
 }
 async function cmeNotifyCheck() {
-  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  if (!cmeOn()) return;
   if (!auth.currentUser) return;
   const ev = cmeEvent(); if (!ev) return;
   const key = 'cmeNotified_' + ev.date + '_' + ev.when;
@@ -2891,18 +2763,15 @@ async function cmeNotifyCheck() {
   const ok = await cmeShowNotif('Trade Log · ' + x.kicker, x.title + '.');
   if (ok) { try { localStorage.setItem(key, '1'); } catch (e) {} }
 }
-async function cmeAskNotif() {
+async function cmeToggle() {
+  if (cmeOn()) { localStorage.setItem('avisosOff', '1'); renderCuenta(true); showToast('Avisos desactivados en este dispositivo'); return; }
   if (!('Notification' in window)) { showToast('Este navegador no admite notificaciones'); return; }
   const r = await Notification.requestPermission();
-  if (r === 'granted') { showToast('Avisos activados en este dispositivo'); cmeNotifyCheck(); }
-  else showToast('No se han activado los avisos');
-  renderCuenta();
+  if (r === 'granted') { localStorage.removeItem('avisosOff'); showToast('Avisos activados en este dispositivo'); cmeNotifyCheck(); }
+  else showToast('Permite las notificaciones en los ajustes del navegador');
+  renderCuenta(true);
 }
-async function cmeTestNotif() {
-  const ok = await cmeShowNotif('Trade Log · prueba', 'Así te llegarán los avisos de festivos del CME.');
-  if (!ok) showToast('No se pudo mostrar: ' + (cmeNotifErr || 'motivo desconocido'));
-}
-window.cmeAskNotif = cmeAskNotif; window.cmeTestNotif = cmeTestNotif;
+window.cmeToggle = cmeToggle;
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { cmeNotifyCheck(); renderCMEBanner(); } });
 
 function fmtDate(dt) { return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`; }
@@ -3066,7 +2935,7 @@ function shortSession(s) {
   if (x.includes('pre-market') || x.includes('premarket')) return 'PRE';
   return s.replace(/\(.*?\)/g, '').trim().slice(0, 4).toUpperCase() || '—';
 }
-// ── Detail modal ──
+// ── Ventanas ──
 function closeOverlay(id, after) {
   const el = document.getElementById(id);
   if (!el) { if (after) after(); return; }
@@ -3085,14 +2954,26 @@ function closeOverlay(id, after) {
   const tmr = setTimeout(finish, 320);
 }
 window.closeOverlay = closeOverlay;
-function closeModal() { currentModalId = null; closeOverlay('detail-modal'); }
-document.getElementById('detail-modal').addEventListener('click', e => { if (e.target === document.getElementById('detail-modal')) closeModal(); });
 
+// Pregunta antes de algo que no se puede deshacer. Devuelve true si se acepta
+function ask(title, text, btn, imp) {
+  const g = k => document.getElementById(k), d = g('ask');
+  if (d.open) return Promise.resolve(false);
+  g('ask-t').textContent = title; g('ask-d').textContent = text; g('ask-si').textContent = btn;
+  d.classList.toggle('imp', !!imp);
+  return new Promise(ok => {
+    const end = v => { d.onclose = null; if (d.open) d.close(); ok(v); };
+    g('ask-si').onclick = () => end(true); g('ask-no').onclick = () => end(false);
+    d.onclick = e => { if (e.target === d) end(false); };
+    d.onclose = () => end(false); // Escape o atrás
+    d.showModal(); g('ask-no').focus();
+  });
+}
 async function deleteTrade(id) {
-  if (!confirm('¿Eliminar esta operación? No se puede deshacer.')) return;
-  await removeTrade(id);
-  closeModal();
-  showToast('🗑 Operación eliminada');
+  const t = trades.find(x => String(x.id) === String(id)); if (!t) return;
+  const dia = new Date(t.date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long' });
+  if (!await ask('¿Eliminar operación?', `${dia.charAt(0).toUpperCase() + dia.slice(1)} ${ctDate(t.date)}, ${fmtUsd(parseFloat(t.pnl) || 0)}`, 'Eliminar')) return;
+  if (await removeTrade(id)) showToast('Operación eliminada');
 }
 
 // ── Lightbox ──
@@ -3101,8 +2982,6 @@ function closeLightbox() { document.getElementById('lightbox').classList.remove(
 
 
 // ── Strategies ──
-
-// saveStrategiesLocal defined above
 
 function populateStratSelect() {
   const sel = document.getElementById('f-strat-select');
@@ -3127,9 +3006,11 @@ function ntRulesOf(id) {
 function loadStratChecklist() {
   const id = document.getElementById('f-strat-select').value;
   const rules = id ? ntRulesOf(id) : [];
-  const chips = out => rules.map((r, i) => (r.category === 'Exit Criteria') !== out ? '' : `<button type="button" class="nt-chip nt-ck" id="cli-${i}" role="checkbox" aria-checked="false" title="${escHtml(r.text)}" onclick="toggleCheck(${i})">${escHtml(reglaCorta(r.text))}</button>`).join('');
-  document.getElementById('nt-rules-in').innerHTML = id && !rules.length ? '<p class="nt-empty">Esta estrategia no tiene reglas. Añádelas en Cuenta → Estrategias.</p>' : chips(false);
-  document.getElementById('nt-rules-out').innerHTML = chips(true);
+  const chips = out => rules.map((r, i) => (r.category === 'Exit Criteria') !== out ? '' : `<button type="button" class="nt-ck" id="cli-${i}" role="checkbox" aria-checked="false" title="${escHtml(r.text)}" onclick="toggleCheck(${i})"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.500 4.500L19 7.500"/></svg></i>${escHtml(reglaCorta(r.text))}</button>`).join('');
+  [['in', false], ['out', true]].forEach(([k, out]) => {
+    const box = document.getElementById('nt-rules-' + k), h = chips(out);
+    box.innerHTML = h; box.hidden = box.previousElementSibling.hidden = !h;
+  });
   document.getElementById('f-checklist-score').style.display = rules.length ? 'block' : 'none';
   updateChecklistScore();
 }
@@ -3138,7 +3019,7 @@ function ntSetCheck(i, on) { const b = document.getElementById('cli-' + i); if (
 function toggleCheck(i) { ntSetCheck(i, !ntIsOn(i)); updateChecklistScore(); updateOpSummary(); }
 
 function updateChecklistScore() {
-  const cks = document.querySelectorAll('#nt-notes .nt-ck');
+  const cks = document.querySelectorAll('#nt-cks .nt-ck');
   document.getElementById('f-cl-score').textContent = Array.from(cks).filter(c => c.classList.contains('on')).length + '/' + cks.length;
   if (typeof ntRefresh === 'function') ntRefresh();
 }
@@ -3150,39 +3031,6 @@ function getChecklistState() {
   if (!strat) return null;
   return { stratId: id, stratName: strat.name, items: ntRulesOf(id).map((r, i) => ({ rule: r.text, category: r.category, checked: ntIsOn(i) })) };
 }
-
-function toggleKeyEditor(which) {
-  const id = which + '-editor-m';
-  const el = document.getElementById(id);
-  document.querySelectorAll('.mset-editor').forEach(function(o){ if (o.id !== id) o.classList.remove('open'); });
-  if (el) {
-    const willOpen = !el.classList.contains('open');
-    el.classList.toggle('open', willOpen);
-    if (willOpen) { const inp = el.querySelector('input'); if (inp) setTimeout(function(){ inp.focus(); }, 80); }
-  }
-}
-function saveApiKeyM() {
-  const val = document.getElementById('ai-api-key-m').value.trim();
-  if (!val) { showToast('Introduce una clave de API'); return; }
-  localStorage.setItem('geminiApiKey', val);
-  document.getElementById('ai-api-key-m').value = '';
-  document.getElementById('ai-editor-m').classList.remove('open');
-  refreshApiKeyStatus();
-  showToast('✅ Clave de OpenRouter guardada');
-}
-function clearApiKeyM() {
-  localStorage.removeItem('geminiApiKey');
-  document.getElementById('ai-editor-m').classList.remove('open');
-  refreshApiKeyStatus();
-  showToast('Clave eliminada');
-}
-function syncMobileKeyRow(which) {
-  const on = which === 'ai' ? !!localStorage.getItem('geminiApiKey') : !!localStorage.getItem('gnewsApiKey');
-  const pill = document.getElementById(which === 'ai' ? 'ai-key-pill-m' : 'news-key-pill-m');
-  if (pill) { pill.textContent = on ? 'Activa' : 'Sin clave'; pill.classList.toggle('ok', on); pill.classList.toggle('warn', !on); }
-}
-window.toggleKeyEditor = toggleKeyEditor;
-window.saveApiKeyM = saveApiKeyM; window.clearApiKeyM = clearApiKeyM;
 
 // Cómo se leen las reglas y las estrategias en pantalla. Lo guardado no cambia
 const REGLAS_CORTAS = [
@@ -3202,9 +3050,10 @@ function ruleText(r) { return typeof r === 'string' ? r : r.text; }
 function ruleCategory(r) { return typeof r === 'string' ? 'Entry Criteria' : (r.category || 'Entry Criteria'); }
 
 async function deleteStrat(id) {
-  if (!confirm('¿Eliminar esta estrategia?')) return;
+  const s = strategies.find(x => String(x.id) === String(id));
+  if (!await ask('¿Eliminar estrategia?', s ? stratCorta(s.name) : '', 'Eliminar')) return;
   await removeStrategyFromFirestore(id);
-  showToast('🗑 Estrategia eliminada');
+  showToast('Estrategia eliminada');
 }
 // ── Export / Import ──
 function exportData() {
@@ -3221,7 +3070,7 @@ function exportData() {
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
   a.download = 'trading-journal-' + new Date().toISOString().slice(0,10) + '.json';
-  a.click(); showToast('📥 Backup exportado (' + trades.length + ' ops · ' + payouts.length + ' payouts)');
+  a.click(); showToast('Backup exportado (' + trades.length + ' ops · ' + payouts.length + ' payouts)');
 }
 
 async function importData(e) {
@@ -3231,33 +3080,31 @@ async function importData(e) {
     try {
       const data = JSON.parse(ev.target.result);
       let tradesArr = [];
-      let payoutsArr = [];
+      let payoutsArr = [], stratsArr = [];
       let goal = null;
       if (data.trades && Array.isArray(data.trades)) {
         tradesArr = data.trades;
-        if (data.strategies) { strategies = data.strategies; saveStrategiesLocal(); }
+        if (Array.isArray(data.strategies)) stratsArr = data.strategies.filter(x => x && x.id);
         if (Array.isArray(data.payouts)) payoutsArr = data.payouts;
         if (typeof data.payoutGoal === 'number') goal = data.payoutGoal;
       } else if (Array.isArray(data)) {
         tradesArr = data;
       } else throw new Error();
       const nuevas = tradesArr.filter(t => !trades.some(x => String(x.id) === String(t.id))).length;
-      const repes  = tradesArr.length - nuevas;
-      let msg = 'Vas a importar:\n\n'
-              + '· ' + tradesArr.length + ' operaciones (' + nuevas + ' nuevas, ' + repes + ' se sobrescriben)\n';
-      if (payoutsArr.length) msg += '· ' + payoutsArr.length + ' payouts\n';
-      if (goal !== null) msg += '· objetivo mensual: $' + goal + '\n';
-      msg += '\n¿Continuar?';
-      if (!confirm(msg)) { showToast('Importación cancelada'); return; }
-      showToast('⏳ Importando ' + tradesArr.length + ' operaciones...');
+      const partes = [`${tradesArr.length} operaciones (${nuevas} nuevas)`];
+      if (payoutsArr.length) partes.push(`${payoutsArr.length} payouts`);
+      if (stratsArr.length) partes.push(`${stratsArr.length} estrategias`);
+      if (!await ask('¿Importar copia?', partes.join(', ') + '. Lo que ya exista se sobrescribe.', 'Importar', true)) return;
+      showToast('Importando ' + tradesArr.length + ' operaciones...');
       for (const t of tradesArr) { await saveTrade(t); }
+      for (const x of stratsArr) { await saveStrategyToFirestore(x); }
       for (const p of payoutsArr) {
         const pid = p.id || String(Date.now()) + Math.floor(Math.random()*1000);
         await setDoc(doc(db, 'payouts', pid), { date: p.date, amount: p.amount, notes: p.notes || '' });
       }
       if (goal !== null) { await setDoc(doc(db, 'config', 'payoutGoal'), { amount: goal }); }
-      showToast('📤 Importado: ' + tradesArr.length + ' ops' + (payoutsArr.length ? ' · ' + payoutsArr.length + ' payouts' : ''));
-    } catch(err) { console.error(err); showToast('❌ Archivo inválido'); }
+      showToast('Importado: ' + tradesArr.length + ' ops' + (payoutsArr.length ? ' · ' + payoutsArr.length + ' payouts' : ''));
+    } catch(err) { console.error(err); showToast('Archivo inválido'); }
   };
   reader.readAsText(file);
   e.target.value = '';
@@ -3284,11 +3131,11 @@ setLoading(true);
 async function migrateLocalStrategies() {
   const local = JSON.parse(localStorage.getItem('tl_strategies') || '[]');
   if (!local.length) { showToast('No hay estrategias locales para migrar'); return; }
-  showToast('⏳ Migrando ' + local.length + ' estrategias...');
+  showToast('Migrando ' + local.length + ' estrategias...');
   for (const s of local) { await saveStrategyToFirestore(s); }
   localStorage.removeItem('tl_strategies');
   document.getElementById('migrate-btn').style.display = 'none';
-  showToast('✅ ' + local.length + ' estrategias migradas');
+  showToast(local.length + ' estrategias migradas');
 }
 
 // Check if there are local strategies to migrate
@@ -3310,7 +3157,6 @@ function editTrade(id) {
   const t = trades.find(x => x.id === id);
   if (!t) return;
   editingTradeId = id;
-  closeModal();
 
   // Navigate to new trade form
   goTo('new', null);
@@ -3358,10 +3204,6 @@ function editTrade(id) {
     // Update RR
     calcRR();
   }, 150);
-}
-
-function editTradeFromModal() {
-  if (currentModalId) editTrade(currentModalId);
 }
 
 function cancelEdit() {
@@ -3441,29 +3283,30 @@ async function savePayout() {
   const amount = parseFloat(document.getElementById('pm-amount').value);
   const notes = document.getElementById('pm-notes').value.trim();
   if (!date || isNaN(amount) || amount <= 0) {
-    showToast('⚠️ Introduce fecha e importe válidos');
+    showToast('Introduce fecha e importe válidos');
     return;
   }
   const id = editingId || String(Date.now());
   try {
     await setDoc(doc(db, 'payouts', id), { date, amount, notes });
     closePayoutModal();
-    showToast(editingId ? '✓ Payout actualizado' : '✓ Payout guardado');
+    showToast(editingId ? 'Payout actualizado' : 'Payout guardado');
   } catch(e) {
     console.error(e);
-    showToast('❌ Error al guardar payout');
+    showToast('Error al guardar payout');
   }
 }
 
 async function deletePayout(id) {
-  if (!confirm('¿Eliminar este payout?')) return;
+  const p = payouts.find(x => String(x.id) === String(id));
+  if (!await ask('¿Eliminar payout?', p ? `${ctDate(p.date)}, ${ctMoney(p.amount)}` : '', 'Eliminar')) return;
   try {
     await deleteDoc(doc(db, 'payouts', id));
     closePayoutModal();
     showToast('Payout eliminado');
   } catch(e) {
     console.error(e);
-    showToast('❌ Error al eliminar payout');
+    showToast('Error al eliminar payout');
   }
 }
 function deletePayoutFromModal() {
@@ -3482,42 +3325,20 @@ window.handleImages = handleImages;
 window.removeImg = removeImg;
 window.loadStratChecklist = loadStratChecklist;
 window.toggleCheck = toggleCheck;
-async function toggleReviewedDetail(id) {
-  const t = trades.find(x => x.id === id);
-  if (!t) return;
-  t.reviewed = !t.reviewed;
-  try { await updateDoc(doc(db, 'trades', String(id)), { reviewed: t.reviewed }); } catch (e) { console.error(e); }
-  renderTrades();
-  viewTrade(id);
-}
-window.toggleReviewedDetail = toggleReviewedDetail;
 window.deleteTrade = deleteTrade;
-window.closeModal = closeModal;
 window.openLightbox = openLightbox;
 window.closeLightbox = closeLightbox;
 window.exportData = exportData;
-function openResetConfirm() { document.getElementById('reset-confirm-modal').style.display = 'flex'; }
-function showSettingsPanel(name, btn) {
-  document.querySelectorAll('.settings-nav-item').forEach(x => x.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
-  const panel = document.getElementById('sp-' + name);
-  if (panel) panel.classList.add('active');
-}
-window.showSettingsPanel = showSettingsPanel;
-function closeResetConfirm() { document.getElementById('reset-confirm-modal').style.display = 'none'; }
-window.openResetConfirm = openResetConfirm;
-window.closeResetConfirm = closeResetConfirm;
 async function resetAllData() {
-  closeResetConfirm();
+  if (!await ask('¿Borrar todo?', `${trades.length} operaciones, ${payouts.length} payouts y ${strategies.length} estrategias. No se puede deshacer.`, 'Borrar todo')) return;
   try {
     for (const t of [...trades]) await deleteDoc(doc(db, 'trades', String(t.id)));
     for (const p of [...payouts]) await deleteDoc(doc(db, 'payouts', String(p.id)));
     for (const s of [...strategies]) await deleteDoc(doc(db, 'strategies', String(s.id)));
-    showToast('✓ Todos los datos han sido borrados');
+    showToast('Todos los datos han sido borrados');
   } catch (e) {
     console.error(e);
-    showToast('❌ Error al borrar los datos');
+    showToast('Error al borrar los datos');
   }
 }
 window.resetAllData = resetAllData;
@@ -3535,11 +3356,7 @@ window.setRating = setRating;
 window.addMistakeTag = addMistakeTag;
 window.removeMistakeTag = removeMistakeTag;
 window.toggleReviewed = toggleReviewed;
-window.saveApiKey = saveApiKey;
-window.clearApiKey = clearApiKey;
-window.requestAIFeedback = requestAIFeedback;
 window.editTrade = editTrade;
-window.editTradeFromModal = editTradeFromModal;
 window.cancelEdit = cancelEdit;
 window.populateStratSelect = populateStratSelect;
 window.openPayoutModal = openPayoutModal;
@@ -3611,7 +3428,6 @@ if ("serviceWorker" in navigator) {
 const MISTAKE_OPTIONS = ['FOMO', 'Salí demasiado pronto', 'No respeté el SL', 'Overtrade', 'Revenge trading',
   'Setup no válido', 'Mala gestión del riesgo', 'Entré demasiado tarde', 'No esperé confirmación'];
 const C_WIN = 'var(--t-win)', C_LOSS = 'var(--t-loss)', C_FLAT = 'var(--t-flat)';
-const C_LONG = 'var(--t-win2)', C_SHORT = 'var(--t-loss2)';
 
 let weeklyFocus = null;            // { mistake, setAt } en config/weeklyFocus
 const RV = { sel: null, draftFor: null, draft: null, focusPick: false };
@@ -3662,7 +3478,7 @@ async function setWeeklyFocus(mistake) {
   weeklyFocus = data.mistake ? data : null;
   renderActivePage();
   try { await setDoc(doc(db, 'config', 'weeklyFocus'), data); showToast(mistake ? 'Foco de la semana actualizado' : 'Foco quitado'); }
-  catch (e) { console.error(e); showToast('❌ No se pudo guardar el foco'); }
+  catch (e) { console.error(e); showToast('No se pudo guardar el foco'); }
 }
 window.setWeeklyFocus = setWeeklyFocus;
 // Selector de foco (en Revisar)
@@ -3818,7 +3634,7 @@ async function rvSave() {
   if (document.body.getAttribute('data-page') === 'revisar') rvTop();
   showToast('Operación revisada');
   try { await updateDoc(doc(db, 'trades', String(t.id)), upd); }
-  catch (e) { console.error(e); showToast('❌ Error al guardar la revisión'); }
+  catch (e) { console.error(e); showToast('Error al guardar la revisión'); }
 }
 window.rvSelect = rvSelect; window.rvToggleCheck = rvToggleCheck; window.rvToggleMistake = rvToggleMistake;
 window.rvFold = rvFold; window.rvRate = rvRate; window.rvLesson = rvLesson; window.rvSkip = rvSkip; window.rvSave = rvSave;
@@ -3873,7 +3689,7 @@ function djSave() { RV.sel = DJ.sel; rvSave(); }
 async function djUnreview() {
   const t = trades.find(x => x.id === DJ.sel); if (!t) return;
   t.reviewed = false; renderActivePage();
-  try { await updateDoc(doc(db, 'trades', String(t.id)), { reviewed: false }); } catch (e) { console.error(e); showToast('❌ Error al guardar'); }
+  try { await updateDoc(doc(db, 'trades', String(t.id)), { reviewed: false }); } catch (e) { console.error(e); showToast('Error al guardar'); }
 }
 window.djToggleCal = djToggleCal; window.djLast = djLast; window.djSelect = djSelect; window.djDay = djDay; window.djImg = djImg; window.djZoom = djZoom;
 window.djBack = djBack; window.djSave = djSave; window.djUnreview = djUnreview;
@@ -4260,7 +4076,6 @@ function ptTrendLeave() { document.querySelectorAll('.pt-chart.on').forEach(c =>
 window.ptTrendHover = ptTrendHover; window.ptTrendLeave = ptTrendLeave;
 
 // ═══ MÓVIL (prototipo) ═══
-const CAT_ES = { 'Market Context': 'Contexto', 'Entry Criteria': 'Entrada', 'Exit Criteria': 'Salida' };
 const ICO_BACK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>';
 // Calendario de P&L del Diario
 function renderDiarioMobileCal() {
@@ -4385,86 +4200,78 @@ function stHtml() {
     <div class="st-bar" id="st-bar"${isNew || stDirty() ? '' : ' hidden'}><span>${isNew ? 'Estrategia nueva' : 'Cambios sin guardar'}</span><button type="button" class="rv-ghost" onclick="stDiscard()">Descartar</button><button type="button" class="rv-primary" onclick="stSave()">Guardar</button></div>`;
 }
 
+// ── Ajustes: todo en una lista ──
+const AJ = {
+  tema: '<path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/><circle cx="12" cy="12" r="8"/>',
+  ia: '<path d="M11 3l1.7 4.8L17.5 9.5 12.7 11.2 11 16l-1.700-4.800L4.500 9.500l4.800-1.700z"/><path d="M18 15v5M15.500 17.500h5"/>',
+  avisos: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15z"/><path d="M10 21h4"/>',
+  datos: '<path d="M12 4v11M8 11l4 4 4-4M5 19h14"/>',
+  sesion: '<circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c1.200-3.400 3.900-5 7-5s5.800 1.600 7 5"/>'
+};
+function ajHtml() {
+  const ico = (p, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const row = (k, name, note, ctl, cls) => `<div class="aj-r${cls ? ' ' + cls : ''}"><span class="aj-ic ${k}">${ico(AJ[k], 21)}</span><h2>${name}</h2><div class="aj-n">${note}</div><div class="aj-c">${ctl}</div></div>`;
+  const tm = (v, l) => `<button type="button" role="radio" aria-checked="${temaActual() === v}" onclick="setTema('${v}')">${l}</button>`;
+  const key = localStorage.getItem('geminiApiKey'), email = (auth && auth.currentUser && auth.currentUser.email) || '';
+  const hoy = fmtDate(new Date()), nk = Object.keys(CME_HOLIDAYS).sort().find(k => k >= hoy), nh = nk && CME_HOLIDAYS[nk], hora = nh && cmeCloseEs(nk, nh);
+  const fest = !nh ? '' : `${ctDate(nk)}, ${nh.type === 'closed' ? 'cerrado' : hora ? 'cierra a las ' + hora : 'cierre temprano'}`;
+  return `<h1 class="ct-h">Ajustes</h1>
+    <div class="aj">
+      ${row('tema', 'Apariencia', '', `<div class="aj-seg" role="radiogroup" aria-label="Apariencia">${tm('claro', 'Claro')}${tm('oscuro', 'Oscuro')}</div>`)}
+      ${key ? row('ia', 'Asistente IA', `Clave ···${escHtml(key.slice(-4))}`, '<button type="button" class="aj-b" onclick="ctClearKey()">Quitar clave</button>')
+        : row('ia', 'Asistente IA', `<a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">Conseguir clave ${ico('<path d="M14 5h5v5M19 5l-8 8M17 14v5H5V7h5"/>', 16)}</a>`, `<input type="password" id="ai-api-key" placeholder="sk-or-…" aria-label="Clave de OpenRouter" autocomplete="off" onkeydown="if(event.key==='Enter')ctSaveKey()"><button type="button" class="aj-b p" onclick="ctSaveKey()">Guardar</button>`, 'w')}
+      ${row('avisos', 'Festivos', fest, `<button type="button" class="aj-sw" role="switch" aria-checked="${cmeOn()}" aria-label="Avisos de festivos" onclick="cmeToggle()"></button>`)}
+      ${row('datos', 'Copia<span class="aj-pc"> de seguridad</span>', '', '<button type="button" class="aj-b" onclick="exportData()">Exportar</button><button type="button" class="aj-b" onclick="document.getElementById(\'import-file\').click()">Importar</button>')}
+      ${row('sesion', 'Sesión', `<span id="settings-user-email">${escHtml(email)}</span>`, '<button type="button" class="aj-b" onclick="doLogout()">Cerrar sesión</button>')}
+    </div>
+    <button type="button" class="aj-del" onclick="resetAllData()">${ico('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', 19)}Borrar todo</button>`;
+}
+
+// ── Payouts: el año por meses ──
+let pyYear = null;
+function pyGo(n) { pyYear += n; renderCuenta(true); }
+window.pyGo = pyGo;
+function pyHtml() {
+  const amt = p => parseFloat(p.amount) || 0, sum = l => l.reduce((a, p) => a + amt(p), 0), yr = p => +String(p.date || '').slice(0, 4);
+  const now = new Date(), years = payouts.map(yr).filter(Boolean).concat(now.getFullYear()), min = Math.min(...years), max = Math.max(...years);
+  if (pyYear === null || pyYear < min || pyYear > max) pyYear = now.getFullYear();
+  const list = payouts.filter(p => yr(p) === pyYear).sort((a, b) => String(b.date).localeCompare(String(a.date))), all = sum(payouts), tot = sum(list);
+  const nav = (n, l, d, off) => `<button type="button" aria-label="${l}" onclick="pyGo(${n})"${off ? ' disabled' : ''}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg></button>`;
+  const meses = MES_ES.map((m, i) => {
+    const v = sum(list.filter(p => +String(p.date).slice(5, 7) === i + 1)), hoy = pyYear === now.getFullYear() && i === now.getMonth();
+    return `<div class="py-m${v ? ' on' : ''}${hoy ? ' hoy' : ''}"><span>${m.charAt(0).toUpperCase() + m.slice(1)}</span>${v ? `<b><i>+</i>${ctMoney(v)}</b>` : ''}</div>`;
+  }).join('');
+  return `<div class="py-h"><h1 class="ct-h">Payouts</h1><button type="button" class="aj-b p" aria-label="Nuevo payout" onclick="openPayoutModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Payout</button></div>
+    <div class="py-c"><div class="py-t"><div><b class="${tot ? '' : 'z'}">${ctMoney(tot)}</b>${all !== tot ? `<span>${ctMoney(all)} en total</span>` : ''}</div><div class="py-y">${nav(-1, 'Año anterior', 'M15 6l-6 6 6 6', pyYear <= min)}<strong>${pyYear}</strong>${nav(1, 'Año siguiente', 'M9 6l6 6-6 6', pyYear >= max)}</div></div><div class="py-g">${meses}</div></div>
+    ${list.length ? `<div class="py-l">${list.map(p => `<button type="button" onclick="openEditPayoutModal('${escHtml(String(p.id))}')"><span><b>${ctDate(p.date)}</b>${p.notes ? `<small>${escHtml(p.notes)}</small>` : ''}</span><em>+${ctMoney(p.amount)}</em></button>`).join('')}</div>` : ''}`;
+}
+
 // Sin force (llega algo de la nube), no repinta el panel mientras escribes en él
 function renderCuenta(force) {
   const menu = document.getElementById('ct-menu'), pane = document.getElementById('ct-pane');
   if (!menu || !pane) return;
   const page = document.getElementById('page-cuenta');
   if (page) page.classList.toggle('ct-open', ctOpen);
-  const total = payouts.reduce((a, p) => a + (parseFloat(p.amount) || 0), 0);
-  const sortedP = payouts.slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
-  const last = sortedP[0];
-  const key = localStorage.getItem('geminiApiKey');
-  const email = (auth && auth.currentUser && auth.currentUser.email) || '';
-  menu.innerHTML = [['estrategias', 'Estrategias'], ['payouts', 'Payouts'], ['tema', 'Apariencia'], ['ia', 'Asistente IA'], ['avisos', 'Avisos de festivos'], ['datos', 'Copia de seguridad'], ['sesion', 'Sesión']]
+  menu.innerHTML = [['estrategias', 'Estrategias'], ['payouts', 'Payouts'], ['ajustes', 'Ajustes']]
     .map(([id, title]) => `<button type="button" class="ct-mi${ctSel === id ? ' on' : ''}" aria-current="${ctSel === id}" onclick="ctPick('${id}')">${title}${CT_CHEV}</button>`).join('');
-  pane.classList.toggle('st', ctSel === 'estrategias');
 
   const act = document.activeElement;
   if (!force && ((act && pane.contains(act) && /^(INPUT|TEXTAREA)$/.test(act.tagName)) || Array.from(pane.querySelectorAll('.st-add')).some(i => i.value.trim()))) return;
   let html = '';
   if (ctSel === 'payouts') {
-    const now = new Date();
-    const ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
-    const month = payouts.filter(p => String(p.date || '').startsWith(ym)).reduce((a, p) => a + (parseFloat(p.amount) || 0), 0);
-    const avg = payouts.length ? total / payouts.length : 0;
-    html = `<div class="ct-ph"><div><div class="ct-k">Total retirado</div><div class="ct-tot">${ctMoney(total)}</div></div>
-        <button type="button" class="ct-add" aria-label="Nuevo payout" onclick="openPayoutModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button></div>
-      <div class="ct-stats"><div><div class="ct-k">Este mes</div><div class="ct-sv">${ctMoney(month)}</div></div><div><div class="ct-k">Media</div><div class="ct-sv">${ctMoney(avg)}</div></div><div><div class="ct-k">Último</div><div class="ct-sv">${last ? ctMoney(last.amount) : '—'}</div></div></div>
-      <div class="ct-plist">${sortedP.length ? sortedP.map(p => `<button type="button" class="ct-pr" onclick="openEditPayoutModal('${escHtml(String(p.id))}')"><span><span class="ct-pd">${ctDate(p.date, true)}</span>${p.notes ? `<span class="ct-pn">${escHtml(p.notes)}</span>` : ''}</span><span class="ct-pa">+${ctMoney(p.amount)}</span></button>`).join('')
-        : '<div class="ct-empty">Aún no has registrado ningún payout. Pulsa + para añadir el primero.</div>'}</div>`;
+    html = pyHtml();
   } else if (ctSel === 'estrategias') {
     if (!dbReady) { pane.innerHTML = ''; return; }
     html = stHtml();
-  } else if (ctSel === 'tema') {
-    const opt = (v, l, c) => `<button type="button" class="tm-o${temaActual() === v ? ' on' : ''}" role="radio" aria-checked="${temaActual() === v}" onclick="setTema('${v}')"><span class="tm-p ${c}" aria-hidden="true"><i></i><i></i><i></i></span><span>${l}${temaActual() === v ? DJ_OK : ''}</span></button>`;
-    html = `<div class="ct-ph"><div><div class="ct-k">Apariencia</div><div class="ct-sub">Elige cómo se ve la app en este dispositivo.</div></div></div>
-      <div class="ct-body"><div class="tm-opts" role="radiogroup" aria-label="Apariencia">${opt('claro', 'Claro', 'c')}${opt('oscuro', 'Oscuro', 'o')}</div></div>`;
-  } else if (ctSel === 'ia') {
-    html = `<div class="ct-ph"><div><div class="ct-k">Asistente IA</div><div class="ct-sub">Da feedback de cada operación desde su ventana de detalle.</div></div></div>
-      <div class="ct-body">
-        <div class="ct-status">${key ? `Clave guardada, termina en <span class="ct-num">${escHtml(key.slice(-4))}</span>` : 'Sin clave. Es gratis en openrouter.ai → Settings → Keys.'}</div>
-        <label class="ct-lbl" for="ai-api-key">Clave de API de OpenRouter</label>
-        <input type="password" id="ai-api-key" class="rv-input" placeholder="sk-or-..." autocomplete="off">
-        <div class="ct-actions"><button type="button" class="rv-primary" onclick="ctSaveKey()">Guardar</button>${key ? '<button type="button" class="rv-ghost" onclick="ctClearKey()">Borrar clave</button>' : ''}</div>
-        <p class="ct-note">Se guarda solo en este navegador.</p>
-      </div>`;
-  } else if (ctSel === 'datos') {
-    html = `<div class="ct-ph"><div><div class="ct-k">Copia de seguridad</div><div class="ct-sub">Operaciones, payouts y estrategias en un archivo JSON.</div></div></div>
-      <div class="ct-body">
-        <div class="ct-actions"><button type="button" class="rv-ghost" onclick="exportData()">Exportar</button><button type="button" class="rv-ghost" onclick="document.getElementById('import-file').click()">Importar</button></div>
-        <div class="ct-danger"><div><b>Borrar todo</b><span>Elimina para siempre todas tus operaciones, payouts y estrategias.</span></div><button type="button" class="ct-del" onclick="openResetConfirm()">Borrar todo</button></div>
-      </div>`;
-  } else if (ctSel === 'avisos') {
-    const sup = 'Notification' in window, perm = sup ? Notification.permission : 'unsupported';
-    const status = perm === 'granted' ? 'Notificaciones activadas en este dispositivo.'
-      : perm === 'denied' ? 'Bloqueadas. Actívalas en los ajustes del navegador para esta web.'
-      : perm === 'default' ? 'Notificaciones desactivadas en este dispositivo. El aviso dentro de la app sí funciona.'
-      : 'Este navegador no admite notificaciones.';
-    const todayS = fmtDate(new Date());
-    const nk = Object.keys(CME_HOLIDAYS).sort().find(k => k >= todayS);
-    let next = '';
-    if (nk) {
-      const nh = CME_HOLIDAYS[nk];
-      let dl = new Date(nk + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
-      next = `<div class="ct-danger" style="margin-top:18px"><div><b style="color:var(--t-text)">Próximo: ${escHtml(nh.name)}</b><span>${escHtml(dl)} · ${escHtml(cmeNoteEs(nk, nh))}</span></div></div>`;
-    }
-    html = `<div class="ct-ph"><div><div class="ct-k">Avisos de festivos</div><div class="ct-sub">Te avisa el día antes y el mismo día cuando el CME cierra antes o no abre, con la hora de España.</div></div></div>
-      <div class="ct-body"><div class="ct-status">${status}</div>
-        <div class="ct-actions">${perm === 'default' ? '<button type="button" class="rv-primary" onclick="cmeAskNotif()">Activar notificaciones</button>' : ''}${perm === 'granted' ? '<button type="button" class="rv-ghost" onclick="cmeTestNotif()">Probar</button>' : ''}</div>
-        <p class="ct-note">La notificación llega al abrir la app o al volver a ella. Actívala en cada dispositivo.</p>${next}</div>`;
-  } else if (ctSel === 'sesion') {
-    html = `<div class="ct-ph"><div><div class="ct-k">Sesión</div><div class="ct-sub" id="settings-user-email">${escHtml(email || '—')}</div></div></div>
-      <div class="ct-body"><div class="ct-actions"><button type="button" class="rv-ghost" onclick="doLogout()">Cerrar sesión</button></div></div>`;
-  }
+  } else html = ajHtml();
   pane.innerHTML = html;
 }
 function ctSaveKey() {
-  const el = document.getElementById('ai-api-key'); const val = el ? el.value.trim() : '';
+  const val = document.getElementById('ai-api-key').value.trim();
   if (!val) { showToast('Introduce una clave de API'); return; }
-  localStorage.setItem('geminiApiKey', val); renderCuenta(); showToast('Clave de OpenRouter guardada');
+  localStorage.setItem('geminiApiKey', val); renderCuenta(true); showToast('Clave guardada en este navegador');
 }
-function ctClearKey() { localStorage.removeItem('geminiApiKey'); renderCuenta(); showToast('Clave eliminada'); }
+function ctClearKey() { localStorage.removeItem('geminiApiKey'); renderCuenta(true); showToast('Clave eliminada'); }
 window.ctSaveKey = ctSaveKey; window.ctClearKey = ctClearKey;
 
 // ═══ Limpieza única: borra la colección antigua de cuentas (prop firm) ═══
@@ -4482,114 +4289,15 @@ function purgeAccountsOnce() {
 
 // ═══ Ventana del día (rediseño) ═══
 function openDayModal(dateStr) {
-  const dayTrades = trades.filter(t => t.date === dateStr).sort(byNewest);
-  const hol = (typeof CME_HOLIDAYS !== 'undefined') ? CME_HOLIDAYS[dateStr] : null;
-  const d = new Date(dateStr + 'T12:00:00');
-  let label = d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  label = label.charAt(0).toUpperCase() + label.slice(1);
-  document.getElementById('dmx-date').textContent = label;
-  const pEl = document.getElementById('dmx-pnl');
-  if (dayTrades.length) {
-    const tot = dayTrades.reduce((a, t) => a + (t.pnl || 0), 0);
-    const rt = Math.round(tot);
-    pEl.className = 'dmx-p';
-    pEl.style.color = rt > 0 ? C_WIN : rt < 0 ? C_LOSS : C_FLAT;
-    pEl.textContent = fmtUsd(tot);
-  } else {
-    pEl.className = 'dmx-p dmx-none';
-    pEl.style.color = '';
-    pEl.textContent = 'Sin operaciones';
-  }
-  const hEl = document.getElementById('dmx-hol');
-  hEl.innerHTML = hol
-    ? `<div class="dmx-hol ${hol.type === 'closed' ? 'c' : 'e'}"><i></i><span><b>${hol.type === 'closed' ? 'Mercado cerrado' : 'Cierre temprano'}</b> · ${escHtml(hol.name)}${hol.type === 'closed' ? '' : ' · ' + escHtml(cmeNoteEs(dateStr, hol).replace(/^Cierra/, 'cierra'))}</span></div>`
-    : '';
-  document.getElementById('dmx-list').innerHTML = dayTrades.map(t => {
-    const strat = (t.checklist && t.checklist.stratName) || t.setup || '';
-    return `<button type="button" class="dmx-r" onclick="closeDayModal();viewTrade(${t.id})">
-      <span class="dr-dot ${t.reviewed ? 'rev' : 'pend'}" title="${t.reviewed ? 'Revisada' : 'Sin revisar'}"></span>
-      <span class="dr-pair">${escHtml(t.pair || '—')}</span><span class="dr-dir">${isLongT(t) ? 'Long' : 'Short'}</span>
-      <span class="dmx-st">${escHtml(strat)}</span>
-      <span class="dmx-usd" style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</span>
-      <svg class="dmx-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>
-    </button>`;
-  }).join('');
-  document.getElementById('dmx-list').style.display = dayTrades.length ? '' : 'none';
+  const hol = CME_HOLIDAYS[dateStr]; if (!hol) return;
+  const label = new Date(dateStr + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
+  document.getElementById('dmx-date').textContent = label.charAt(0).toUpperCase() + label.slice(1);
+  document.getElementById('dmx-name').textContent = hol.name;
+  document.getElementById('dmx-hol').innerHTML = `<div class="dmx-hol ${hol.type === 'closed' ? 'c' : 'e'}"><i></i><b>${escHtml(cmeNoteEs(dateStr, hol))}</b></div>`;
   const m = document.getElementById('day-modal');
   m.classList.remove('closing'); m.classList.add('open');
 }
 window.openDayModal = openDayModal;
-
-// ── Ventana de detalle de una operación (rediseñada) ──
-const ICO_STAR = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1 C13.2 5.8 14.8 8.8 18.2 10.5 C21 11.8 23 12 23 12 C23 12 21 12.2 18.2 13.5 C14.8 15.2 13.2 18.2 12 23 C10.8 18.2 9.2 15.2 5.8 13.5 C3 12.2 1 12 1 12 C1 12 3 11.8 5.8 10.5 C9.2 8.8 10.8 5.8 12 1Z"/></svg>';
-function viewTrade(id) {
-  const t = trades.find(x => x.id === id);
-  if (!t) return;
-  currentModalId = id;
-  const g = k => document.getElementById(k);
-  const long = isLongT(t);
-  g('dtx-pair').textContent = t.pair || '—';
-  const dir = g('dtx-dir'); dir.textContent = long ? 'Long' : 'Short'; dir.style.color = long ? C_LONG : C_SHORT;
-  const rv = g('dtx-rv');
-  rv.className = 'dtx-rv' + (t.reviewed ? ' ok' : '');
-  rv.innerHTML = t.reviewed ? '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>Revisada' : '<i></i>Sin revisar';
-  rv.title = t.reviewed ? 'Marcar como sin revisar' : 'Marcar como revisada';
-  rv.onclick = () => toggleReviewedDetail(t.id);
-  const usd = g('dtx-usd'); usd.textContent = fmtUsd(t.pnl || 0); usd.style.color = resColor(t);
-  const n = Number(t.size);
-  g('dtx-meta').textContent = [t.date ? formatShortDate(t.date) + ' ' + String(t.date).slice(0, 4) : '', sessionName(t.session), t.size ? t.size + (n === 1 ? ' contrato' : ' contratos') : ''].filter(Boolean).join(' · ');
-
-  // Niveles
-  const en = num(t.entry), sl = num(t.sl), slF = num(t.slFinal), tp = num(t.tp), ex = num(t.exit);
-  const risk = en !== null && sl !== null ? Math.abs(en - sl) : 0;
-  const moved = sl !== null && slF !== null && slF !== sl;
-  const f = v => v === null ? '—' : escHtml(String(v));
-  const lv = (k, v) => `<div class="dtx-lv"><div class="dtx-k">${k}</div><div class="dtx-v">${v}</div></div>`;
-  let html = '';
-  if (en !== null || sl !== null || tp !== null || ex !== null) {
-    html += `<div class="dtx-lvs">${lv('Entrada', f(en))}${lv('Stop', moved ? `${f(sl)}<span class="dtx-arr">→</span>${f(slF)}` : f(sl))}${lv('Objetivo', tp === null ? '—' : f(tp))}${lv('Salida', f(ex))}</div>`;
-    if (moved && risk) {
-      const fav = long ? slF > sl : slF < sl;
-      const pct = Math.round(Math.abs(slF - sl) / risk * 100);
-      html += `<div class="dtx-mv${fav ? '' : ' bad'}">${fav ? `Stop movido a favor · riesgo −${Math.min(pct, 100)}%${pct >= 100 ? ' (sin riesgo)' : ''}` : `Stop alejado · riesgo +${pct}%`}</div>`;
-    }
-  }
-  // Checklist
-  const items = (t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : [];
-  if (items.length) {
-    const done = items.filter(i => i.checked).length;
-    const row = i => `<div class="dtx-ck${i.checked ? '' : ' no'}"><span class="dtx-ic">${i.checked ? '✓' : '✕'}</span><span>${escHtml(i.rule || i.text || '')}</span></div>`;
-    const cats = ['Market Context', 'Entry Criteria', 'Exit Criteria'];
-    const body = items.some(i => i.category)
-      ? cats.map(c => { const its = items.filter(i => (i.category || 'Entry Criteria') === c); return its.length ? `<div class="dtx-cat">${CAT_ES[c]}</div>${its.map(row).join('')}` : ''; }).join('')
-      : items.map(row).join('');
-    const strat = t.checklist.stratName || t.setup || '';
-    html += `<section class="dtx-sec"><div class="dtx-sh">Checklist<span>${done} de ${items.length}</span></div>${strat ? `<div class="dtx-strat">${escHtml(strat)}</div>` : ''}${body}</section>`;
-  }
-  // Revisión (solo si está revisada y hay algo)
-  const mistakes = Array.isArray(t.mistakes) ? t.mistakes : [];
-  const lesson = String(t.lesson || '').trim();
-  if (t.reviewed && (t.rating || mistakes.length || lesson)) {
-    html += `<section class="dtx-sec"><div class="dtx-sh">Revisión</div><div class="dtx-ev">
-      ${t.rating ? `<span class="dtx-evk">Ejecución</span><span class="dtx-evv"><span class="dtx-dots">${[1, 2, 3, 4, 5].map(k => `<i${k <= t.rating ? ' class="on"' : ''}></i>`).join('')}</span><span class="dtx-num">${t.rating}/5</span></span>` : ''}
-      ${mistakes.length ? `<span class="dtx-evk">Errores</span><span class="dtx-evv dtx-chips">${mistakes.map(m => `<span class="dtx-chip">${escHtml(m)}</span>`).join('')}</span>` : ''}
-      ${lesson ? `<span class="dtx-evk">Lección</span><span class="dtx-evv">${escHtml(lesson)}</span>` : ''}
-    </div></section>`;
-  }
-  // Notas e imágenes
-  const notes = String(t.notes || '').trim();
-  const imgs = Array.isArray(t.images) ? t.images.filter(Boolean) : [];
-  window._dtxImgs = imgs;
-  if (notes || imgs.length) {
-    html += `<section class="dtx-sec">${notes ? `<div class="dtx-sh">Notas</div><div class="dtx-notes">${notesHtml(t)}</div>` : '<div class="dtx-sh">Capturas</div>'}${imgs.length ? `<div class="dtx-imgs">${imgs.map((src, i) => `<button type="button" class="dtx-img" onclick="openLightbox(window._dtxImgs[${i}])" aria-label="Ampliar imagen ${i + 1}"><img src="${escHtml(src)}" alt=""></button>`).join('')}</div>` : ''}</section>`;
-  }
-  g('dtx-in').innerHTML = html;
-  g('m-delete-btn').onclick = () => deleteTrade(id);
-  g('m-ai-result').dataset.ai = id; aiPaint(id);
-  const body = document.querySelector('#detail-modal .dtx-body'); if (body) body.scrollTop = 0;
-  const m = g('detail-modal'); m.classList.remove('closing'); m.classList.add('open');
-}
-window.viewTrade = viewTrade;
 
 // ── Nueva operación (rediseño) ──
 const NT_SES = [['Sesión Asiática (01:00-09:00)', 'Asiática'], ['London Open (10:00)', 'Londres'], ['NY Open (15:00)', 'NY Open'], ['Sesión Americana (15:00-22:00)', 'Americana']];
@@ -4602,19 +4310,20 @@ function ntRefresh() {
   const g = k => document.getElementById(k);
   if (!g('nt-u')) return;
   const n = k => { const v = parseFloat((g(k) || {}).value); return isNaN(v) ? null : v; };
+  // Solo se repinta si cambia: al salir de un campo, repintar el botón que se está pulsando se comía el clic
+  const put = (k, h) => { const el = g(k); if (el._h !== h) { el._h = h; el.innerHTML = h; } };
   const dir = (g('f-dir').value || 'LONG').toUpperCase();
   document.querySelectorAll('#page-new .nt-seg button').forEach(b => { const on = b.dataset.dir === dir; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   // Sesión
   const ses = g('f-session').value;
   const sesIdx = NT_SES.findIndex(x => x[0] === ses);
   const other = ses && sesIdx < 0;
-  g('nt-ses-chips').innerHTML = NT_SES.map(([v, l], i) => `<button type="button" class="nt-chip${i === sesIdx ? ' on' : ''}" aria-pressed="${i === sesIdx}" onclick="ntSetSes(${i})">${l}</button>`).join('')
-    + `<button type="button" class="nt-chip${other ? ' on' : ''}" aria-expanded="${ntSesMoreOn}" onclick="ntSesMore()">${other ? escHtml(sessionName(ses)) : 'Más…'}</button>`;
+  put('nt-ses-chips', NT_SES.map(([v, l], i) => `<button type="button" class="nt-chip${i === sesIdx ? ' on' : ''}" aria-pressed="${i === sesIdx}" onclick="ntSetSes(${i})">${l}</button>`).join('')
+    + `<button type="button" class="nt-chip${other ? ' on' : ''}" aria-expanded="${ntSesMoreOn}" onclick="ntSesMore()">${other ? escHtml(sessionName(ses)) : 'Más…'}</button>`);
   g('f-session').classList.toggle('show', ntSesMoreOn);
   // Estrategia
   const sid = g('f-strat-select').value;
-  g('nt-strat-chips').innerHTML = strategies.map(s => `<button type="button" class="nt-chip${String(s.id) === String(sid) ? ' on' : ''}" onclick="ntSetStrat('${escHtml(String(s.id))}')">${escHtml(s.name)}</button>`).join('')
-    + `<button type="button" class="nt-chip${!sid ? ' on' : ''}" onclick="ntSetStrat('')">Ninguna</button>`;
+  put('nt-strat-chips', strategies.map(s => { const on = String(s.id) === String(sid); return `<button type="button" class="nt-chip${on ? ' on' : ''}" aria-pressed="${on}" onclick="ntSetStrat('${on ? '' : escHtml(String(s.id))}')">${escHtml(stratCorta(s.name))}</button>`; }).join(''));
   // Precios y resultado
   const e = n('f-entry'), sl = n('f-sl'), slF = n('f-sl-final'), pnl = n('f-pnl');
   const long = dir === 'LONG';
@@ -4629,25 +4338,23 @@ function ntRefresh() {
   const col = pnl === null ? 'var(--t-mut)' : pnl > 0 ? C_WIN : pnl < 0 ? C_LOSS : C_FLAT;
   const usd = pnl === null ? '—' : fmtUsd(pnl);
   ['nt-u', 'nt-bar-u'].forEach(k => { g(k).textContent = usd; g(k).style.color = col; });
-  g('nt-rk').textContent = !ntPnlIsAuto ? 'Resultado a mano' : pnl === null ? 'Resultado' : 'Resultado calculado';
-  g('nt-pm').textContent = ntPnlIsAuto ? 'Poner a mano' : 'Calcular con los precios';
+  g('nt-pm').textContent = ntPnlIsAuto ? 'Poner a mano' : 'Calcular';
   g('nt-pnl').hidden = ntPnlIsAuto;
-  // Línea de resumen: par, sesión, fecha y estrategia
-  const ds = g('f-date').value, st = strategies.find(s => String(s.id) === String(sid));
-  const day = !ds ? 'sin fecha' : ds === fmtDate(new Date()) ? 'hoy, ' + ctDate(ds) : ctDate(ds, ds.slice(0, 4) !== String(new Date().getFullYear()));
-  g('nt-what').innerHTML = `<span>${[g('f-pair').value.trim() || 'Sin par', sessionName(ses).replace(/^Sesión /, ''), day].filter(Boolean).map(escHtml).join(', ')}</span><small>${escHtml(st ? st.name : 'Sin estrategia')}</small>`;
+  // Día, par y sesión: al tocarlos se cambian
+  const ds = g('f-date').value, dia = !ds ? 'Sin fecha' : (ds === fmtDate(new Date()) ? 'Hoy, ' : '') + ctDate(ds, ds.slice(0, 4) !== String(new Date().getFullYear()));
+  put('nt-what', `<b>${escHtml(dia)}</b><small>${[g('f-pair').value.trim() || 'Sin par', sessionName(ses).replace(/^Sesión /, '')].filter(Boolean).map(escHtml).join(', ')}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></small>`);
   // Modo edición
   const ed = !!editingTradeId;
   g('nt-title').textContent = ed ? 'Editar operación' : 'Nueva operación';
-  document.querySelector('#page-new .nt-save').textContent = ed ? 'Guardar cambios' : 'Guardar operación';
+  document.querySelector('#page-new .nt-save').textContent = ed ? 'Guardar cambios' : 'Guardar';
   document.querySelector('#page-new .nt-bar-save').textContent = ed ? 'Guardar cambios' : 'Guardar';
   g('nt-clr').textContent = ed ? 'Cancelar edición' : 'Limpiar';
+  g('nt-clr').hidden = !ed && !pendingImages.length && !['f-entry', 'f-exit', 'f-sl', 'f-tp', 'f-sl-final', 'f-pnl', 'f-notes', 'f-why-in', 'f-manage', 'f-why-out'].some(k => g(k).value);
 }
-// Par, fecha, sesión y estrategia: plegados porque casi siempre son los mismos
+// Par, fecha y sesión: plegados porque casi siempre son los mismos
 function ntCtx(on) {
   const b = document.getElementById('nt-ctx'); if (!b) return;
   b.hidden = on === undefined ? !b.hidden : !on;
-  document.getElementById('nt-chg').textContent = b.hidden ? 'Cambiar' : 'Listo';
   document.getElementById('nt-what').setAttribute('aria-expanded', !b.hidden);
 }
 function ntError(msg) {
