@@ -680,7 +680,6 @@ body { background: var(--t-bg); }
 .pg-title { margin: 4px 0 0; font-family: var(--sans); font-size: 30px; font-weight: 600; letter-spacing: -0.02em; color: var(--t-text); }
 .rv-link { background: none; border: none; padding: 0; font: inherit; color: var(--t-acc-tx); cursor: pointer; }
 .rv-link:hover { color: var(--t-acc-on); }
-.rv-muted { color: var(--t-dim); font-size: 13px; margin: 4px 0; }
 
 /* Barra lateral */
 .sidebar { background: var(--t-bg); border-right: 1px solid var(--t-line2); }
@@ -707,39 +706,21 @@ body { background: var(--t-bg); }
 /* Revisar */
 #page-revisar, #page-patrones, #page-diario, #page-cuenta { padding: 6px 4px 20px; color: var(--t-text); font-family: var(--sans); }
 .rv-wrap, .pt-wrap, .dr-wrap { max-width: none; margin: 0; }
-.rv-wrap, .pt-wrap, .dr-wrap, .rvm, .rvm-detail, #page-cuenta > .rv-wrap > .pt-head { line-height: normal; }
-.rv-prog { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-size: 14px; color: var(--t-mut); white-space: nowrap; }
-.rv-prog .rv-bar { flex: 1; margin-top: 0; }
-.rv-bar { height: 6px; border-radius: 3px; background: var(--t-track); margin-top: 8px; overflow: hidden; }
-.rv-bar i { display: block; height: 6px; background: var(--t-acc2); border-radius: 3px; transition: width .5s; }
-.rv-focus { margin: 12px 0 18px; }
-.rv-focus-t { min-width: 0; font-size: 14px; color: var(--t-mut); }
-.rv-focus-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.rv-focus-row .rv-link { font-size: 13px; }
-.rv-focus-sug { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--t-mut); }
+.rv-wrap, .pt-wrap, .dr-wrap { line-height: normal; }
+.rv-focus { margin: 0 0 14px; }
+.rv-focus:empty { display: none; }
+.rv-focus-t { font-size: 15px; color: var(--t-mut); }
+.rv-focus-t b { margin-left: 10px; font-family: var(--num); font-weight: 500; color: var(--t-text); }
+.pq-m { position: sticky; top: 0; z-index: 1; margin: 0; padding: 14px 16px 8px; background: var(--t-bg); font-size: 15px; font-weight: 400; color: var(--t-mut); }
+.pq-m:first-child { padding-top: 0; }
+.pq-i { flex: 0 0 76px; width: 76px; height: 46px; border-radius: 9px; overflow: hidden; }
+.pq-i img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rv-fpick { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; max-width: 380px; }
 .rv-fchip { font-family: var(--sans); font-size: 12px; min-height: 32px; padding: 0 11px; border-radius: 999px; cursor: pointer; background: var(--t-in); border: 1px solid var(--t-bd); color: var(--t-soft); }
 .rv-fchip:hover { border-color: var(--t-bd2); color: var(--t-text); }
 .rv-fchip.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
 .rv-fchip b { font-family: var(--num); font-weight: 500; color: var(--t-dim); margin-left: 4px; }
 .rv-fchip.off { border-color: var(--t-loss-bd); color: var(--t-loss); }
-.rv-fset { min-height: 32px; padding: 0 12px; border-radius: 10px; border: none; background: var(--t-acc); color: #fff; font-family: var(--sans); font-size: 13px; font-weight: 600; cursor: pointer; }
-.rv-fset:hover { background: var(--t-acc-h); }
-.pq-m { display: flex; justify-content: space-between; align-items: baseline; margin: 0; padding: 16px 4px 8px; font-size: 14px; font-weight: 600; color: var(--t-text); }
-.pq-m:first-child { padding-top: 0; }
-.pq-m span { font-weight: 400; color: var(--t-mut); }
-.pq-r { width: 100%; min-height: 68px; display: flex; align-items: center; gap: 14px; padding: 10px 14px; border: none; border-radius: 16px; background: transparent; color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
-.pq-r:hover { background: var(--t-hover); }
-.pq-r.sel { background: var(--t-surf); box-shadow: inset 0 0 0 1px var(--t-line); }
-.pq-n { flex: 0 0 36px; font-family: var(--disp); font-size: 27px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-.pq-t { flex: 1; min-width: 0; font-size: 15px; }
-.pq-t span { display: block; margin-top: 3px; font-size: 13px; color: var(--t-mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pq-u { font-family: var(--num); font-size: 13px; font-weight: 500; }
-.pq-i { flex: 0 0 76px; width: 76px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 9px; overflow: hidden; background: var(--t-chip); border: 1px solid var(--t-line); font-size: 11px; color: var(--t-dim); }
-.pq-i img { width: 100%; height: 100%; object-fit: cover; }
-.rv-empty-q { padding: 18px 16px; font-size: 13px; color: var(--t-dim); }
-.rv-img { width: 96px; height: 72px; padding: 0; border-radius: 10px; overflow: hidden; border: 1px solid var(--t-line2); background: var(--t-in); cursor: zoom-in; }
-.rv-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rv-check { display: flex; align-items: flex-start; gap: 10px; min-height: 40px; box-sizing: border-box; padding: 10px 0; font-size: 14px; line-height: 1.4; color: var(--t-text); cursor: pointer; }
 .rv-check input { width: 18px; height: 18px; accent-color: var(--t-acc); margin: 1px 0 0; flex: 0 0 18px; }
 .rv-chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -783,31 +764,43 @@ body { background: var(--t-bg); }
 .dr-empty { padding: 22px 2px; color: var(--t-dim); font-size: 13px; }
 
 /* Patrones */
-.pt-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
-.pt-per { display: flex; gap: 8px; }
-.pt-per button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--t-bd); background: transparent; color: var(--t-soft); font-family: var(--sans); font-size: 14px; cursor: pointer; }
-.pt-per button:hover { border-color: var(--t-bd2); }
-.pt-per button.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
-.pt-big { margin: 30px 0 36px; font-family: var(--disp); font-size: clamp(38px, 2.75vw, 60px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; color: var(--t-text); text-wrap: balance; }
-.pt-big span { color: var(--t-mut); }
+.pt-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 14px 0 38px; }
+.pt-big { margin: 0; font-family: var(--disp); font-size: clamp(38px, 3.1vw, 66px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.06; color: var(--t-text); text-wrap: balance; }
 .pt-big .rv-ghost { display: block; margin-top: 22px; letter-spacing: 0; line-height: normal; }
-.pt-cols { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 56px; }
-.pt-cols[hidden], .pt-res[hidden] { display: none; }
-.pt-cols section { min-width: 0; }
-.pt-cols h2, .pt-res h2 { margin: 0; font-size: 17px; font-weight: 600; color: var(--t-text); }
-.pt-sub { margin: 5px 0 12px; font-size: 14px; line-height: 1.4; color: var(--t-mut); }
-.pt-e { display: grid; grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 30px; align-items: center; gap: 14px; padding: 10px 0; font-size: 15px; color: var(--t-text); }
-.pt-e i { display: block; height: 12px; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--t-bd2); }
+.pt-per { position: relative; flex: 0 0 auto; color: var(--t-soft); }
+.pt-per select { appearance: none; -webkit-appearance: none; min-height: 44px; padding: 0 42px 0 18px; border: 1px solid var(--t-bd); border-radius: 999px; background: transparent; color: inherit; font-family: var(--sans); font-size: 15px; cursor: pointer; }
+.pt-per select:hover { border-color: var(--t-bd2); }
+.pt-per option { background: var(--t-surf); color: var(--t-text); }
+.pt-per svg { position: absolute; right: 16px; top: 50%; margin-top: -8px; pointer-events: none; }
+.pt-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
+.pt-c { min-width: 0; box-sizing: border-box; padding: 26px 30px 28px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); }
+.pt-c[hidden], .pt-cols[hidden] { display: none; }
+.pt-c h2 { margin: 0 0 20px; font-size: 17px; font-weight: 600; color: var(--t-text); }
+.pt-e { display: grid; grid-template-columns: minmax(0, 186px) minmax(0, 1fr) 30px; align-items: center; gap: 14px; padding: 12px 0; font-size: 16px; color: var(--t-mut); }
+.pt-e i { display: block; height: 16px; min-width: 4px; border-radius: 0 6px 6px 0; background: var(--t-track); }
+.pt-e.top { color: var(--t-text); }
 .pt-e.top i { background: var(--t-acc2); }
-.pt-e b { font-family: var(--num); font-weight: 500; text-align: right; }
-.pt-r { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 13px 0; border-top: 1px solid var(--t-line); font-size: 15px; color: var(--t-text); }
-.pt-r span span { display: block; margin-top: 3px; font-size: 13px; color: var(--t-mut); }
-.pt-r b { font-family: var(--num); font-size: 19px; font-weight: 600; white-space: nowrap; }
-.pt-res { display: grid; grid-template-columns: 330px minmax(0, 1fr); align-items: center; gap: 56px; margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--t-line); }
-.pt-st { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
-.pt-st div { font-size: 13px; color: var(--t-mut); }
-.pt-st b { display: block; margin-top: 4px; font-family: var(--num); font-size: 20px; font-weight: 500; color: var(--t-text); }
-.pt-svg { display: block; width: 100%; height: 150px; overflow: visible; }
+.pt-e b { font-family: var(--num); font-weight: 600; text-align: right; color: var(--t-text); }
+/* Barras de resultado medio: misma escala en Salidas y Ejecución, con el cero a la misma altura */
+.pt-bars { display: flex; }
+.pt-b { flex: 1; min-width: 0; padding: 0 9px; border: none; background: none; color: var(--t-mut); font-family: var(--sans); text-align: center; cursor: default; }
+.pt-bars .pt-b:first-child { padding-left: 0; } .pt-bars .pt-b:last-child { padding-right: 0; }
+.pt-bx { position: relative; display: block; height: clamp(180px, 23vh, 320px); margin: 28px 0 36px; }
+.pt-bx::after { content: ''; position: absolute; left: -9px; right: -9px; top: var(--z); border-top: 1px solid var(--t-bd2); }
+.pt-bx i { position: absolute; left: 0; right: 0; min-height: 2px; background: currentColor; opacity: .85; }
+.pt-bx i.up { bottom: calc(100% - var(--z)); border-radius: 8px 8px 0 0; }
+.pt-bx i.dn { top: var(--z); border-radius: 0 0 8px 8px; }
+.pt-bx b { position: absolute; left: -9px; right: -9px; font-family: var(--num); font-size: 17px; font-weight: 600; line-height: 22px; }
+.pt-bx .up + b { bottom: calc(100% - var(--z) + var(--h) + 5px); }
+.pt-bx .dn + b { top: calc(var(--z) + var(--h) + 5px); }
+.pt-b small { display: grid; font-size: 15px; line-height: 1.3; }
+.pt-b small span { grid-area: 1 / 1; }
+.pt-b small span + span, .pt-b:hover small span:first-child, .pt-b:focus-visible small span:first-child, .pt-b:focus small span:first-child { visibility: hidden; }
+.pt-b:hover small span + span, .pt-b:focus small span + span { visibility: visible; }
+.pt-res { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 48px; margin-top: 20px; }
+@media (min-width: 769px) and (max-width: 1240px) { #pat-errs { grid-column: 1 / -1; } }
+.pt-tot { font-family: var(--num); font-size: clamp(28px, 1.9vw, 40px); font-weight: 600; letter-spacing: -0.02em; }
+.pt-svg { display: block; width: 100%; height: clamp(150px, 21vh, 360px); overflow: visible; }
 .pt-chart { position: relative; cursor: crosshair; touch-action: pan-y; }
 .pt-hl { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--t-bd2); pointer-events: none; display: none; }
 .pt-dot { position: absolute; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 2px solid var(--t-surf); transform: translate(-50%, -50%); pointer-events: none; display: none; }
@@ -815,8 +808,6 @@ body { background: var(--t-bg); }
 .pt-tip b { display: block; font-family: var(--num); font-size: 14px; font-weight: 600; }
 .pt-tip span { display: block; font-size: 11px; color: var(--t-mut); margin-top: 2px; }
 .pt-chart.on .pt-hl, .pt-chart.on .pt-dot, .pt-chart.on .pt-tip { display: block; }
-.pt-axis { display: flex; justify-content: space-between; font-family: var(--num); font-size: 11px; color: var(--t-faint); margin-top: 6px; }
-@media (max-width: 1240px) { .pt-cols { grid-template-columns: 1fr 1fr; gap: 36px 44px; } #pat-errs { grid-column: 1 / -1; } .pt-res { grid-template-columns: 1fr; gap: 24px; } .pt-st { grid-template-columns: repeat(4, auto); } }
 @media (max-width: 768px) {
   .pg-title { font-size: 28px; }
 
@@ -824,18 +815,11 @@ body { background: var(--t-bg); }
 }
 
 /* ═══ MÓVIL · valores del prototipo ═══ */
-.rvm, .rvm-detail, .drm-cal { display: none; }
+.drm-cal { display: none; }
 @media (max-width: 768px) {
   .content { padding: 0 20px calc(104px + env(safe-area-inset-bottom)); }
   #page-revisar, #page-patrones, #page-diario, #page-cuenta { padding: 28px 0 8px; }
-  #page-revisar .rv-wrap { display: none; }
-  #page-revisar .rvm { display: block; }
-  #page-revisar.rvm-on .rvm { display: none; }
-  #page-revisar.rvm-on .rvm-detail { display: block; }
-  #page-revisar.rvm-on { padding-top: 10px; padding-bottom: 110px; }
-  #page-revisar.rvm-on .cme-slot { display: none; }
   .cme-bn { margin-bottom: 4px; }
-  body.rvm-open .mobile-nav { display: none !important; }
 
   /* Barra inferior */
   .mobile-nav, .mobile-nav.compact { left: 0; right: 0; bottom: 0; height: auto; min-height: 82px; box-sizing: border-box; padding: 8px 12px max(22px, env(safe-area-inset-bottom)); border-radius: 0; background: var(--t-bg); border: none; border-top: 1px solid var(--t-line2); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; justify-content: space-between; align-items: center; }
@@ -849,86 +833,9 @@ body { background: var(--t-bg); }
   .mn-badge { top: -4px; left: auto; right: 12px; }
 
   /* Revisar · inicio */
-  .rvm-head { display: flex; justify-content: space-between; align-items: flex-end; }
-  .rvm-date { font-size: 13px; color: var(--t-mut); }
-  .rvm-title { margin: 4px 0 0; font-size: 30px; font-weight: 600; letter-spacing: -0.02em; color: var(--t-text); }
-  .rvm-week { font-family: var(--num); font-size: 12px; color: var(--t-mut); padding-bottom: 6px; }
-  .rvm-card { margin-top: 18px; padding: 16px 16px 15px; background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 16px; }
-  .rvm-prog-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
-  .rvm-prog-top span { color: var(--t-mut); }
-  .rvm-prog-top b { font-family: var(--num); font-size: 14px; font-weight: 500; color: var(--t-text); }
-  .rvm-segs { display: flex; gap: 4px; margin-top: 11px; }
-  .rvm-segs span { flex: 1; height: 6px; border-radius: 3px; background: var(--t-track); }
-  .rvm-segs span.on { background: var(--t-acc2); }
-  .rvm-card .rv-bar { margin-top: 11px; }
-  .rvm-card p { margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: var(--t-soft); }
-  .rvm-card p b { color: var(--t-text); font-weight: 600; }
-  .rvm-sh { display: flex; justify-content: space-between; align-items: baseline; margin: 22px 0 8px; }
-  .rvm-sh h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--t-text); }
-  .rvm-sh .rv-link { font-size: 13px; min-height: 32px; }
-  .rvm-list .pq-r { gap: 12px; padding: 10px 4px; }
-  .rvm-empty { padding: 18px 16px; font-size: 13px; color: var(--t-dim); }
-  .rvm-focus { margin-top: 18px; padding: 16px; background: var(--t-acc-sf); border: 1px solid var(--t-acc-ln); border-radius: 16px; }
-  .rvm-focus-k { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--t-acc-tx); }
-  .rvm-focus-t { font-size: 17px; font-weight: 600; margin-top: 6px; letter-spacing: -0.01em; color: var(--t-text); }
-  .rvm-focus-b { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; font-size: 13px; color: var(--t-soft); }
-  .rvm-dots { display: flex; gap: 6px; }
-  .rvm-dots span { width: 10px; height: 10px; border-radius: 50%; box-sizing: border-box; }
-  .rvm-dots span.ok { background: var(--t-acc2); }
-  .rvm-dots span.bad { border: 1.5px solid var(--t-loss); }
-  .rvm-rep { margin-top: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .rvm-rep-l { font-size: 13px; color: var(--t-mut); }
-  .rvm-chip { font-size: 13px; padding: 5px 10px; border-radius: 999px; background: var(--t-chip); border: 1px solid var(--t-bd); color: var(--t-text); }
-  .rvm-rep-a { font-size: 13px; margin-left: auto; }
 
   /* Revisar · operación a pantalla completa */
-  .rvm-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 6px; }
   .rvm-back { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 0; background: none; border: none; color: var(--t-acc-tx); font-family: var(--sans); font-size: 15px; cursor: pointer; }
-  .rvm-pos { font-family: var(--num); font-size: 13px; color: var(--t-mut); }
-  .rvm-d-title { display: flex; align-items: baseline; gap: 10px; }
-  .rvm-d-title h1 { margin: 0; font-family: var(--num); font-size: 26px; font-weight: 600; letter-spacing: -0.02em; color: var(--t-text); }
-  .rvm-d-title span { font-size: 15px; font-weight: 500; }
-  .rvm-d-meta { font-size: 13px; color: var(--t-mut); margin-top: 4px; }
-  .rvm-d-res { display: flex; align-items: baseline; gap: 12px; margin-top: 16px; }
-  .rvm-d-main { font-family: var(--num); font-size: 34px; font-weight: 600; letter-spacing: -0.02em; }
-  .rvm-d-usd { font-family: var(--num); font-size: 15px; color: var(--t-mut); }
-  .rvm-pill { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
-  .rvm-pill.loss { background: var(--t-loss-bg); color: var(--t-loss2); }
-  .rvm-pill.win { background: var(--t-win-bg); color: var(--t-win2); }
-  .rvm-pill.be { background: var(--t-chip); color: var(--t-soft); }
-  .rvm-lvs { margin-top: 18px; background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 16px; padding: 4px 16px; }
-  .rvm-lv { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--t-line); font-size: 14px; }
-  .rvm-lv:last-child { border-bottom: none; }
-  .rvm-lv-k { color: var(--t-mut); }
-  .rvm-lv-v { display: flex; align-items: center; gap: 8px; font-family: var(--num); color: var(--t-text); }
-  .rvm-moved { font-family: var(--sans); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 5px; background: var(--t-amb-bg); color: var(--t-amb); }
-  .rvm-warn { margin: 10px 2px 0; font-size: 13px; line-height: 1.45; color: var(--t-amb); }
-  .rvm-h { display: flex; justify-content: space-between; margin: 24px 0 10px; font-size: 15px; font-weight: 600; color: var(--t-text); }
-  .rvm-h span { font-family: var(--num); font-weight: 500; color: var(--t-mut); }
-  .rvm-h-tight { margin-bottom: 4px; }
-  .rvm-notes { padding: 12px 14px; background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 14px; font-size: 14px; line-height: 1.45; color: var(--t-text); white-space: pre-wrap; }
-  .rvm-imgs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .rvm-box { background: var(--t-surf); border: 1px solid var(--t-line); border-radius: 16px; overflow: hidden; }
-  .rvm-chk { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 16px; min-height: 52px; background: none; border: none; border-top: 1px solid var(--t-line); color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
-  .rvm-chk:first-child { border-top: none; }
-  .rvm-cb { width: 22px; height: 22px; flex: 0 0 22px; box-sizing: border-box; border-radius: 6px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--t-bd2); }
-  .rvm-cb.on { background: var(--t-acc); border: none; }
-  .rvm-chk-t { flex: 1; min-width: 0; }
-  .rvm-chk-t > span:first-child { display: block; font-size: 14px; line-height: 1.35; }
-  .rvm-chk-c { display: block; font-size: 12px; color: var(--t-dim); margin-top: 2px; }
-  .rvm-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .rvm-mchip { font-family: var(--sans); font-size: 14px; min-height: 40px; padding: 0 14px; border-radius: 999px; cursor: pointer; background: var(--t-surf); border: 1px solid var(--t-bd); color: var(--t-soft); }
-  .rvm-mchip.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
-  .rvm-sub { margin: 0 0 10px; font-size: 13px; color: var(--t-mut); }
-  .rvm-rates { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-  .rvm-rates button { min-height: 44px; border-radius: 10px; font-family: var(--num); font-size: 15px; font-weight: 600; cursor: pointer; background: var(--t-surf); border: 1px solid var(--t-bd); color: var(--t-soft); }
-  .rvm-rates button.on { background: var(--t-acc); border-color: var(--t-acc); color: #fff; }
-  .rvm-scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--t-dim); margin-top: 6px; }
-  label.rvm-h { display: block; margin-bottom: 8px; }
-  .rvm-ta { width: 100%; box-sizing: border-box; background: var(--t-surf); border: 1px solid var(--t-bd); border-radius: 12px; padding: 12px 14px; color: var(--t-text); font-family: var(--sans); font-size: 14px; line-height: 1.45; resize: none; }
-  .rvm-ta:focus { outline: none; border-color: var(--t-acc-bd); }
-  .rvm-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; padding: 14px 20px max(26px, env(safe-area-inset-bottom)); background: var(--t-bg); border-top: 1px solid var(--t-line2); }
-  .rvm-save { width: 100%; min-height: 50px; border: none; border-radius: 14px; background: var(--t-acc); color: #fff; font-family: var(--sans); font-size: 16px; font-weight: 600; cursor: pointer; }
 
   /* Diario */
   .dr-cal { display: none; }
@@ -947,15 +854,17 @@ body { background: var(--t-bg); }
   .drm-c.today .drm-n { color: var(--t-acc-tx); font-weight: 700; }
 
   /* Patrones */
-  .pt-head { display: block; margin-bottom: 0; }
-  .pt-per { margin-top: 14px; }
-  .pt-big { margin: 24px 0 26px; font-size: 31px; }
-  .pt-cols { grid-template-columns: 1fr; gap: 28px; }
-  .pt-e { grid-template-columns: 168px minmax(0, 1fr) 26px; font-size: 14px; }
-  .pt-res { margin-top: 28px; padding-top: 24px; }
-  .pt-st { grid-template-columns: 1fr 1fr; }
-  .pt-svg { height: 130px; }
-  #page-cuenta .pt-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .pt-top { flex-wrap: wrap-reverse; justify-content: flex-end; gap: 10px; margin: -6px 0 24px; }
+  .pt-big { flex: 1 0 100%; font-size: 40px; }
+  .pt-cols { gap: 14px; }
+  .pt-c { padding: 20px 20px 22px; border-radius: 20px; }
+  .pt-c h2 { margin-bottom: 14px; }
+  .pt-e { display: flex; gap: 12px; padding: 9px 0; font-size: 15px; }
+  .pt-e i { order: -1; flex: 0 0 auto; height: 14px; max-width: 34%; }
+  .pt-e b { margin-left: auto; }
+  .pt-bx { height: 120px; }
+  .pt-res { display: block; margin-top: 14px; }
+  .pt-svg { height: 130px; margin-top: 16px; }
 }
 
 /* ═══ CUENTA ═══ */
@@ -1415,11 +1324,10 @@ body { background: var(--t-bg); }
   .nav-cta { width: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; white-space: nowrap; }
   .content { padding-top: 14px; }
 }
-.pg-title, .rvm-title { font-family: var(--disp); font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+.pg-title { font-family: var(--disp); font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
 
 /* Resto de pantallas: aprovechan el alto y el ancho de la ventana */
 @media (min-width: 769px) {
-  .pt-svg { height: clamp(150px, 24vh, 420px); }
 }
   #page-new .nt-left { gap: 12px; }
   .nt-card { padding-top: 17px; padding-bottom: 17px; }
@@ -1427,13 +1335,14 @@ body { background: var(--t-bg); }
 
 /* ═══ DIARIO VISUAL ═══ */
 .dj { line-height: normal; }
-.dj-head { display: flex; align-items: center; gap: 8px; }
+.dj-head { display: flex; align-items: center; margin-bottom: 14px; }
 .dj-month { flex: 1; min-width: 0; margin: 0; font-family: var(--disp); font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; color: var(--t-text); }
 .dj-month small { margin-left: 8px; font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--t-dim); }
-.dj-ib { width: 40px; height: 40px; flex: 0 0 40px; padding: 0; border-radius: 50%; border: 1px solid var(--t-bd); background: var(--t-surf); color: var(--t-soft); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.dj-ib:hover { border-color: var(--t-bd2); color: var(--t-text); }
-.dj-ib.on { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
-.dj-tools { margin: 16px 0 12px; }
+.dj-ib { width: 44px; height: 44px; flex: 0 0 44px; padding: 0; border-radius: 50%; border: 1px solid transparent; background: transparent; color: var(--t-soft); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.dj-ib:hover { background: var(--t-hover); color: var(--t-text); }
+.dj-ib.on, .dj-ib[aria-expanded="true"] { background: var(--t-acc-bg); border-color: var(--t-acc-bd); color: var(--t-acc-on); }
+.dj-tools { display: none; margin: 0 0 14px; }
+.dj.q-open .dj-tools, .dj.filtro .dj-tools { display: block; }
 .dj .dr-filters { flex-wrap: wrap; gap: 6px; }
 .dj .dr-filters button { flex: 0 0 auto; min-width: 0; min-height: 36px; padding: 0 12px; border-radius: 999px; border-color: var(--t-bd); }
 .dj .dr-filters button.on { border-color: var(--t-acc-bd); }
@@ -1444,15 +1353,15 @@ body { background: var(--t-bg); }
 .dj .drm-c.sel { outline: 2px solid var(--t-acc-bd); outline-offset: 1px; }
 
 /* Buscador en las notas de todos los meses */
-.dj-q { position: relative; margin-bottom: 18px; color: var(--t-dim); }
+.dj-q { display: none; position: relative; margin-bottom: 18px; color: var(--t-dim); }
 .dj-q > svg { position: absolute; left: 14px; top: 13px; pointer-events: none; }
 .dj-q input { display: block; width: 100%; height: 44px; box-sizing: border-box; padding: 0 44px 0 42px; border: 1px solid var(--t-line); border-radius: 14px; background: var(--t-surf); color: var(--t-text); font-family: var(--sans); font-size: 15px; }
 .dj-q input::placeholder { color: var(--t-dim); }
 .dj-q input:focus, .dj.buscando .dj-q input { outline: none; border-color: var(--t-acc-bd); }
 .dj-q button { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; border: none; background: none; color: var(--t-mut); display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.dj-q button[hidden] { display: none; }
+.dj.q-open .dj-q { display: block; }
 .dj.buscando .dj-head, .dj.buscando .dj-tools, .dj.buscando .drm-cal { display: none; }
-.dj-qn { display: flex; justify-content: space-between; gap: 10px; margin: 0 4px 8px; font-size: 14px; color: var(--t-mut); }
+.dj-qn { margin: 0 4px 8px; font-size: 14px; color: var(--t-mut); }
 .dj-row.q { align-items: flex-start; padding: 12px 14px; }
 .dj-row.q .dj-row-n { font-size: 24px; }
 .dj-row.q .dj-row-n small { display: block; margin-top: 6px; font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--t-mut); }
@@ -1469,24 +1378,22 @@ body { background: var(--t-bg); }
 #m-ai-result .ai-c { margin-top: 0; padding: 16px 18px; }
 
 /* Lista de días (PC) */
-.dj-row { width: 100%; min-height: 68px; display: flex; align-items: center; gap: 14px; padding: 10px 16px; border: none; border-radius: 16px; background: transparent; color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
+.dj-row { width: 100%; min-height: 66px; display: flex; align-items: center; gap: 14px; padding: 10px 16px; border: none; border-radius: 16px; background: transparent; color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
 .dj-row:hover { background: var(--t-hover); }
 .dj-row.sel { background: var(--t-surf); box-shadow: inset 0 0 0 1px var(--t-line); }
-.dj-row-n { flex: 0 0 38px; font-family: var(--disp); font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-.dj-row-t { flex: 1; min-width: 0; font-size: 15px; }
-.dj-row-t span { display: block; margin-top: 3px; font-size: 13px; color: var(--t-mut); }
-.dj-row-t .pend { color: var(--t-amb); }
-.dj-row-u { font-family: var(--num); font-size: 15px; font-weight: 600; }
+.dj-row-n { flex: 0 0 auto; min-width: 38px; font-family: var(--disp); font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.dj-row-u { margin-left: auto; font-family: var(--num); font-size: 17px; font-weight: 600; }
+.dj-pend { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--t-amb); }
 
 /* Operación abierta (PC) */
 .dj-shot { display: block; width: 100%; padding: 0; border: 1px solid var(--t-line); border-radius: 22px; overflow: hidden; background: var(--t-chip); cursor: zoom-in; }
-.dj-shot img { display: block; width: 100%; max-height: 52vh; min-height: 200px; object-fit: contain; }
+.dj-shot img { display: block; width: 100%; max-height: max(300px, calc(100vh - 372px)); min-height: 200px; object-fit: contain; }
 .dj-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .dj-thumbs button { width: 84px; height: 56px; padding: 0; border-radius: 10px; overflow: hidden; border: 2px solid transparent; background: var(--t-chip); cursor: pointer; opacity: .7; }
 .dj-thumbs button.on { border-color: var(--t-acc-bd); opacity: 1; }
 .dj-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .dj-noshot { padding: 26px 28px 22px; border-radius: 22px; background: var(--t-surf); border: 1px solid var(--t-line); }
-.dj-noshot-t { margin-top: 20px; font-size: 14px; color: var(--t-mut); }
+.dj-noshot > .rv-link { margin-top: 18px; min-height: 32px; font-size: 16px; }
 .dj-path { position: relative; height: 74px; margin: 0 30px; }
 .dj-path-l, .dj-path-f { position: absolute; top: 34px; height: 6px; border-radius: 3px; }
 .dj-path-l { left: 0; right: 0; background: var(--t-track); }
@@ -1494,52 +1401,78 @@ body { background: var(--t-bg); }
 .dj-path-p.en { border-color: var(--t-acc); }
 .dj-path-p span { position: absolute; left: 50%; transform: translateX(-50%); top: -29px; font-size: 13px; white-space: nowrap; color: var(--t-mut); }
 .dj-path-p.dn span { top: 21px; }
-.dj-when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 20px; font-size: 15px; color: var(--t-mut); }
-.dj-when h2 { margin: 0; font-family: var(--disp); font-size: 34px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--t-text); }
-.dj-lvs { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-top: 14px; }
-.dj-lvs div { font-size: 13px; color: var(--t-mut); }
-.dj-lvs b { display: block; margin-top: 3px; font-family: var(--num); font-size: 18px; font-weight: 500; color: var(--t-text); }
-.dj-why { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px 28px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--t-line); }
-.dj-why h3 { margin: 0 0 6px; font-size: 14px; font-weight: 500; color: var(--t-acc-tx); }
-.dj-why p { margin: 0; max-width: 88ch; font-size: clamp(16px, 1vw, 19px); line-height: 1.5; color: var(--t-text); white-space: pre-wrap; overflow-wrap: anywhere; }
-.dj-why p.none { font-size: 15px; color: var(--t-mut); }
-.dj-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.dj-acts .del { margin-left: auto; color: var(--t-loss); }
-.dj-acts .rv-ghost { min-height: 42px; border-radius: 999px; }
+.dj-when { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 24px; }
+.dj-when h2 { margin: 0; font-family: var(--disp); font-size: 38px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.1; color: var(--t-text); }
+.dj-when b { font-family: var(--num); font-size: 33px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+.dj-back { display: none; width: 44px; height: 44px; margin-left: -14px; padding: 0; border: none; background: none; color: var(--t-text); align-items: center; justify-content: center; cursor: pointer; }
+.dj-back svg { width: 24px; height: 24px; }
+.dj-n1 { margin: 14px 0 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 18px; line-height: 1.5; color: var(--t-soft); overflow-wrap: anywhere; }
+.dj-why { display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 22px 32px; margin-top: 16px; }
+.dj-why h3 { margin: 0 0 6px; font-size: 15px; font-weight: 500; color: var(--t-acc-tx); }
+.dj-why p { margin: 0; max-width: 88ch; font-size: 18px; line-height: 1.5; color: var(--t-text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.o-note .dj-n1 { display: none; } .o-note .dj-why { display: grid; }
+.dj-more { display: flex; align-items: center; gap: 28px; min-height: 44px; margin-top: 14px; }
+.dj-more .rv-link { min-height: 44px; font-size: 16px; }
+.dj-more [hidden] { display: none; }
+.dj-mn { position: relative; margin-left: auto; }
+.dj-mn .dj-ib { border-color: var(--t-bd); }
+.dj-pop { position: absolute; right: 0; bottom: calc(100% + 8px); z-index: 20; min-width: 210px; padding: 6px; border: 1px solid var(--t-bd); border-radius: 16px; background: var(--t-surf); box-shadow: 0 12px 32px rgba(var(--c-sh),calc(.35 * var(--sh-k, 1))); }
+.dj-pop[hidden] { display: none; }
+.dj-pop button { display: block; width: 100%; min-height: 44px; padding: 0 14px; border: none; border-radius: 11px; background: none; color: var(--t-text); font-family: var(--sans); font-size: 15px; text-align: left; cursor: pointer; }
+.dj-pop button[hidden] { display: none; }
+.dj-pop button:hover { background: var(--t-hover); }
+.dj-pop .del { color: var(--t-loss); }
+.dj-lvs { display: none; flex-wrap: wrap; gap: 18px 36px; margin-top: 10px; padding: 18px 22px; border: 1px solid var(--t-line); border-radius: 18px; background: var(--t-surf); }
+.o-px .dj-lvs { display: flex; }
+.dj-lvs div { font-size: 14px; color: var(--t-mut); }
+.dj-lvs b { display: block; margin-top: 4px; font-family: var(--num); font-size: 18px; font-weight: 500; color: var(--t-text); }
+.dj-lvs b.tx { font-family: var(--sans); }
+.dj-ai { display: none; } .o-ai .dj-ai { display: block; }
+.dj-ai .ai-c { margin-top: 14px; }
 
 /* Revisión al lado (PC) */
-.dj-rev-h { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; font-size: 14px; color: var(--t-mut); }
-.dj-rev h2 { margin: 0 0 10px; font-size: 16px; font-weight: 600; color: var(--t-text); display: flex; justify-content: space-between; }
-.dj-rev h2 span { font-family: var(--num); font-size: 14px; font-weight: 400; color: var(--t-mut); }
-.dj-rev section + section { margin-top: 20px; }
-.dj-rev .rv-check { min-height: 32px; padding: 6px 0; }
-.dj-rev .rv-rate { min-height: 42px; border-radius: 12px; font-size: 16px; }
-.dj-scale { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: var(--t-dim); }
+.dj-rev h2 { margin: 0 0 14px; font-size: 17px; font-weight: 600; color: var(--t-text); }
+.dj-rev section + section { margin-top: 32px; }
+.dj-rev .rv-rates { gap: 8px; }
+.dj-rev .rv-rate { min-height: 52px; border-radius: 14px; font-size: 18px; font-weight: 500; }
+.dj-rev .rv-chips { gap: 9px; }
+.dj-rev .rv-chip { min-height: 42px; padding: 0 16px; font-size: 15px; }
+.dj-rev .rv-check { min-height: 40px; padding: 8px 0; font-size: 15px; }
+.dj-folds { margin: 28px 0 22px; border-bottom: 1px solid var(--t-line); }
+.dj-fold { width: 100%; min-height: 58px; display: flex; align-items: center; gap: 8px; padding: 0; border: none; border-top: 1px solid var(--t-line); background: none; color: var(--t-text); font-family: var(--sans); font-size: 16px; text-align: left; cursor: pointer; }
+.dj-fold > span { flex: 1 0 auto; }
+.dj-fold b { font-family: var(--num); font-weight: 400; color: var(--t-mut); }
+.dj-fold em { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-style: normal; color: var(--t-mut); }
+.dj-fold svg { flex: 0 0 18px; color: var(--t-mut); }
+.dj-fold[aria-expanded="true"] svg { transform: rotate(180deg); }
+.dj-fold-b { padding: 0 0 16px; }
 .dj-ta { display: block; width: 100%; box-sizing: border-box; min-height: 68px; resize: vertical; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--t-bd); background: var(--t-in); color: var(--t-text); font-family: var(--sans); font-size: 15px; line-height: 1.45; }
 .dj-ta:focus { outline: none; border-color: var(--t-acc-bd); }
 .dj-ta::placeholder { color: var(--t-faint); }
-.dj-foot { position: sticky; bottom: -22px; margin: 8px -22px -22px; padding: 8px 22px 18px; background: var(--t-surf); }
-.dj-save { width: 100%; min-height: 50px; border: none; border-radius: 16px; background: var(--t-acc); color: #fff; font-family: var(--sans); font-size: 16px; font-weight: 600; cursor: pointer; }
+.dj-foot .dj-ok { min-height: 54px; justify-content: center; font-size: 16px; color: var(--t-soft); }
+.dj-save { width: 100%; min-height: 54px; border: none; border-radius: 16px; background: var(--t-acc); color: #fff; font-family: var(--sans); font-size: 16px; font-weight: 600; cursor: pointer; }
 .dj-save:hover { background: var(--t-acc-h); }
-.dj-next { display: flex; gap: 10px; }
-.dj-next .rv-ghost { flex: 0 0 auto; min-height: 50px; border-radius: 16px; font-size: 15px; }
-.dj-next .dj-save { flex: 1; }
-.dj-unrev { display: block; margin: 12px auto 0; font-size: 13px; }
-
 .dj-empty { padding: 48px 24px; text-align: center; font-size: 15px; line-height: 1.5; color: var(--t-mut); }
 .dj-empty b { display: block; margin-bottom: 6px; font-family: var(--disp); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; color: var(--t-text); }
 .dj-empty div { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; }
 .dj-empty button { border-radius: 999px; }
 
 @media (min-width: 769px) {
-  .dj { display: grid; grid-template-columns: var(--dj-l) minmax(0, 1fr) var(--dj-r); gap: 36px; align-items: start; --dj-l: clamp(320px, 19vw, 420px); --dj-r: clamp(330px, 20.5vw, 460px); }
+  .dj { display: grid; grid-template-columns: var(--dj-l) minmax(0, 1fr) var(--dj-r); gap: clamp(28px, 2.3vw, 52px); align-items: start; --dj-l: clamp(236px, 13vw, 320px); --dj-r: clamp(330px, 19.8vw, 460px); }
+  .dj.cal-on, .dj.q-open { --dj-l: clamp(320px, 18vw, 420px); }
   #page-diario, #page-revisar { padding-top: 0; padding-bottom: 0; }
   .dj-side, .dj-rev { position: sticky; top: 0; max-height: calc(100vh - 118px); overflow-y: auto; }
-  .dj-rev { box-sizing: border-box; padding: 22px; border-radius: 22px; background: var(--t-surf); border: 1px solid var(--t-line); }
+  .dj-rev { box-sizing: border-box; padding: 28px 26px 26px; border-radius: 22px; background: var(--t-surf); border: 1px solid var(--t-line); }
   .dj.none { grid-template-columns: var(--dj-l) minmax(0, 1fr); }
   .dj.none .dj-rev { display: none; }
   .dj-month { font-size: 33px; }
-  .dj-ib { width: 36px; height: 36px; flex-basis: 36px; }
+  .dj-head { flex-wrap: wrap; margin: 4px 0 16px; }
+  #page-diario .dj-month { flex: 1 0 100%; margin-bottom: 10px; }
+  .dj-head .mes:first-of-type { margin-left: -10px; }
+  #dj-calb { margin-left: auto; }
+  .dj-main { display: flex; flex-direction: column; }
+  .dj-pic { order: -1; }
+  .dj-pic:has(.dj-thumbs) .dj-shot img { max-height: max(300px, calc(100vh - 438px)); }
   .dj .drm-grid { gap: 4px; margin-top: 12px; }
   .dj .drm-dow { font-size: 11px; }
   .dj .drm-c { height: clamp(42px, 5.6vh, 64px); border-radius: 10px; gap: 1px; }
@@ -1550,52 +1483,73 @@ body { background: var(--t-bg); }
 }
 /* Revisar en cola (PC): la lista al lado y una operación detrás de otra */
 @media (min-width: 769px) {
-  .dj.rvq { --dj-l: clamp(340px, 21vw, 470px); }
+  .dj.rvq { --dj-l: clamp(270px, 15.2vw, 350px); }
   .rvq .dj-side { display: flex; flex-direction: column; }
   .rvq .rv-list { flex: 1 1 auto; min-height: 220px; overflow-y: auto; }
 }
 @media (min-width: 769px) and (max-width: 1240px) {
-  .dj { grid-template-columns: 290px minmax(0, 1fr); gap: 28px; }
+  .dj, .dj.none { grid-template-columns: 270px minmax(0, 1fr); }
+  .dj.cal-on, .dj.q-open { grid-template-columns: 310px minmax(0, 1fr); }
   .dj-side { grid-row: 1 / span 2; }
   .dj-month { font-size: 28px; }
   .dj .dr-filters button { padding: 0 10px; font-size: 12px; }
   .dj-rev { position: static; max-height: none; grid-column: 2; }
-  .dj.rvq { grid-template-columns: 310px minmax(0, 1fr); }
 }
 
-/* Diario en móvil: una entrada por operación */
-.dj-ent { display: flex; gap: 14px; padding: 24px 0; border-top: 1px solid var(--t-line); }
-.dj-ent:first-child { border-top: none; padding-top: 12px; }
-.dj-ent.same { border-top: none; padding-top: 0; }
-.dj-ent-d { flex: 0 0 44px; font-size: 14px; color: var(--t-mut); }
-.dj-ent-d b { display: block; margin-bottom: 4px; font-family: var(--disp); font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--t-text); }
-.dj-ent-b { flex: 1; min-width: 0; }
-.dj-ent .dj-shot { margin-bottom: 12px; border-radius: 16px; }
-.dj-ent .dj-shot img { min-height: 120px; max-height: 300px; object-fit: cover; object-position: right center; }
-.dj-ent-t { display: block; width: 100%; padding: 0; border: none; background: none; text-align: left; font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--t-text); cursor: pointer; }
-.dj-ent-t > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; white-space: pre-line; overflow-wrap: anywhere; }
-.dj-ent-t > span.none { color: var(--t-dim); }
-.dj-ent-f { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; margin-top: 12px; font-size: 14px; color: var(--t-mut); }
-.dj-ent-f b { margin-right: 8px; font-family: var(--num); font-size: 18px; font-weight: 600; }
-.dj-ent-f .rv-primary { min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 15px; }
+/* Diario en móvil: una tarjeta por operación */
+.dj-ent { display: block; width: 100%; margin-bottom: 26px; padding: 0; border: none; background: none; color: var(--t-text); font-family: var(--sans); text-align: left; cursor: pointer; }
+.dj-ent .dj-shot { margin-bottom: 12px; cursor: pointer; }
+.dj-ent .dj-shot img { height: 206px; min-height: 0; max-height: none; object-fit: cover; object-position: right center; }
+.dj-ent-f { display: flex; align-items: center; gap: 9px; font-size: 16px; color: var(--t-mut); }
+.dj-ent-f b { font-family: var(--disp); font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--t-text); }
+.dj-ent-f .dj-row-u { font-size: 21px; }
+.dj-old { display: block; width: 100%; min-height: 50px; border-radius: 16px; font-size: 16px; }
 .dj-ok { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .dj-ok svg { color: var(--t-win); }
 @media (max-width: 768px) {
-  .pg-title, .rvm-title, .dj-month { font-size: 36px; font-weight: 700; letter-spacing: -0.035em; }
+  .pg-title, .dj-month { font-size: 36px; font-weight: 700; letter-spacing: -0.035em; }
   .dj-main, .dj-rev { display: none; }
-  .dj-ib { width: 44px; height: 44px; flex-basis: 44px; }
-  .dj-tools { margin: 16px -20px 6px; padding: 0 20px; overflow-x: auto; }
+  .rvq.none .dj-main { display: block; }
+  /* Operación abierta: ocupa la pantalla y la lista espera detrás */
+  body.op-open .dj-main, body.op-open .dj-rev { display: block; }
+  body.op-open .dj-side, body.op-open #page-diario .cme-slot, body.op-open #page-revisar .cme-slot { display: none; }
+  body.op-open .mobile-nav { display: none !important; }
+  body.op-open #page-diario, body.op-open #page-revisar { padding-top: 10px; }
+  body.op-open .content { padding-bottom: max(26px, env(safe-area-inset-bottom)); }
+  .dj-back { display: flex; }
+  .dj-when { margin: 0 0 12px; }
+  .dj-when h2 { font-size: 25px; }
+  .dj-when b { font-size: 20px; }
+  .dj-n1 { display: none; }
+  .dj-why { margin: 4px 0 8px; }
+  .dj-why p { font-size: 17px; }
+  .dj-main .dj-shot img { min-height: 0; max-height: 44vh; }
+  .dj-main .dj-thumbs button { width: 64px; height: 44px; }
+  .dj-more { margin-top: 6px; gap: 24px; }
+  .dj-pop { bottom: auto; top: calc(100% + 6px); }
+  .dj-lvs { gap: 16px 26px; }
+  .dj-rev { margin-top: 18px; }
+  .dj-rev section + section { margin-top: 24px; }
+  .dj-folds { margin: 20px 0 18px; }
+  .dj-head { gap: 0; margin-right: -10px; }
+  .dj-head .mes { display: none; }
+  .dj.cal-on .dj-head .mes { display: flex; }
+  .dj.cal-on .dj-month { font-size: 30px; }
+  .rv-list .dj-row { padding: 10px 4px; }
+  .pq-m { padding-left: 4px; }
+  .dj-tools { margin: 0 -20px 14px; padding: 0 20px; overflow-x: auto; }
   .dj .dr-filters { flex-wrap: nowrap; width: max-content; }
   .dj .dr-filters button { min-height: 44px; padding: 0 16px; font-size: 14px; }
   .dj-q input { font-size: 16px; }
   .dj-row.q { padding: 12px 0; }
-  .dj .drm-cal { margin: 8px 0 4px; }
+  .dj .drm-cal { margin: 0 0 20px; }
   .mobile-nav, .mobile-nav.compact { background: var(--t-surf); }
   #page-diario .cme-bn { margin-bottom: 20px; }
 }
 
 /* Avisos cortos: abajo a la izquierda en PC para no tapar el botón de guardar */
-.toast { border-radius: 14px; }
+.toast { border-radius: 14px; pointer-events: none; }
+@media (max-width: 768px) { body.op-open .toast { bottom: auto; top: 64px; } }
 @media (min-width: 769px) { .toast { right: auto; left: 40px; } }
 
 /* Cuenta → Apariencia */
@@ -1611,11 +1565,11 @@ body { background: var(--t-bg); }
 .tm-p i:first-child { width: 46%; } .tm-p i:last-child { width: 30%; margin: 0; }
 </style>
 </head>
-<body>
+<body data-page="diario">
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261227-22'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-23'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1699,23 +1653,13 @@ body { background: var(--t-bg); }
       <!-- REVISAR -->
       <div id="page-revisar" class="page">
         <div class="cme-slot"></div>
-        <div class="rvm" id="rvm-home">
-          <header class="rvm-head">
-            <div><div class="rvm-date" id="rvm-date"></div><h1 class="rvm-title">Revisar</h1></div>
-            <div class="rvm-week" id="rvm-week"></div>
-          </header>
-          <section class="rvm-card" id="rvm-prog"></section>
-          <div class="rvm-sh"><h2>Pendientes</h2><button type="button" class="rv-link" onclick="rvmAll()">Ver todas</button></div>
-          <div class="rvm-list" id="rvm-list"></div>
-          <section class="rvm-focus" id="rvm-focus"></section>
-          <div class="rvm-rep" id="rvm-rep"></div>
-        </div>
-        <div class="rvm-detail" id="rvm-detail"></div>
         <div class="rv-wrap">
           <div class="dj rvq" id="rvq">
             <aside class="dj-side">
-              <h1 class="dj-month">Revisar</h1>
-              <div class="rv-prog" id="rv-prog"></div>
+              <header class="dj-head">
+                <h1 class="dj-month" id="rv-n">Revisar</h1>
+                <button type="button" class="dj-ib" id="rv-fb" aria-label="Foco de la semana" title="Foco de la semana" aria-expanded="false" onclick="rvFocusToggle()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></svg></button>
+              </header>
               <div class="rv-focus" id="rv-focus"></div>
               <div class="rv-list" id="rv-list"></div>
             </aside>
@@ -1733,13 +1677,14 @@ body { background: var(--t-bg); }
             <div class="dj-q">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg>
               <input type="text" id="dj-q" placeholder="Buscar en tus notas" aria-label="Buscar en tus notas" autocomplete="off" enterkeyhint="search" oninput="djSearch()" onkeydown="if(event.key==='Escape')djClearQ()">
-              <button type="button" id="dj-qx" aria-label="Borrar búsqueda" onclick="djClearQ()" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
+              <button type="button" id="dj-qx" aria-label="Cerrar la búsqueda" onclick="djClearQ()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
             </div>
             <header class="dj-head">
               <h1 class="dj-month" id="dj-month">Diario</h1>
+              <button type="button" class="dj-ib mes" aria-label="Mes anterior" onclick="calChangeMonth(-1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button>
+              <button type="button" class="dj-ib mes" aria-label="Mes siguiente" onclick="calChangeMonth(1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
               <button type="button" class="dj-ib" id="dj-calb" aria-label="Calendario de P&amp;L" title="Calendario de P&amp;L" aria-pressed="false" onclick="djToggleCal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3"/><line x1="3" y1="9.5" x2="21" y2="9.5"/><line x1="8" y1="2.5" x2="8" y2="6"/><line x1="16" y1="2.5" x2="16" y2="6"/></svg></button>
-              <button type="button" class="dj-ib" aria-label="Mes anterior" onclick="calChangeMonth(-1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button>
-              <button type="button" class="dj-ib" aria-label="Mes siguiente" onclick="calChangeMonth(1)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
+              <button type="button" class="dj-ib" id="dj-qb" aria-label="Buscar y filtrar" title="Buscar y filtrar" aria-expanded="false" onclick="djToggleQ()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><line x1="16" y1="16" x2="20.5" y2="20.5"/></svg></button>
             </header>
             <div class="dj-tools"><div class="dr-filters" id="dr-filters" role="group" aria-label="Filtrar operaciones">
               <button type="button" data-f="all" class="on" aria-pressed="true" onclick="setFilter('all')">Todas</button>
@@ -1776,23 +1721,16 @@ body { background: var(--t-bg); }
       <!-- PATRONES -->
       <div id="page-patrones" class="page">
         <div class="pt-wrap">
-          <header class="pt-head">
-            <div>
-              <h1 class="pg-title">Patrones</h1>
-            </div>
-            <div class="pt-per" id="pat-period" role="group" aria-label="Periodo">
-              <button type="button" data-p="30d" onclick="setPatPeriod('30d')">30 días</button>
-              <button type="button" data-p="3m" onclick="setPatPeriod('3m')">3 meses</button>
-              <button type="button" data-p="all" onclick="setPatPeriod('all')">Todo</button>
-            </div>
+          <header class="pt-top">
+            <h1 class="pt-big" id="pat-big"></h1>
+            <label class="pt-per"><select id="pat-period" aria-label="Periodo" onchange="setPatPeriod(this.value)"><option value="30d">30 días</option><option value="3m">3 meses</option><option value="all">Todo</option></select><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></label>
           </header>
-          <p class="pt-big" id="pat-big"></p>
           <div class="pt-cols" id="pat-cols">
-            <section id="pat-errs"></section>
-            <section id="pat-exits"></section>
-            <section id="pat-disc"></section>
+            <section class="pt-c" id="pat-errs"></section>
+            <section class="pt-c" id="pat-exits"></section>
+            <section class="pt-c" id="pat-disc"></section>
           </div>
-          <section class="pt-res" id="pat-res">
+          <section class="pt-c pt-res" id="pat-res">
             <div id="pat-stats"></div>
             <div id="pat-trend"></div>
           </section>
@@ -2262,8 +2200,9 @@ function goTo(page, btn) {
   if (page === 'settings') cuentaTab = 'ajustes';
   if (page === 'payouts') cuentaTab = 'payouts';
   if (alias[page]) page = alias[page];
-  RV.mobile = false;
-  document.body.classList.remove('rvm-open');
+  // Al cambiar de pantalla, todo vuelve a estar plegado
+  DJ.op = false; DJ.o = {}; if (RV.draft) RV.draft.open = {};
+  document.body.classList.remove('op-open');
   const target = document.getElementById('page-' + page);
   if (!target) return;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -2576,6 +2515,7 @@ function aiHtml(t) {
 function aiPaint(id) {
   const t = trades.find(x => x.id === id); if (!t) return;
   document.querySelectorAll(`[data-ai="${id}"]`).forEach(el => { el.innerHTML = aiHtml(t); });
+  document.querySelectorAll(`[data-ail="${id}"]`).forEach(el => { el.hidden = !aiHtml(t); });
   document.querySelectorAll(`[data-aib="${id}"]`).forEach(b => { b.hidden = !!(t.aiFeedback || AI.busy === id || (AI.err && AI.err.id === id)); });
   const btn = document.getElementById('m-ai-btn');
   if (btn && currentModalId === id) { btn.disabled = AI.busy === id; btn.innerHTML = ICO_STAR + (AI.busy === id ? ' Analizando…' : t.aiFeedback ? ' Pedir otro' : ' Feedback IA'); }
@@ -3785,7 +3725,7 @@ const C_WIN = 'var(--t-win)', C_LOSS = 'var(--t-loss)', C_FLAT = 'var(--t-flat)'
 const C_LONG = 'var(--t-win2)', C_SHORT = 'var(--t-loss2)';
 
 let weeklyFocus = null;            // { mistake, setAt } en config/weeklyFocus
-const RV = { sel: null, draftFor: null, draft: null, mobile: false, focusPick: false };
+const RV = { sel: null, draftFor: null, draft: null, focusPick: false };
 let patPeriod = null; // null: aún no lo ha elegido; se abre donde haya datos
 let cuentaTab = 'ajustes';
 
@@ -3794,26 +3734,11 @@ function num(v) { const n = parseFloat(v); return isNaN(n) ? null : n; }
 function isLongT(t) { return String(t.dir || '').toUpperCase() === 'LONG'; }
 function fmtUsd(v) { const r = Math.round(v); return (r > 0 ? '+$' : r < 0 ? '−$' : '$') + Math.abs(r).toLocaleString('en-US'); }
 function resColor(t) { return t.result === 'win' ? C_WIN : t.result === 'loss' ? C_LOSS : C_FLAT; }
-function resLabel(t) { return t.result === 'win' ? 'Win' : t.result === 'loss' ? 'Loss' : 'Break-even'; }
-function tradeMain(t) { return fmtUsd(t.pnl || 0); }
+
+
 function tradeTs(t) { const d = t && t.date ? new Date(t.date).getTime() : 0; return isNaN(d) ? 0 : d; }
 function byNewest(a, b) { return (tradeTs(b) - tradeTs(a)) || ((b.id || 0) - (a.id || 0)); }
 function weekStart(d) { const x = new Date(d); x.setHours(0, 0, 0, 0); const wd = (x.getDay() + 6) % 7; x.setDate(x.getDate() - wd); return x; }
-function isoWeek(d) { const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = x.getUTCDay() || 7; x.setUTCDate(x.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(x.getUTCFullYear(), 0, 1)); return Math.ceil(((x - y0) / 86400000 + 1) / 7); }
-function daysAgo(t) {
-  if (!t.date) return null;
-  const d = new Date(t.date + 'T12:00:00'); if (isNaN(d)) return null;
-  const today = new Date(); today.setHours(12, 0, 0, 0);
-  return Math.round((today - d) / 86400000);
-}
-function whenLabel(t) {
-  const diff = daysAgo(t);
-  if (diff === null) return t.date || '—';
-  if (diff === 0) return 'Hoy';
-  if (diff === 1) return 'Ayer';
-  if (diff > 1 && diff < 7) { const w = new Date(t.date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long' }); return w.charAt(0).toUpperCase() + w.slice(1); }
-  return formatShortDate(t.date);
-}
 function sessionName(s) { return s ? String(s).replace(/\s*\(.*?\)\s*/g, '').trim() : ''; }
 
 function updateNavBadges() {
@@ -3851,8 +3776,6 @@ async function setWeeklyFocus(mistake) {
   catch (e) { console.error(e); showToast('❌ No se pudo guardar el foco'); }
 }
 window.setWeeklyFocus = setWeeklyFocus;
-function setFocusTop() { const m = (window._patErrors || [])[0]; if (!m) return; setWeeklyFocus(weeklyFocus && weeklyFocus.mistake === m ? null : m); }
-window.setFocusTop = setFocusTop;
 // Selector de foco (en Revisar)
 function focusOptions() {
   const lim = new Date(); lim.setDate(lim.getDate() - 30); const ls = fmtDate(lim);
@@ -3865,10 +3788,6 @@ function focusOptions() {
 function focusPickerHtml(opts) {
   const curM = weeklyFocus && weeklyFocus.mistake;
   return `<div class="rv-fpick">${opts.map((o, i) => `<button type="button" class="rv-fchip${o.m === curM ? ' on' : ''}" aria-pressed="${o.m === curM}" onclick="rvFocusSet(${i})">${escHtml(o.m)}${o.n ? `<b>${o.n}</b>` : ''}</button>`).join('')}${curM ? '<button type="button" class="rv-fchip off" onclick="rvFocusSet(-1)">Quitar foco</button>' : ''}</div>`;
-}
-function focusSuggestHtml(opts) {
-  const top = opts[0] && opts[0].n ? opts[0] : null;
-  return `<div class="rv-focus-sug">${top ? `<span>Tu error más repetido: «${escHtml(top.m)}» · ${top.n} ${top.n === 1 ? 'vez' : 'veces'}</span><button type="button" class="rv-fset" onclick="rvFocusSet(0)">Fijar</button>` : '<span>Aún no has marcado errores este mes.</span>'}</div>`;
 }
 function rvFocusToggle() { RV.focusPick = !RV.focusPick; renderRevisar(); }
 function rvFocusSet(i) {
@@ -3885,32 +3804,27 @@ function rvDraftFor(t) {
   if (RV.draftFor === t.id && RV.draft) return RV.draft;
   const items = (t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : [];
   RV.draftFor = t.id;
-  RV.draft = { checks: items.map(i => !!i.checked), mistakes: (t.mistakes || []).slice(), rating: t.rating || 0, lesson: t.lesson || '' };
+  RV.draft = { checks: items.map(i => !!i.checked), mistakes: (t.mistakes || []).slice(), rating: t.rating || 0, lesson: t.lesson || '', open: {} };
   return RV.draft;
 }
 
 // Lista de pendientes por meses. Solo se repinta si cambian los datos: así no parpadean las capturas ni salta el scroll.
-function pendList(box, list, all, fn, empty) {
-  const mk = t => String(t.date || '').slice(0, 7);
-  const cnt = {}; all.forEach(t => { cnt[mk(t)] = (cnt[mk(t)] || 0) + 1; });
+function pendList(box, list) {
   const year = String(new Date().getFullYear());
   let prev = null;
   const html = list.map(t => {
-    const m = mk(t), d = t.date ? new Date(t.date + 'T12:00:00') : null;
+    const m = String(t.date || '').slice(0, 7), d = t.date ? new Date(t.date + 'T12:00:00') : null;
     let head = '';
     if (m !== prev) {
       prev = m;
       const name = d ? d.toLocaleDateString('es-ES', { month: 'long' }) : 'sin fecha';
-      head = `<h3 class="pq-m">${name.charAt(0).toUpperCase() + name.slice(1)}${d && m.slice(0, 4) !== year ? ' ' + m.slice(0, 4) : ''}<span>${cnt[m]} ${cnt[m] === 1 ? 'pendiente' : 'pendientes'}</span></h3>`;
+      head = `<h3 class="pq-m">${name.charAt(0).toUpperCase() + name.slice(1)}${d && m.slice(0, 4) !== year ? ' ' + m.slice(0, 4) : ''}</h3>`;
     }
-    const strat = (t.checklist && t.checklist.stratName) || t.setup || '';
-    const sub = [d ? d.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '') : '', strat].filter(Boolean).join(', ');
-    return `${head}<button type="button" class="pq-r" data-id="${t.id}" onclick="${fn}(${t.id})">
-      <span class="pq-n">${d ? d.getDate() : '—'}</span>
-      <span class="pq-t">${isLongT(t) ? 'Long' : 'Short'}${t.size ? ', ' + escHtml(t.size) : ''}<span>${escHtml(sub)}</span></span>
-      <span class="pq-u" style="color:${resColor(t)}">${tradeMain(t)}</span>
-      <span class="pq-i">${djImgs(t).length ? `<img data-t="${t.id}" alt="">` : 'Sin captura'}</span></button>`;
-  }).join('') || empty;
+    return `${head}<button type="button" class="dj-row" data-id="${t.id}" onclick="rvSelect(${t.id})">
+      <span class="dj-row-n">${d ? d.getDate() : '—'}</span>
+      <span class="pq-i">${djImgs(t).length ? `<img data-t="${t.id}" alt="">` : ''}</span>
+      <span class="dj-row-u" style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</span></button>`;
+  }).join('');
   const key = html + list.map(t => (djImgs(t)[0] || '').length).join();
   if (box._key === key) return;
   box._key = key; box.innerHTML = html;
@@ -3926,73 +3840,51 @@ function pendList(box, list, all, fn, empty) {
 }
 
 function renderRevisar() {
-  if (!document.getElementById('page-revisar')) return;
+  const root = document.getElementById('rvq');
+  if (!root) return;
   renderCMEBanner();
-  const now = new Date();
-  const ws = fmtDate(weekStart(now));
-  const week = trades.filter(t => (t.date || '') >= ws);
-  const weekRev = week.filter(t => t.reviewed).length;
-  const pending = trades.filter(t => !t.reviewed).sort(byNewest);
+  const mob = djMQ.matches;
+  const pending = trades.filter(t => !t.reviewed).sort(byNewest), n = pending.length;
+  document.getElementById('rv-n').textContent = n ? (n === 1 ? 'Queda 1' : 'Quedan ' + n) : 'Revisar';
 
-  // Progreso: lo revisado hoy sobre lo que había por revisar
-  const done = rvToday().filter(id => trades.some(t => t.id === id && t.reviewed)).length;
-  const all = done + pending.length;
-  const pEl = document.getElementById('rv-prog');
-  if (pEl) pEl.innerHTML = `<div class="rv-bar"><i style="width:${all ? Math.round(done / all * 100) : 100}%"></i></div><span>${pending.length ? `${pending.length === 1 ? 'queda' : 'quedan'} ${pending.length}` : 'todo revisado'}</span>`;
-
-  // Foco
-  const fEl = document.getElementById('rv-focus');
-  if (fEl) {
-    const st = focusStats();
-    const opts = focusOptions(); window._focusOpts = opts;
-    const tog = `<button type="button" class="rv-link" aria-expanded="${RV.focusPick}" onclick="rvFocusToggle()">${RV.focusPick ? 'Cerrar' : st ? 'Cambiar' : 'Elegir'}</button>`;
-    fEl.innerHTML = `<div class="rv-focus-row"><div class="rv-focus-t">${st ? `Foco: evitar «${escHtml(weeklyFocus.mistake)}», ${st.ok}/${st.n}` : 'Sin foco esta semana'}</div>${tog}</div>`
-      + (RV.focusPick ? (st ? '' : focusSuggestHtml(opts)) + focusPickerHtml(opts) : '');
-  }
+  // Foco de la semana: plegado en su icono; si hay uno puesto, se lee en una línea
+  const st = focusStats(), opts = focusOptions(); window._focusOpts = opts;
+  const fb = document.getElementById('rv-fb');
+  fb.classList.toggle('on', RV.focusPick); fb.setAttribute('aria-expanded', RV.focusPick);
+  document.getElementById('rv-focus').innerHTML = (st ? `<div class="rv-focus-t">Foco: ${escHtml(weeklyFocus.mistake)}<b>${st.ok}/${st.n}</b></div>` : RV.focusPick ? '<div class="rv-focus-t">Foco de la semana</div>' : '')
+    + (RV.focusPick ? focusPickerHtml(opts) : '');
 
   // Cola de pendientes
-  if (!pending.some(t => t.id === RV.sel)) RV.sel = pending.length ? pending[0].id : null;
+  if (!pending.some(t => t.id === RV.sel)) { RV.sel = n ? pending[0].id : null; DJ.op = false; }
   const list = document.getElementById('rv-list');
-  if (list) {
-    pendList(list, pending, pending, 'rvSelect', '<div class="rv-empty-q">No tienes operaciones pendientes.</div>');
-    list.querySelectorAll('.pq-r').forEach(b => {
-      const on = b.dataset.id === String(RV.sel);
-      if (on && !b.classList.contains('sel')) {
-        // La lista acompaña a la operación abierta
-        const a = b.getBoundingClientRect(), c = list.getBoundingClientRect();
-        if (a.top < c.top) list.scrollTop -= c.top - a.top + 8;
-        else if (a.bottom > c.bottom) list.scrollTop += a.bottom - c.bottom + 8;
-      }
-      b.classList.toggle('sel', on); b.setAttribute('aria-current', on);
-    });
-  }
-  renderRevisarMobile(pending, week, weekRev);
+  pendList(list, pending);
+  list.querySelectorAll('.dj-row').forEach(b => {
+    const on = !mob && b.dataset.id === String(RV.sel);
+    if (on && !b.classList.contains('sel')) {
+      // La lista acompaña a la operación abierta
+      const a = b.getBoundingClientRect(), c = list.getBoundingClientRect();
+      if (a.top < c.top + 40) list.scrollTop -= c.top + 40 - a.top;
+      else if (a.bottom > c.bottom) list.scrollTop += a.bottom - c.bottom + 8;
+    }
+    b.classList.toggle('sel', on); b.setAttribute('aria-current', on);
+  });
 
   // Operación abierta y su revisión, con las mismas piezas que el Diario
   const main = document.getElementById('rv-main'), panel = document.getElementById('rv-panel');
-  const t = djMQ.matches ? null : pending.find(x => x.id === RV.sel);
-  document.getElementById('rvq').classList.toggle('none', !t);
-  if (!t) {
+  const t = pending.find(x => x.id === RV.sel);
+  djOpClass(!!t);
+  root.classList.toggle('none', !t);
+  if (!t || (mob && !DJ.op)) {
     panel.innerHTML = '';
-    main.innerHTML = djMQ.matches ? '' : `<div class="dj-empty"><b>Todo revisado</b>No te queda ninguna operación por revisar. Cuando registres una nueva aparecerá aquí.<div><button type="button" class="rv-ghost" onclick="goTo('diario')">Ir al Diario</button></div></div>`;
+    main.innerHTML = t || !dbReady ? '' : `<div class="dj-empty"><b>Todo revisado</b><div><button type="button" class="rv-ghost" onclick="goTo('diario')">Ir al Diario</button></div></div>`;
     return;
   }
-  renderDjMain(t, main, true);
-  renderDjRev(t, panel, pending.length);
-}
-// Operaciones revisadas hoy (solo en este dispositivo): mueven la barra de Revisar
-function rvToday(add) {
-  const d = fmtDate(new Date());
-  let v = null; try { v = JSON.parse(localStorage.getItem('rvHoy')); } catch (e) {}
-  if (!v || v.d !== d || !Array.isArray(v.ids)) v = { d, ids: [] };
-  if (add && !v.ids.includes(add)) { v.ids.push(add); try { localStorage.setItem('rvHoy', JSON.stringify(v)); } catch (e) {} }
-  return v.ids;
+  renderDjMain(t, main, n);
+  renderDjRev(t, panel, n);
 }
 
 function rvTop() { const c = document.querySelector('.content'), p = document.getElementById('rv-panel'); if (c) c.scrollTop = 0; if (p) p.scrollTop = 0; }
-function rvSelect(id) { RV.sel = id; renderRevisar(); rvTop(); }
-function rvImg(i) { const src = (window._rvImgs || [])[i]; if (src) openLightbox(src); }
-window.rvImg = rvImg;
+function rvSelect(id) { RV.sel = id; djOpIn(); renderRevisar(); rvTop(); }
 function rvToggleCheck(i) { if (!RV.draft) return; RV.draft.checks[i] = !RV.draft.checks[i]; rvRefresh(); }
 function rvToggleMistake(i) {
   if (!RV.draft) return; const m = (window._rvOpts || [])[i]; if (!m) return;
@@ -4001,7 +3893,18 @@ function rvToggleMistake(i) {
   rvRefresh();
 }
 function rvRate(n) { if (!RV.draft) return; RV.draft.rating = RV.draft.rating === n ? 0 : n; rvRefresh(); }
-function rvLesson(v) { if (RV.draft) RV.draft.lesson = v; }
+function rvLesson(v) {
+  if (!RV.draft) return;
+  RV.draft.lesson = v;
+  // Sin repintar el panel, para no molestar mientras escribes
+  const f = document.querySelector('#dj-rev .dj-foot'), t = trades.find(x => x.id === DJ.sel);
+  if (f && t && document.body.getAttribute('data-page') === 'diario') f.innerHTML = djFootHtml(t, 0);
+}
+function rvFold(k) {
+  if (!RV.draft) return;
+  RV.draft.open[k] = !RV.draft.open[k]; rvRefresh();
+  if (k === 'les' && RV.draft.open.les) { const l = document.getElementById(document.body.getAttribute('data-page') === 'revisar' ? 'rv-lesson' : 'dj-lesson'); if (l) l.focus(); }
+}
 function rvSkip() {
   const pending = trades.filter(t => !t.reviewed).sort(byNewest);
   if (pending.length < 2) return;
@@ -4020,9 +3923,8 @@ async function rvSave() {
   const pending = trades.filter(x => !x.reviewed).sort(byNewest);
   const i = pending.findIndex(x => x.id === t.id);
   const next = pending[i + 1] || pending[i - 1] || null;
-  Object.assign(t, upd); rvToday(t.id);
+  Object.assign(t, upd);
   RV.sel = next ? next.id : null; RV.draft = null; RV.draftFor = null;
-  if (RV.mobile && !next) RV.mobile = false;
   renderActivePage();
   if (document.body.getAttribute('data-page') === 'revisar') rvTop();
   showToast('Operación revisada');
@@ -4030,10 +3932,10 @@ async function rvSave() {
   catch (e) { console.error(e); showToast('❌ Error al guardar la revisión'); }
 }
 window.rvSelect = rvSelect; window.rvToggleCheck = rvToggleCheck; window.rvToggleMistake = rvToggleMistake;
-window.rvRate = rvRate; window.rvLesson = rvLesson; window.rvSkip = rvSkip; window.rvSave = rvSave;
+window.rvFold = rvFold; window.rvRate = rvRate; window.rvLesson = rvLesson; window.rvSkip = rvSkip; window.rvSave = rvSave;
 
 // ── Diario visual: lista por días, operación abierta y revisión al lado ──
-const DJ = { sel: null, img: 0, q: '', qPick: false, init: false, cal: localStorage.getItem('diarioCal') === '1' };
+const DJ = { sel: null, img: 0, o: {}, op: false, top: 0, q: '', qo: false, qPick: false, init: false, cal: localStorage.getItem('diarioCal') === '1' };
 const djMQ = window.matchMedia('(max-width: 768px)');
 djMQ.addEventListener('change', () => { const p = document.body.getAttribute('data-page'); if (p === 'diario') renderTrades(); else if (p === 'revisar') renderRevisar(); else if (p === 'cuenta') renderCuenta(true); });
 const DJ_OK = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"></polyline></svg>';
@@ -4048,8 +3950,20 @@ function djToggleCal() {
 function djImgs(t) { return Array.isArray(t.images) ? t.images.filter(Boolean) : []; }
 function djShow(t) { djSetQ(''); DJ.sel = t.id; DJ.img = 0; calDate = new Date(t.date + 'T12:00:00'); calDate.setDate(1); }
 function djLast() { const t = trades.filter(x => x.date).sort(byNewest)[0]; if (!t) return; currentFilter = 'all'; djShow(t); renderCalendar(); renderTrades(); }
+// Móvil: la lista y la operación son dos pantallas; al volver, la lista sigue donde estaba
+function djOpIn() {
+  if (!djMQ.matches || DJ.op) return;
+  DJ.op = true; DJ.top = document.querySelector('.content').scrollTop;
+}
+function djOpClass(ok) { document.body.classList.toggle('op-open', djMQ.matches && DJ.op && ok); }
+function djBack() {
+  DJ.op = false;
+  if (document.body.getAttribute('data-page') === 'revisar') renderRevisar(); else djOpClass(false);
+  document.querySelector('.content').scrollTop = DJ.top;
+}
 function djSelect(id) {
   if (DJ.q) DJ.qPick = true;
+  djOpIn();
   DJ.sel = id; DJ.img = 0; renderTrades();
   const c = document.querySelector('.content'); if (c) c.scrollTop = 0;
   const r = document.getElementById('dj-rev'); if (r) r.scrollTop = 0;
@@ -4066,7 +3980,6 @@ function djDay(ds) {
 }
 function djImg(i) { DJ.img = i; if (document.body.getAttribute('data-page') === 'revisar') { renderRevisar(); return; } const t = trades.find(x => x.id === DJ.sel); if (t) renderDjMain(t); }
 function djZoom(id, i) { const t = trades.find(x => x.id === id); const src = t && djImgs(t)[i]; if (src) openLightbox(src); }
-function djReview(id) { goTo('revisar'); rvmOpen(id); }
 function djSave() { RV.sel = DJ.sel; rvSave(); }
 async function djUnreview() {
   const t = trades.find(x => x.id === DJ.sel); if (!t) return;
@@ -4074,7 +3987,7 @@ async function djUnreview() {
   try { await updateDoc(doc(db, 'trades', String(t.id)), { reviewed: false }); } catch (e) { console.error(e); showToast('❌ Error al guardar'); }
 }
 window.djToggleCal = djToggleCal; window.djLast = djLast; window.djSelect = djSelect; window.djDay = djDay; window.djImg = djImg; window.djZoom = djZoom;
-window.djReview = djReview; window.djSave = djSave; window.djUnreview = djUnreview;
+window.djBack = djBack; window.djSave = djSave; window.djUnreview = djUnreview;
 
 // ── Buscador: notas, lección y errores de todos los meses ──
 function djSetQ(v) {
@@ -4089,12 +4002,17 @@ function djSearch() {
 }
 // Al borrar: si abriste un resultado, te quedas en su mes; si no, vuelves a donde estabas
 function djClearQ() {
+  DJ.qo = false;
   const t = DJ.qPick && trades.find(x => x.id === DJ.sel);
   if (t && t.date) { currentFilter = 'all'; djShow(t); renderCalendar(); } else djSetQ('');
   renderTrades();
-  if (!djMQ.matches) document.getElementById('dj-q').focus();
+  if (!djMQ.matches) document.getElementById('dj-qb').focus();
 }
-window.djSearch = djSearch; window.djClearQ = djClearQ;
+function djToggleQ() {
+  if (DJ.qo) { djClearQ(); return; }
+  DJ.qo = true; renderTrades(); document.getElementById('dj-q').focus();
+}
+window.djToggleQ = djToggleQ; window.djSearch = djSearch; window.djClearQ = djClearQ;
 // Sin tildes ni mayúsculas, conservando la longitud para poder resaltar en el texto original
 function djFold(s) { return s.replace(/[\s\S]/g, c => c.normalize('NFD').charAt(0).toLowerCase().charAt(0)); }
 function djHit(t, phrase, words) {
@@ -4123,11 +4041,11 @@ function djRenderQ() {
   const hits = trades.slice().sort(byNewest).map(t => ({ t, ex: djHit(t, phrase, words) })).filter(x => x.ex);
   const n = hits.length;
   document.getElementById('dr-list').innerHTML = (n
-    ? `<div class="dj-qn"><span>${n} ${n === 1 ? 'operación' : 'operaciones'}</span><span>en todos los meses</span></div>` + hits.map(({ t, ex }) => {
+    ? `<div class="dj-qn">${n} ${n === 1 ? 'operación' : 'operaciones'}</div>` + hits.map(({ t, ex }) => {
       const p = String(t.date || '').split('-'), sel = !mob && t.id === DJ.sel;
-      return `<button type="button" class="dj-row q${sel ? ' sel' : ''}" aria-current="${sel}" onclick="${mob ? 'viewTrade' : 'djSelect'}(${t.id})"><span class="dj-row-n">${p.length === 3 ? `${parseInt(p[2], 10)}<small>${MES_ES[p[1] - 1]}${Number(p[0]) === ty ? '' : ' ' + p[0].slice(2)}</small>` : '—'}</span><span class="dj-ex">${ex}</span></button>`;
+      return `<button type="button" class="dj-row q${sel ? ' sel' : ''}" aria-current="${sel}" onclick="djSelect(${t.id})"><span class="dj-row-n">${p.length === 3 ? `${parseInt(p[2], 10)}<small>${MES_ES[p[1] - 1]}${Number(p[0]) === ty ? '' : ' ' + p[0].slice(2)}</small>` : '—'}</span><span class="dj-ex">${ex}</span></button>`;
     }).join('')
-    : `<div class="dj-empty"><b>Sin resultados</b>Ninguna nota contiene «${escHtml(DJ.q)}».</div>`);
+    : '<div class="dj-empty"><b>Sin resultados</b></div>');
 }
 
 // Operaciones del mes visible, con el filtro puesto
@@ -4156,25 +4074,28 @@ function renderTrades() {
   const mob = djMQ.matches;
   // Buscando: cambia solo la lista; la operación abierta sigue ahí hasta que elijas otra
   root.classList.toggle('buscando', !!DJ.q);
-  document.getElementById('dj-qx').hidden = !DJ.q;
+  root.classList.toggle('q-open', DJ.qo || !!DJ.q);
+  root.classList.toggle('filtro', currentFilter !== 'all');
+  document.getElementById('dj-qb').setAttribute('aria-expanded', DJ.qo);
   if (DJ.q) {
     djRenderQ();
     const t = trades.find(x => x.id === DJ.sel);
-    if (mob) { document.getElementById('dj-main').innerHTML = ''; document.getElementById('dj-rev').innerHTML = ''; }
-    else if (t) { root.classList.remove('none'); renderDjMain(t); renderDjRev(t); }
+    djOpClass(!!t);
+    if (t) { root.classList.remove('none'); djOpen(t); }
     return;
   }
 
   const list = djList();
-  if (!list.some(t => t.id === DJ.sel)) { DJ.sel = list.length ? list[0].id : null; DJ.img = 0; }
+  if (!list.some(t => t.id === DJ.sel)) { DJ.sel = list.length ? list[0].id : null; DJ.img = 0; DJ.op = false; }
+  djOpClass(true);
   renderDiarioMobileCal();
   root.classList.toggle('none', !list.length);
   if (!list.length) {
     let msg = '';
     if (dbReady) {
-      if (!trades.length) msg = '<b>Tu diario empieza aquí</b>Registra tu primera operación y aparecerá en este día.<div><button type="button" class="rv-primary" onclick="goTo(\'new\')">Nueva operación</button></div>';
-      else if (currentFilter !== 'all') msg = `<b>Nada con este filtro</b>En ${mn} no hay operaciones así.<div><button type="button" class="rv-ghost" onclick="setFilter('all')">Ver todas</button></div>`;
-      else msg = `<b>${mn.charAt(0).toUpperCase() + mn.slice(1)} está en blanco</b>Aún no has registrado operaciones este mes.<div><button type="button" class="rv-ghost" onclick="djLast()">Ir a la última</button><button type="button" class="rv-primary" onclick="goTo('new')">Nueva operación</button></div>`;
+      if (!trades.length) msg = '<b>Tu diario empieza aquí</b><div><button type="button" class="rv-primary" onclick="goTo(\'new\')">Nueva operación</button></div>';
+      else if (currentFilter !== 'all') msg = `<b>Nada con este filtro</b><div><button type="button" class="rv-ghost" onclick="setFilter('all')">Ver todas</button></div>`;
+      else msg = `<b>${mn.charAt(0).toUpperCase() + mn.slice(1)} está en blanco</b><div><button type="button" class="rv-ghost" onclick="djLast()">Ir a la última</button><button type="button" class="rv-primary" onclick="goTo('new')">Nueva operación</button></div>`;
     }
     const e = `<div class="dj-empty">${msg}</div>`;
     box.innerHTML = mob ? e : '';
@@ -4182,39 +4103,37 @@ function renderTrades() {
     document.getElementById('dj-rev').innerHTML = '';
     return;
   }
-  const dir = t => (isLongT(t) ? 'Long' : 'Short') + (t.size ? ', ' + escHtml(t.size) : '');
-  const wd = t => new Date(t.date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '');
+  const dot = t => t.reviewed ? '' : '<i class="dj-pend" role="img" aria-label="Por revisar" title="Por revisar"></i>';
+  const dia = t => parseInt(String(t.date).slice(8), 10);
   if (mob) {
-    document.getElementById('dj-main').innerHTML = ''; document.getElementById('dj-rev').innerHTML = '';
-    box.innerHTML = list.map((t, i) => {
-      const same = i > 0 && list[i - 1].date === t.date;
-      const txt = String((t.guide && (t.guide.entry || t.guide.manage || t.guide.exit)) || t.notes || '').trim();
-      return `<article class="dj-ent${same ? ' same' : ''}" data-d="${escHtml(t.date)}">
-        <div class="dj-ent-d">${same ? '' : `<b>${parseInt(String(t.date).slice(8), 10)}</b>${wd(t)}`}</div>
-        <div class="dj-ent-b">
-          ${djImgs(t).length ? `<button type="button" class="dj-shot" onclick="djZoom(${t.id},0)" aria-label="Ampliar captura"><img data-t="${t.id}" alt=""></button>` : ''}
-          <button type="button" class="dj-ent-t" onclick="viewTrade(${t.id})"><span${txt ? '' : ' class="none"'}>${txt ? escHtml(txt) : 'Sin notas'}</span></button>
-          <div class="dj-ent-f"><span><b style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</b>${dir(t)}</span>${t.reviewed ? `<span class="dj-ok">${DJ_OK}Revisada${t.rating ? ' ' + t.rating + '/5' : ''}</span>` : `<button type="button" class="rv-primary" onclick="djReview(${t.id})">Revisar</button>`}</div>
-        </div></article>`;
-    }).join('');
+    // Al final, el mes anterior con operaciones
+    const old = trades.filter(t => t.date && t.date < list[0].date.slice(0, 7)).sort(byNewest)[0];
+    const om = old ? new Date(old.date + 'T12:00:00').toLocaleDateString('es-ES', { month: 'long' }) : '';
+    box.innerHTML = list.map(t => `<button type="button" class="dj-ent" data-d="${escHtml(t.date)}" onclick="djSelect(${t.id})">
+        ${djImgs(t).length ? `<span class="dj-shot"><img data-t="${t.id}" alt=""></span>` : ''}
+        <span class="dj-ent-f"><b>${dia(t)}</b><span>${new Date(t.date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '')}</span>${dot(t)}<span class="dj-row-u" style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</span></span></button>`).join('')
+      + (old ? `<button type="button" class="rv-ghost dj-old" onclick="djMonthOf(${old.id})">${om.charAt(0).toUpperCase() + om.slice(1)}</button>` : '');
     // Las capturas se cargan al acercarse a la pantalla (pesan mucho todas a la vez)
     const load = im => { const t = trades.find(x => String(x.id) === im.dataset.t); if (t) im.src = djImgs(t)[0]; };
     if (DJ.io) DJ.io.disconnect();
     DJ.io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { load(e.target); DJ.io.unobserve(e.target); } }), { rootMargin: '600px' });
     box.querySelectorAll('img[data-t]').forEach(im => DJ.io.observe(im));
-    return;
+  } else {
+    box.innerHTML = list.map(t => `<button type="button" class="dj-row${t.id === DJ.sel ? ' sel' : ''}" aria-current="${t.id === DJ.sel}" onclick="djSelect(${t.id})"><span class="dj-row-n">${dia(t)}</span>${dot(t)}<span class="dj-row-u" style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</span></button>`).join('');
   }
-  box.innerHTML = list.map((t, i) => {
-    const same = i > 0 && list[i - 1].date === t.date;
-    return `<button type="button" class="dj-row${t.id === DJ.sel ? ' sel' : ''}" aria-current="${t.id === DJ.sel}" onclick="djSelect(${t.id})">
-      <span class="dj-row-n">${same ? '' : parseInt(String(t.date).slice(8), 10)}</span>
-      <span class="dj-row-t">${dir(t)}<span>${wd(t)}, ${t.reviewed ? 'revisada' : '<em class="pend" style="font-style:normal">por revisar</em>'}</span></span>
-      <span class="dj-row-u" style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</span></button>`;
-  }).join('');
-  const t = list.find(x => x.id === DJ.sel);
-  renderDjMain(t);
-  renderDjRev(t);
+  djOpen(list.find(x => x.id === DJ.sel));
 }
+// Pinta la operación abierta (en el móvil, solo cuando se ha entrado en ella)
+function djOpen(t) {
+  if (djMQ.matches && !DJ.op) { document.getElementById('dj-main').innerHTML = ''; document.getElementById('dj-rev').innerHTML = ''; return; }
+  renderDjMain(t); renderDjRev(t);
+}
+function djMonthOf(id) {
+  const t = trades.find(x => x.id === id); if (!t) return;
+  djShow(t); renderCalendar(); renderTrades();
+  document.querySelector('.content').scrollTop = 0;
+}
+window.djMonthOf = djMonthOf;
 
 // Recorrido del precio cuando la operación no tiene captura
 function djPath(t) {
@@ -4230,54 +4149,108 @@ function djPath(t) {
   const dn = {}; pts.slice().sort((p, q) => x(p[1]) - x(q[1])).forEach((p, i) => { dn[p[0]] = i % 2 === 1; });
   return `<div class="dj-path" role="img" aria-label="${pts.map(p => p[0] + ' ' + p[1]).join(', ')}"><i class="dj-path-l"></i><i class="dj-path-f" style="left:${a}%;width:${w}%;background:${resColor(t)}"></i>${pts.map(p => `<i class="dj-path-p ${p[2]}${dn[p[0]] ? ' dn' : ''}" style="left:${x(p[1])}%${p[2] === 'ex' ? ';border-color:' + resColor(t) : ''}"><span style="font-style:normal">${p[0]}</span></i>`).join('')}</div>`;
 }
-// cola: la misma operación dentro de Revisar (con el mes y sin botones de edición)
-function renderDjMain(t, el = document.getElementById('dj-main'), cola = false) {
+// La operación, con lo secundario plegado (nota entera, precios, feedback). cola: nº de pendientes si está en Revisar
+const DJ_FOLD = { note: ['Leer entera', 'Cerrar nota'], px: ['Precios', 'Cerrar precios'], ai: ['Feedback IA', 'Cerrar feedback'] };
+function renderDjMain(t, el = document.getElementById('dj-main'), cola = 0) {
   if (!el) return;
-  const imgs = djImgs(t);
-  if (DJ.imgOf !== t.id) { DJ.imgOf = t.id; DJ.img = 0; }
+  const imgs = djImgs(t), mob = djMQ.matches;
+  if (DJ.of !== t.id) { DJ.of = t.id; DJ.img = 0; DJ.o = {}; }
   if (DJ.img >= imgs.length) DJ.img = 0;
   const dt = t.date ? new Date(t.date + 'T12:00:00') : null;
-  let day = dt ? dt.toLocaleDateString('es-ES', { weekday: 'long' }) + ' ' + dt.getDate() + (cola ? ' de ' + dt.toLocaleDateString('es-ES', { month: 'long' }) : '') : 'sin fecha';
+  // El mes solo hace falta cuando la lista no lo dice
+  const lejos = DJ.q && !cola, corto = mob && (cola || lejos);
+  let day = dt ? dt.toLocaleDateString('es-ES', { weekday: corto ? 'short' : 'long' }).replace('.', '') + ' ' + dt.getDate() + (corto ? ' ' + dt.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '') : lejos ? ' de ' + dt.toLocaleDateString('es-ES', { month: 'long' }) : '') : 'sin fecha';
   day = day.charAt(0).toUpperCase() + day.slice(1);
   const strat = (t.checklist && t.checklist.stratName) || t.setup || '';
-  const what = [t.pair && t.pair !== 'MCL1!' ? t.pair : '', `${isLongT(t) ? 'Long' : 'Short'}${t.size ? ', ' + t.size + (Number(t.size) === 1 ? ' contrato' : ' contratos') : ''}`, strat].filter(Boolean).map(escHtml).join(' · ');
   const sl = num(t.sl), slF = num(t.slFinal), moved = sl !== null && slF !== null && slF !== sl;
   const px = v => (String(v).split('.')[1] || '').length < 2 ? v.toFixed(2) : String(v);
+  const tx = (k, v) => v ? `<div>${k}<b class="tx">${escHtml(v)}</b></div>` : '';
   const lv = (k, v, c) => v === null ? '' : `<div>${k}<b${c ? ` style="color:${c}"` : ''}>${px(v)}</b></div>`;
-  const notes = String(t.notes || '').trim();
-  const why = t.guide
-    ? NT_GUIDE.filter(([k]) => t.guide[k]).map(([k, , label]) => `<div><h3>${label}</h3><p>${escHtml(t.guide[k])}</p></div>`).join('')
-    : notes ? `<div><h3>Notas</h3><p>${escHtml(notes)}</p></div>` : `<div><p class="none">Sin notas. <button type="button" class="rv-link" onclick="editTrade(${t.id})">Escribe por qué entraste</button></p></div>`;
-  el.innerHTML = (imgs.length
-    ? `<button type="button" class="dj-shot" onclick="djZoom(${t.id},${DJ.img})" aria-label="Ampliar captura"><img data-i="${DJ.img}" alt="Captura de la operación"></button>${imgs.length > 1 ? `<div class="dj-thumbs">${imgs.map((_, i) => `<button type="button" class="${i === DJ.img ? 'on' : ''}" onclick="djImg(${i})" aria-label="Ver captura ${i + 1}"><img data-i="${i}" alt=""></button>`).join('')}</div>` : ''}`
-    : `<div class="dj-noshot">${djPath(t)}<div class="dj-noshot-t">Sin captura. <button type="button" class="rv-link" onclick="editTrade(${t.id})">Añadir una</button></div></div>`)
-    + `<div class="dj-when"><h2>${day}</h2><span>${what}</span></div>
-      <div class="dj-lvs">${lv('Stop', sl)}${moved ? lv('Stop final', slF, 'var(--t-amb)') : ''}${lv('Entrada', num(t.entry))}${lv('Salida', num(t.exit))}${lv('Objetivo', num(t.tp))}<div>Resultado<b style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</b></div></div>
-    <div class="dj-why">${why}</div>`
-    + (cola ? '' : `<div data-ai="${t.id}">${aiHtml(t)}</div><div class="dj-acts"><button type="button" class="rv-ghost" onclick="editTrade(${t.id})">Editar</button><button type="button" class="rv-ghost" data-aib="${t.id}" onclick="aiAsk(${t.id})"${aiHtml(t) ? ' hidden' : ''}>Feedback IA</button><button type="button" class="rv-ghost del" onclick="deleteTrade(${t.id})">Eliminar</button></div>`);
+  const parts = t.guide ? NT_GUIDE.filter(([k]) => t.guide[k]).map(([k, , label]) => [label, t.guide[k]]) : String(t.notes || '').trim() ? [['', String(t.notes).trim()]] : [];
+  const fold = k => `<button type="button" class="rv-link" data-o="${k}" onclick="djFoldTo('${k}')"></button>`;
+  const item = (label, fn, cls = '', attr = '') => `<button type="button" role="menuitem"${cls ? ` class="${cls}"` : ''}${attr} onclick="djMenu();${fn}">${label}</button>`;
+  const ai = aiHtml(t);
+  el.innerHTML = `<div class="dj-when"><button type="button" class="dj-back" aria-label="Volver a la lista" onclick="djBack()">${ICO_BACK}</button><h2>${day}</h2><b style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</b></div>`
+    + (imgs.length
+      ? `<div class="dj-pic"><button type="button" class="dj-shot" onclick="djZoom(${t.id},${DJ.img})" aria-label="Ampliar captura"><img data-i="${DJ.img}" alt="Captura de la operación"></button>${imgs.length > 1 ? `<div class="dj-thumbs">${imgs.map((_, i) => `<button type="button" class="${i === DJ.img ? 'on' : ''}" onclick="djImg(${i})" aria-label="Ver captura ${i + 1}"><img data-i="${i}" alt=""></button>`).join('')}</div>` : ''}</div>`
+      : `<div class="dj-pic dj-noshot">${djPath(t)}<button type="button" class="rv-link" onclick="editTrade(${t.id})">Añadir captura</button></div>`)
+    + `<div class="dj-txt">${parts.length ? `<p class="dj-n1">${escHtml(parts.map(p => p[1]).join(' '))}</p><div class="dj-why">${parts.map(([l, x]) => `<div>${l ? `<h3>${l}</h3>` : ''}<p>${escHtml(x)}</p></div>`).join('')}</div>` : ''}
+      <div class="dj-more">${parts.length ? fold('note') : `<button type="button" class="rv-link" onclick="editTrade(${t.id})">Añadir nota</button>`}${fold('px')}<span data-ail="${t.id}"${ai ? '' : ' hidden'}>${fold('ai')}</span>
+        <div class="dj-mn"><button type="button" class="dj-ib" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false" onclick="djMenu(this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
+          <div class="dj-pop" role="menu" hidden>${cola > 1 ? item('Saltar', 'rvSkip()') : ''}${item('Editar', `editTrade(${t.id})`)}${item('Feedback IA', `djAskAi(${t.id})`, '', ` data-aib="${t.id}"${ai ? ' hidden' : ''}`)}${t.reviewed ? item('Dejar por revisar', 'djUnreview()') : ''}${item('Eliminar', `deleteTrade(${t.id})`, 'del')}</div></div></div>
+      <div class="dj-lvs">${tx('Par', t.pair && t.pair !== 'MCL1!' ? t.pair : '')}${tx('Dirección', isLongT(t) ? 'Long' : 'Short')}${tx('Contratos', t.size)}${lv('Entrada', num(t.entry))}${lv('Salida', num(t.exit))}${lv('Stop', sl)}${moved ? lv('Stop final', slF, 'var(--t-amb)') : ''}${lv('Objetivo', num(t.tp))}${tx('Estrategia', strat)}</div>
+      <div class="dj-ai" data-ai="${t.id}">${ai}</div></div>`;
   el.querySelectorAll('img[data-i]').forEach(im => { im.src = imgs[im.dataset.i]; });
+  djFolds(el, parts.length > 1);
+}
+// Aplica qué está desplegado. "Leer entera" solo sale si la nota no cabe en dos líneas
+function djFolds(el, varias) {
+  if (varias !== undefined) el._varias = varias;
+  const n = el.querySelector('.dj-n1'), mob = djMQ.matches;
+  Object.keys(DJ_FOLD).forEach(k => el.classList.toggle('o-' + k, !!DJ.o[k]));
+  if (n && !mob && !DJ.o.note) el._corta = !el._varias && n.scrollHeight <= n.clientHeight + 1;
+  Object.keys(DJ_FOLD).forEach(k => {
+    const on = !!DJ.o[k], b = el.querySelector(`[data-o="${k}"]`);
+    if (!b) return;
+    b.textContent = mob && k === 'note' ? (on ? 'Cerrar nota' : 'Nota') : DJ_FOLD[k][on ? 1 : 0];
+    b.setAttribute('aria-expanded', on);
+    if (k === 'note') b.hidden = !mob && !!el._corta;
+  });
+}
+function djMainEl() { return document.getElementById(document.body.getAttribute('data-page') === 'revisar' ? 'rv-main' : 'dj-main'); }
+function djFoldTo(k) { DJ.o[k] = !DJ.o[k]; djFolds(djMainEl()); }
+function djAskAi(id) { DJ.o.ai = true; djFolds(djMainEl()); aiAsk(id); }
+function djRefit() { const el = djMainEl(); if (el && el.firstChild) djFolds(el); }
+window.addEventListener('resize', djRefit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(djRefit);
+// Menú "···": sin botón, lo cierra
+function djMenu(b) {
+  document.querySelectorAll('.dj-pop').forEach(p => {
+    const o = p.previousElementSibling, abrir = o === b && p.hidden;
+    p.hidden = !abrir; o.setAttribute('aria-expanded', abrir);
+  });
+}
+document.addEventListener('click', e => { if (!e.target.closest('.dj-mn')) djMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') djMenu(); });
+window.djFoldTo = djFoldTo; window.djAskAi = djAskAi; window.djMenu = djMenu;
+
+// Los tres errores que más marcas van a la vista; el resto, en "Más"
+function rvTopMistakes() {
+  const cnt = {};
+  trades.forEach(t => (t.mistakes || []).forEach(m => { cnt[m] = (cnt[m] || 0) + 1; }));
+  return MISTAKE_OPTIONS.concat(Object.keys(cnt).filter(m => !MISTAKE_OPTIONS.includes(m))).sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0)).slice(0, 3);
+}
+function rvDirty(t) {
+  const d = RV.draft; if (!d || RV.draftFor !== t.id) return false;
+  const items = (t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : [];
+  return d.rating !== (t.rating || 0) || d.lesson.trim() !== (t.lesson || '') || d.mistakes.slice().sort().join('|') !== (t.mistakes || []).slice().sort().join('|') || items.some((it, i) => !!it.checked !== !!d.checks[i]);
+}
+function djFootHtml(t, cola) {
+  if (cola) return `<button type="button" class="dj-save" onclick="rvSave()">${cola > 1 ? 'Siguiente' : 'Revisada'}</button>`;
+  if (t.reviewed && !rvDirty(t)) return `<div class="dj-ok">${DJ_OK}Revisada</div>`;
+  return `<button type="button" class="dj-save" onclick="djSave()">${t.reviewed ? 'Guardar' : 'Revisada'}</button>`;
 }
 // cola: nº de pendientes cuando se revisa una detrás de otra en Revisar
 function renderDjRev(t, el = document.getElementById('dj-rev'), cola = 0) {
   if (!el) return;
   const lid = cola ? 'rv-lesson' : 'dj-lesson';
-  const d = rvDraftFor(t);
+  const d = rvDraftFor(t), o = d.open;
   const items = (t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : [];
-  const opts = MISTAKE_OPTIONS.concat(d.mistakes.filter(m => !MISTAKE_OPTIONS.includes(m)));
+  const top = rvTopMistakes();
+  const opts = top.concat(MISTAKE_OPTIONS.filter(m => !top.includes(m)), d.mistakes.filter(m => !MISTAKE_OPTIONS.includes(m) && !top.includes(m)));
   window._rvOpts = opts;
   // Si llega una actualización mientras escribes la lección, no se pierde el cursor
   const old = document.getElementById(lid);
   const caret = old && document.activeElement === old ? old.selectionStart : null;
-  el.innerHTML = `<div class="dj-rev-h"><span>Revisión</span>${t.reviewed ? `<span class="dj-ok">${DJ_OK}Revisada</span>` : '<span>Por revisar</span>'}</div>
-    <section><h2>¿Cómo la ejecutaste?</h2><div class="rv-rates">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rv-rate${d.rating === n ? ' on' : ''}" aria-pressed="${d.rating === n}" onclick="rvRate(${n})">${n}</button>`).join('')}</div><div class="dj-scale"><span>Improvisada</span><span>Según el plan</span></div></section>
-    <section><h2>¿Qué falló?</h2><div class="rv-chips">${opts.map((m, i) => `<button type="button" class="rv-chip${d.mistakes.includes(m) ? ' on' : ''}" aria-pressed="${d.mistakes.includes(m)}" onclick="rvToggleMistake(${i})">${escHtml(m)}</button>`).join('')}</div></section>
-    ${items.length ? `<section><h2>Checklist<span>${d.checks.filter(Boolean).length} de ${items.length}</span></h2>${items.map((it, i) => `<label class="rv-check"><input type="checkbox" ${d.checks[i] ? 'checked' : ''} onchange="rvToggleCheck(${i})"><span>${escHtml(it.rule || it.text || '')}</span></label>`).join('')}</section>` : ''}
-    <section><h2><label for="${lid}">Lección</label></h2><textarea id="${lid}" class="dj-ta" maxlength="240" placeholder="Una frase para la próxima vez" oninput="rvLesson(this.value)">${escHtml(d.lesson)}</textarea></section>
-    <div class="dj-foot">${cola
-      ? `<div class="dj-next">${cola > 1 ? '<button type="button" class="rv-ghost" onclick="rvSkip()">Saltar</button>' : ''}<button type="button" class="dj-save" onclick="rvSave()">${cola > 1 ? 'Guardar y siguiente' : 'Guardar'}</button></div>`
-      : `<button type="button" class="dj-save" onclick="djSave()">${t.reviewed ? 'Guardar cambios' : 'Marcar como revisada'}</button>`}
-    ${t.reviewed ? '<button type="button" class="rv-link dj-unrev" onclick="djUnreview()">Volver a dejarla por revisar</button>' : ''}</div>`;
-  if (caret !== null) { const n = document.getElementById(lid); n.focus(); n.setSelectionRange(caret, caret); }
+  const foldB = (k, label, side) => `<button type="button" class="dj-fold" aria-expanded="${!!o[k]}" onclick="rvFold('${k}')"><span>${label}</span>${side}</button>`;
+  const ico = p => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const chev = ico('<polyline points="6 9 12 15 18 9"/>');
+  el.innerHTML = `<section><h2>¿Cómo la ejecutaste?</h2><div class="rv-rates">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rv-rate${d.rating === n ? ' on' : ''}" aria-label="${n} de 5" aria-pressed="${d.rating === n}" onclick="rvRate(${n})">${n}</button>`).join('')}</div></section>
+    <section><h2>¿Qué falló?</h2><div class="rv-chips">${opts.map((m, i) => o.more || i < 3 || d.mistakes.includes(m) ? `<button type="button" class="rv-chip${d.mistakes.includes(m) ? ' on' : ''}" aria-pressed="${d.mistakes.includes(m)}" onclick="rvToggleMistake(${i})">${escHtml(m)}</button>` : '').join('')}<button type="button" class="rv-chip" aria-expanded="${!!o.more}" onclick="rvFold('more')">${o.more ? 'Menos' : 'Más'}</button></div></section>
+    <div class="dj-folds">${items.length ? foldB('chk', 'Checklist', `<b>${d.checks.filter(Boolean).length}/${items.length}</b>${chev}`) + (o.chk ? `<div class="dj-fold-b">${items.map((it, i) => `<label class="rv-check"><input type="checkbox" ${d.checks[i] ? 'checked' : ''} onchange="rvToggleCheck(${i})"><span>${escHtml(reglaCorta(it.rule || it.text || ''))}</span></label>`).join('')}</div>` : '') : ''}
+      ${foldB('les', 'Lección', d.lesson && !o.les ? `<em>${escHtml(d.lesson)}</em>${chev}` : o.les ? chev : ico('<path d="M12 5v14M5 12h14"/>'))}${o.les ? `<div class="dj-fold-b"><textarea id="${lid}" class="dj-ta" maxlength="240" aria-label="Lección" oninput="rvLesson(this.value)">${escHtml(d.lesson)}</textarea></div>` : ''}</div>
+    <div class="dj-foot">${djFootHtml(t, cola)}</div>`;
+  if (caret !== null) { const n = document.getElementById(lid); if (n) { n.focus(); n.setSelectionRange(caret, caret); } }
 }
 // Los controles de revisión valen para Revisar y para el panel del Diario
 function rvRefresh() {
@@ -4289,12 +4262,23 @@ function rvRefresh() {
 function setPatPeriod(p) { patPeriod = p; renderPatrones(); }
 window.setPatPeriod = setPatPeriod;
 
-// El error más marcado, dicho en una frase
+// El error más marcado, dicho en una frase corta
 const PT_FRASE = {
-  'FOMO': 'Entras por FOMO.', 'Salí demasiado pronto': 'Sales demasiado pronto.', 'No respeté el SL': 'No respetas el stop.',
-  'Overtrade': 'Operas de más.', 'Revenge trading': 'Haces revenge trading.', 'Setup no válido': 'Entras en setups no válidos.',
-  'Mala gestión del riesgo': 'Gestionas mal el riesgo.', 'Entré demasiado tarde': 'Entras demasiado tarde.', 'No esperé confirmación': 'No esperas la confirmación.'
+  'FOMO': 'Entras por FOMO', 'Salí demasiado pronto': 'Sales demasiado pronto', 'No respeté el SL': 'No respetas el stop',
+  'Overtrade': 'Operas de más', 'Revenge trading': 'Haces revenge trading', 'Setup no válido': 'Entras en setups no válidos',
+  'Mala gestión del riesgo': 'Gestionas mal el riesgo', 'Entré demasiado tarde': 'Entras demasiado tarde', 'No esperé confirmación': 'No esperas la confirmación'
 };
+// Etiqueta corta de cada motivo de salida: agrupa también las redacciones antiguas de la misma regla
+const PT_SAL = [[/safety ?line|\bSL\b/i, 'Safety line'], [/nivel clave|soporte|resistencia/i, 'Nivel clave'], [/satisfech/i, 'Satisfecho']];
+function ptSalida(k) { const r = PT_SAL.find(([re]) => re.test(k)); return r ? r[1] : reglaCorta(k); }
+// Barras de resultado medio desde el cero. max y min son comunes a los dos gráficos
+function ptBars(rows, max, min) {
+  const span = (max - min) || 1, z = max / span * 100;
+  return `<div class="pt-bars">${rows.map(([l, n, v]) => {
+    const u = Math.round(v), ops = n + (n === 1 ? ' operación' : ' operaciones');
+    return `<button type="button" class="pt-b" aria-label="${escHtml(l)}: ${fmtUsd(v)} de media en ${ops}"><span class="pt-bx" style="--z:${z.toFixed(2)}%;--h:${(Math.abs(v) / span * 100).toFixed(2)}%;color:${u > 0 ? C_WIN : u < 0 ? C_LOSS : C_FLAT}"><i class="${v < 0 ? 'dn' : 'up'}" style="height:var(--h)"></i><b>${fmtUsd(v)}</b></span><small><span>${escHtml(l)}</span><span>${ops}</span></small></button>`;
+  }).join('')}</div>`;
+}
 function patPool(p) {
   const days = { '30d': 30, '3m': 92, 'all': null }[p];
   if (!days) return trades.slice();
@@ -4305,62 +4289,49 @@ function renderPatrones() {
   if (!document.getElementById('page-patrones')) return;
   const per = patPeriod || (patPool('3m').length >= 10 ? '3m' : 'all');
   const pool = patPool(per);
-  document.querySelectorAll('#pat-period button').forEach(b => { const on = b.dataset.p === per; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   const g = id => document.getElementById(id);
+  g('pat-period').value = per;
   const big = g('pat-big');
   g('pat-cols').hidden = g('pat-res').hidden = !pool.length;
   if (!pool.length) {
-    big.innerHTML = trades.length ? `Sin operaciones. <span>No has registrado ninguna en este periodo.</span><button type="button" class="rv-ghost" onclick="setPatPeriod('all')">Ver todas</button>` : 'Aún no hay patrones. <span>Aparecerán cuando registres operaciones.</span>';
+    big.innerHTML = trades.length ? `Sin operaciones<button type="button" class="rv-ghost" onclick="setPatPeriod('all')">Ver todas</button>` : 'Aún no hay patrones';
     return;
   }
 
   const pnlOf = t => Number(t.pnl) || 0;
   const avgPnl = list => list.length ? list.reduce((a, t) => a + pnlOf(t), 0) / list.length : null;
   const colOf = v => v === null ? C_FLAT : Math.round(v) > 0 ? C_WIN : Math.round(v) < 0 ? C_LOSS : C_FLAT;
-  const ops = n => n + (n === 1 ? ' operación' : ' operaciones');
-  const row = (label, list) => { const a = avgPnl(list); return `<div class="pt-r"><span>${label}<span>${ops(list.length)}</span></span><b style="color:${colOf(a)}">${a === null ? '—' : fmtUsd(a)}</b></div>`; };
 
   // ── Errores: cuántas veces se marca cada uno ──
   const cnt = {};
   pool.forEach(t => (t.mistakes || []).forEach(m => { cnt[m] = (cnt[m] || 0) + 1; }));
   const errs = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
   const top = errs[0];
-  big.innerHTML = top && top[1] >= 2
-    ? `${escHtml(PT_FRASE[top[0]] || top[0] + '.')} <span>Lo has marcado en ${top[1]} de tus ${ops(pool.length)}.</span>`
-    : 'Aún no se repite nada. <span>Marca qué falló al revisar y aquí verás tu patrón más claro.</span>';
-  g('pat-errs').innerHTML = `<h2>Errores que más repites</h2><p class="pt-sub">${errs.length ? 'Veces que los has marcado' : 'No has marcado errores en este periodo.'}</p>`
-    + errs.slice(0, 5).map(([m, n], i) => `<div class="pt-e${i ? '' : ' top'}"><span>${escHtml(m)}</span><i style="width:${n / top[1] * 100}%"></i><b>${n}</b></div>`).join('');
+  big.textContent = top && top[1] >= 2 ? PT_FRASE[top[0]] || top[0] : 'Aún no se repite nada';
+  // Cada tarjeta sale solo si tiene datos
+  const card = (id, title, html) => { const el = g(id); el.hidden = !html; el.innerHTML = html ? `<h2>${title}</h2>${html}` : ''; };
+  card('pat-errs', 'Errores', errs.slice(0, 5).map(([m, n], i) => `<div class="pt-e${i ? '' : ' top'}"><span>${escHtml(m)}</span><i style="width:${n / top[1] * 100}%"></i><b>${n}</b></div>`).join(''));
 
-  // ── Cómo sales: resultado medio según las reglas de salida marcadas ──
+  // ── Resultado medio según el motivo de salida marcado y según la ejecución ──
   const ex = {};
-  pool.forEach(t => ((t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : []).forEach(it => {
-    const k = String(it.rule || it.text || '').trim();
-    if (it.checked && it.category === 'Exit Criteria' && k) (ex[k] = ex[k] || []).push(t);
-  }));
-  const exName = k => escHtml(reglaCorta(k));
-  const exits = Object.entries(ex).sort((a, b) => b[1].length - a[1].length).slice(0, 4).sort((a, b) => avgPnl(a[1]) - avgPnl(b[1]));
-  g('pat-exits').innerHTML = `<h2>Cómo sales</h2><p class="pt-sub">${exits.length ? 'Resultado medio según el motivo' : 'Marca el motivo de salida en el checklist y lo verás aquí.'}</p>` + exits.map(([k, l]) => row(exName(k), l)).join('');
+  pool.forEach(t => new Set(((t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : [])
+    .filter(it => it.checked && it.category === 'Exit Criteria').map(it => ptSalida(String(it.rule || it.text || '').trim())).filter(Boolean))
+    .forEach(k => (ex[k] = ex[k] || []).push(t)));
+  const bar = ([k, l]) => [k, l.length, avgPnl(l)];
+  const exits = Object.entries(ex).sort((a, b) => b[1].length - a[1].length).slice(0, 4).map(bar).sort((a, b) => a[2] - b[2]);
+  const rated = (a, b) => pool.filter(t => Number(t.rating) >= a && Number(t.rating) <= b);
+  const disc = [['1–2', rated(1, 2)], ['3', rated(3, 3)], ['4–5', rated(4, 5)]].filter(x => x[1].length).map(bar);
+  const vals = exits.concat(disc).map(x => x[2]), max = Math.max(0, ...vals), min = Math.min(0, ...vals);
+  card('pat-exits', 'Salidas', exits.length ? ptBars(exits, max, min) : '');
+  card('pat-disc', 'Ejecución', disc.length ? ptBars(disc, max, min) : '');
+  g('pat-cols').hidden = !errs.length && !exits.length && !disc.length;
 
-  // ── ¿La disciplina paga? ──
-  const pr = pool.filter(t => Number(t.rating) > 0);
-  const lo = pr.filter(t => Number(t.rating) <= 2), mid = pr.filter(t => Number(t.rating) === 3), hi = pr.filter(t => Number(t.rating) >= 4);
-  const aLo = avgPnl(lo), aMid = avgPnl(mid), aHi = avgPnl(hi);
-  let msg;
-  if (!pr.length) msg = 'Valora la ejecución al revisar y aquí verás si te compensa.';
-  else if (lo.length < 2 || mid.length + hi.length < 2) msg = 'Aún hay pocas operaciones valoradas para saberlo.';
-  else if (mid.length && hi.length && aLo < aMid && aMid < aHi) msg = 'Sí. Cuanto mejor ejecutas, mejor resultado medio.';
-  else if (avgPnl(mid.concat(hi)) > aLo) msg = 'Sí. De media, las improvisadas salen peor que el resto.';
-  else msg = 'Todavía no. Ejecutar bien aún no se nota en el resultado.';
-  g('pat-disc').innerHTML = `<h2>¿La disciplina paga?</h2><p class="pt-sub">${msg}</p>` + (pr.length ? row('Ejecución 1 o 2', lo) + row('Ejecución 3', mid) + row('Ejecución 4 o 5', hi) : '');
-
-  // ── Resultado ──
-  const aw = avgPnl(pool.filter(t => t.result === 'win')), al = avgPnl(pool.filter(t => t.result === 'loss'));
+  // ── Resultado acumulado ──
   const total = pool.reduce((a, t) => a + pnlOf(t), 0);
-  const usd = v => v === null ? '—' : fmtUsd(v);
-  g('pat-stats').innerHTML = `<h2>Resultado</h2><div class="pt-st"><div>Acumulado<b>${usd(total)}</b></div><div>Por operación<b>${usd(avgPnl(pool))}</b></div><div>Avg win<b>${usd(aw)}</b></div><div>Avg loss<b>${usd(al)}</b></div></div>`;
+  g('pat-stats').innerHTML = `<div class="pt-tot" style="color:${colOf(total)}">${fmtUsd(total)}</div>`;
   const asc = pool.slice().sort((a, b) => (tradeTs(a) - tradeTs(b)) || ((a.id || 0) - (b.id || 0)));
   const tEl = g('pat-trend');
-  if (asc.length < 2) { tEl.innerHTML = '<p class="rv-muted">Necesitas al menos 2 operaciones en este periodo para ver la tendencia.</p>'; return; }
+  if (asc.length < 2) { tEl.innerHTML = ''; return; }
   const pts = [0]; let acc = 0;
   asc.forEach(t => { acc += pnlOf(t); pts.push(acc); });
   const W = 600, H = 140, pad = 8;
@@ -4374,8 +4345,7 @@ function renderPatrones() {
       <line x1="0" y1="${y(0)}" x2="${W}" y2="${y(0)}" style="stroke:var(--t-bd)" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
       <polyline points="${line}" fill="none" style="stroke:${colOf(acc)}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
     </svg>
-    <i class="pt-hl"></i><i class="pt-dot"></i><div class="pt-tip"></div></div>
-    <div class="pt-axis"><span>${formatShortDate(asc[0].date)}</span><span>${formatShortDate(asc[asc.length - 1].date)}</span></div>`;
+    <i class="pt-hl"></i><i class="pt-dot"></i><div class="pt-tip"></div></div>`;
 }
 function ptTrendHover(e) {
   const w = e.currentTarget, d = window._ptTr;
@@ -4402,115 +4372,7 @@ window.ptTrendHover = ptTrendHover; window.ptTrendLeave = ptTrendLeave;
 
 // ═══ MÓVIL (prototipo) ═══
 const CAT_ES = { 'Market Context': 'Contexto', 'Entry Criteria': 'Entrada', 'Exit Criteria': 'Salida' };
-const ICO_CHEV = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="stroke:var(--t-faint)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg>';
 const ICO_BACK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg>';
-const ICO_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17 19 7"></polyline></svg>';
-
-function rvmOpen(id) { RV.sel = id; RV.mobile = true; renderRevisar(); const c = document.querySelector('.content'); if (c) c.scrollTop = 0; }
-function rvmBack() { RV.mobile = false; renderRevisar(); const c = document.querySelector('.content'); if (c) c.scrollTop = 0; }
-function rvmAll() { goTo('diario'); setFilter('pending'); }
-window.rvmOpen = rvmOpen; window.rvmBack = rvmBack; window.rvmAll = rvmAll;
-
-function renderRevisarMobile(pending, week, weekRev) {
-  const home = document.getElementById('rvm-home'), det = document.getElementById('rvm-detail');
-  if (!home || !det) return;
-  const page = document.getElementById('page-revisar');
-  const showDetail = RV.mobile && pending.some(t => t.id === RV.sel);
-  if (!showDetail) RV.mobile = false;
-  page.classList.toggle('rvm-on', showDetail);
-  document.body.classList.toggle('rvm-open', showDetail && document.body.getAttribute('data-page') === 'revisar');
-
-  const now = new Date();
-  const ds = now.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' });
-  document.getElementById('rvm-date').textContent = ds.charAt(0).toUpperCase() + ds.slice(1);
-  document.getElementById('rvm-week').textContent = 'Semana ' + isoWeek(now);
-
-  // Progreso
-  const left = week.length - weekRev;
-  const segs = week.length && week.length <= 20
-    ? `<div class="rvm-segs">${week.map((_, i) => `<span class="${i < weekRev ? 'on' : ''}"></span>`).join('')}</div>`
-    : `<div class="rv-bar"><i style="width:${week.length ? Math.round(weekRev / week.length * 100) : 0}%"></i></div>`;
-  const msg = !week.length ? 'Esta semana aún no has registrado operaciones.'
-    : left ? `Te quedan <b>${left}</b>. Revísalas antes del lunes para que entren en tus patrones.`
-    : 'Has revisado todas las de esta semana.';
-  document.getElementById('rvm-prog').innerHTML = `<div class="rvm-prog-top"><span>Revisadas esta semana</span><b>${weekRev} / ${week.length}</b></div>${segs}<p>${msg}</p>`;
-
-  // Pendientes (las 4 más recientes)
-  const top = pending.slice(0, 4);
-  pendList(document.getElementById('rvm-list'), top, pending, 'rvmOpen', '<div class="rvm-empty">No tienes operaciones pendientes.</div>');
-
-  // Foco
-  const fEl = document.getElementById('rvm-focus');
-  const fOpts = focusOptions(); window._focusOpts = fOpts;
-  const fTog = `<button type="button" class="rv-link" aria-expanded="${RV.focusPick}" onclick="rvFocusToggle()">${RV.focusPick ? 'Cerrar' : weeklyFocus && weeklyFocus.mistake ? 'Cambiar' : 'Elegir otro'}</button>`;
-  if (weeklyFocus && weeklyFocus.mistake) {
-    const since = weeklyFocus.setAt || '0000-00-00';
-    const pool = trades.filter(t => t.reviewed && (t.date || '') >= since).sort(byNewest).slice(0, 6).reverse();
-    const ok = pool.filter(t => !(t.mistakes || []).includes(weeklyFocus.mistake)).length;
-    const dots = pool.map(t => `<span class="${(t.mistakes || []).includes(weeklyFocus.mistake) ? 'bad' : 'ok'}"></span>`).join('');
-    fEl.innerHTML = `<div class="rv-focus-row"><div class="rvm-focus-k">Foco de la semana</div>${fTog}</div><div class="rvm-focus-t">Evitar «${escHtml(weeklyFocus.mistake)}»</div>
-      <div class="rvm-focus-b"><div class="rvm-dots">${dots}</div><span>${pool.length ? `Cumplido ${ok} de ${pool.length}` : 'Aún sin revisadas'}</span></div>${RV.focusPick ? focusPickerHtml(fOpts) : ''}`;
-  } else {
-    fEl.innerHTML = `<div class="rv-focus-row"><div class="rvm-focus-k">Foco de la semana</div>${fTog}</div><div class="rvm-focus-t">Sin foco</div>${RV.focusPick ? focusPickerHtml(fOpts) : focusSuggestHtml(fOpts)}`;
-  }
-
-  // Repites (últimos 30 días)
-  const lim = new Date(); lim.setDate(lim.getDate() - 30); const ls = fmtDate(lim);
-  const cnt = {};
-  trades.filter(t => (t.date || '') >= ls).forEach(t => (t.mistakes || []).forEach(m => { cnt[m] = (cnt[m] || 0) + 1; }));
-  const rep = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 2);
-  document.getElementById('rvm-rep').innerHTML = rep.length
-    ? `<span class="rvm-rep-l">Repites:</span>${rep.map(([m, n]) => `<span class="rvm-chip">${escHtml(m)} · ${n}</span>`).join('')}<button type="button" class="rv-link rvm-rep-a" onclick="goTo('patrones')">Patrones</button>`
-    : '';
-
-  // Revisión a pantalla completa
-  if (!showDetail) { det.innerHTML = ''; return; }
-  const t = pending.find(x => x.id === RV.sel);
-  const d = rvDraftFor(t);
-  const idx = pending.findIndex(x => x.id === t.id) + 1;
-  const strat = (t.checklist && t.checklist.stratName) || t.setup || '';
-  const ago = daysAgo(t);
-  const when = whenLabel(t) + (ago !== null && ago < 7 && t.date ? ' · ' + formatShortDate(t.date) : '');
-  const meta = [when, sessionName(t.session), strat].filter(Boolean).map(escHtml).join(' · ');
-  const pill = t.result === 'win' ? 'win' : t.result === 'loss' ? 'loss' : 'be';
-  const sl = num(t.sl), slF = num(t.slFinal);
-  const moved = sl !== null && slF !== null && slF !== sl;
-  const lvRow = (k, v, extra) => `<div class="rvm-lv"><span class="rvm-lv-k">${k}</span><span class="rvm-lv-v">${extra || ''}<span>${v === null || v === undefined || v === '' ? '—' : escHtml(v)}</span></span></div>`;
-  const items = (t.checklist && Array.isArray(t.checklist.items)) ? t.checklist.items : [];
-  const imgs = Array.isArray(t.images) ? t.images.filter(Boolean) : [];
-  window._rvImgs = imgs;
-  const notes = String(t.notes || '').trim();
-  const opts = MISTAKE_OPTIONS.concat(d.mistakes.filter(m => !MISTAKE_OPTIONS.includes(m)));
-  window._rvOpts = opts;
-
-  det.innerHTML = `
-    <div class="rvm-top"><button type="button" class="rvm-back" onclick="rvmBack()">${ICO_BACK}Revisar</button><span class="rvm-pos">${idx} de ${pending.length}</span></div>
-    <div class="rvm-d-title"><h1>${escHtml(t.pair || '—')}</h1><span style="color:${isLongT(t) ? C_LONG : C_SHORT}">${isLongT(t) ? 'Long' : 'Short'}</span></div>
-    <div class="rvm-d-meta">${meta}</div>
-    <div class="rvm-d-res"><span class="rvm-d-main" style="color:${resColor(t)}">${tradeMain(t)}</span><span class="rvm-pill ${pill}">${t.result === 'win' ? 'Win' : t.result === 'loss' ? 'Loss' : 'BE'}</span></div>
-    <section class="rvm-lvs">
-      ${lvRow('Entrada', t.entry)}${lvRow('Stop inicial', t.sl)}${lvRow('Stop final', t.slFinal, moved ? `<span class="rvm-moved">movido</span>` : '')}
-      ${lvRow('Objetivo', t.tp)}${lvRow('Salida', t.exit)}
-    </section>
-    ${moved ? `<p class="rvm-warn">El stop se movió ${Math.abs(slF - sl).toFixed(2)} puntos desde el inicial.</p>` : ''}
-    ${notes ? `<h2 class="rvm-h">Notas</h2><div class="rvm-notes">${notesHtml(t)}</div>` : ''}
-    ${imgs.length ? `<div class="rvm-imgs">${imgs.map((src, i) => `<button type="button" class="rv-img" onclick="rvImg(${i})" aria-label="Ampliar imagen ${i + 1}"><img src="${escHtml(src)}" alt=""></button>`).join('')}</div>` : ''}
-    <h2 class="rvm-h">Checklist ${items.length ? `<span>${d.checks.filter(Boolean).length} de ${items.length}</span>` : ''}</h2>
-    ${items.length ? `<div class="rvm-box">${items.map((it, i) => `<button type="button" class="rvm-chk" aria-pressed="${!!d.checks[i]}" onclick="rvToggleCheck(${i})">
-        <span class="rvm-cb${d.checks[i] ? ' on' : ''}">${d.checks[i] ? ICO_CHECK : ''}</span>
-        <span class="rvm-chk-t"><span>${escHtml(it.rule || it.text || '')}</span>${it.category ? `<span class="rvm-chk-c">${escHtml(CAT_ES[it.category] || it.category)}</span>` : ''}</span></button>`).join('')}</div>`
-      : '<p class="rv-muted">Esta operación no tiene estrategia asociada.</p>'}
-    <h2 class="rvm-h">¿Qué falló?</h2>
-    <div class="rvm-chips">${opts.map((m, i) => `<button type="button" class="rvm-mchip${d.mistakes.includes(m) ? ' on' : ''}" aria-pressed="${d.mistakes.includes(m)}" onclick="rvToggleMistake(${i})">${escHtml(m)}</button>`).join('')}</div>
-    <h2 class="rvm-h rvm-h-tight">¿Cómo la ejecutaste?</h2>
-    <p class="rvm-sub">Valora el proceso, no el resultado.</p>
-    <div class="rvm-rates">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="${d.rating === n ? 'on' : ''}" aria-pressed="${d.rating === n}" onclick="rvRate(${n})">${n}</button>`).join('')}</div>
-    <div class="rvm-scale"><span>Improvisada</span><span>Según el plan</span></div>
-    <label class="rvm-h" for="rvm-lesson">Lección</label>
-    <textarea id="rvm-lesson" class="rvm-ta" rows="3" maxlength="240" placeholder="Una frase que quieras recordar la próxima vez" oninput="rvLesson(this.value)">${escHtml(d.lesson)}</textarea>
-    <div class="rvm-bottom"><button type="button" class="rvm-save" onclick="rvSave()">Marcar como revisada</button></div>`;
-}
-
 // Calendario de P&L del Diario
 function renderDiarioMobileCal() {
   const el = document.getElementById('drm-cal');
@@ -4544,7 +4406,7 @@ function renderDiarioMobileCal() {
       ? `<button type="button" class="${cls}" onclick="djDay('${ds}')" title="${ttl}" aria-label="${escHtml(aria)}"><span class="drm-n">${d}</span>${amt}${hlab}</button>`
       : `<div class="${cls}"><span class="drm-n">${d}</span></div>`;
   }
-  el.innerHTML = `<div class="drm-tot"><span>Resultado del mes, ${nDays} ${nDays === 1 ? 'día' : 'días'}</span><b style="color:${tc}">${fmtUsd(total)}</b></div><div class="drm-grid">${cells}</div>`;
+  el.innerHTML = `<div class="drm-tot"><span>${nDays} ${nDays === 1 ? 'día' : 'días'}</span><b style="color:${tc}">${fmtUsd(total)}</b></div><div class="drm-grid">${cells}</div>`;
 }
 
 // ═══ CUENTA: lista de apartados + panel compacto ═══
