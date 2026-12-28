@@ -1439,8 +1439,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 .dj-empty button { border-radius: 999px; }
 
 @media (min-width: 769px) {
-  .dj { display: grid; grid-template-columns: var(--dj-l) minmax(0, 1fr) var(--dj-r); gap: clamp(28px, 2.3vw, 52px); align-items: start; --dj-l: clamp(236px, 13vw, 320px); --dj-r: clamp(330px, 19.8vw, 460px); }
-  .dj.cal-on, .dj.q-open { --dj-l: clamp(320px, 18vw, 420px); }
+  .dj { display: grid; grid-template-columns: var(--dj-l) minmax(0, 1fr) var(--dj-r); gap: clamp(28px, 2.3vw, 52px); align-items: start; --dj-l: clamp(270px, 15.2vw, 350px); --dj-r: clamp(330px, 19.8vw, 460px); }
   #page-diario, #page-revisar { padding-top: 0; padding-bottom: 0; }
   .dj-side, .dj-rev { position: sticky; top: 0; max-height: calc(100vh - 118px); overflow-y: auto; }
   .dj-rev { box-sizing: border-box; padding: 28px 26px 26px; border-radius: 22px; background: var(--t-surf); border: 1px solid var(--t-line); }
@@ -1454,23 +1453,23 @@ textarea.st-name:hover { border-color: var(--t-line); }
   .dj-main { display: flex; flex-direction: column; }
   .dj-pic { order: -1; }
   .dj-pic:has(.dj-thumbs) .dj-shot img { max-height: max(300px, calc(100vh - 438px)); }
-  .dj .drm-grid { gap: 4px; margin-top: 12px; }
+  .dj .drm-cal { padding: 12px 10px 10px; }
+  .dj .drm-tot { padding: 0 4px; }
+  .dj .drm-grid { gap: 3px; margin-top: 12px; }
   .dj .drm-dow { font-size: 11px; }
   .dj .drm-c { height: clamp(42px, 5.6vh, 64px); border-radius: 10px; gap: 1px; }
   .dj .drm-n { font-size: 12px; }
-  .dj .drm-a { font-size: clamp(10px, .62vw, 12px); }
+  .dj .drm-a { font-size: clamp(10px, .58vw, 12px); letter-spacing: -0.03em; }
   .dj .drm-h { display: none; }
   .dj .drm-hd { display: block; }
 }
 /* Revisar en cola (PC): la lista al lado y una operación detrás de otra */
 @media (min-width: 769px) {
-  .dj.rvq { --dj-l: clamp(270px, 15.2vw, 350px); }
   .rvq .dj-side { display: flex; flex-direction: column; }
   .rvq .rv-list { flex: 1 1 auto; min-height: 220px; overflow-y: auto; }
 }
 @media (min-width: 769px) and (max-width: 1240px) {
   .dj, .dj.none { grid-template-columns: 270px minmax(0, 1fr); }
-  .dj.cal-on, .dj.q-open { grid-template-columns: 310px minmax(0, 1fr); }
   .dj-side { grid-row: 1 / span 2; }
   .dj-month { font-size: 28px; }
   .dj .dr-filters button { padding: 0 10px; font-size: 12px; }
@@ -1550,7 +1549,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-24'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261228-25'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
