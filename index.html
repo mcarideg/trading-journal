@@ -1679,7 +1679,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261229-38'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261229-39'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -2467,74 +2467,68 @@ async function toggleReviewed(id, el) {
 
 
 function buildTradeSummaryForAI(t) {
-  const lines = [];
-  lines.push(`Par: ${t.pair}`);
-  lines.push(`Dirección: ${t.dir}`);
-  lines.push(`Resultado: ${t.result === 'win' ? 'Ganadora' : t.result === 'loss' ? 'Perdedora' : 'Break-even'}`);
-  lines.push(`P&L: ${t.pnl >= 0 ? '+' : ''}$${t.pnl.toFixed(2)}`);
-  if (t.entry) lines.push(`Entrada: ${t.entry}`);
-  if (t.sl) lines.push(`Stop Loss: ${t.sl}`);
-  if (t.tp) lines.push(`Take Profit: ${t.tp}`);
-  if (t.rr) lines.push(`Ratio riesgo/recompensa: 1:${t.rr}`);
+  const lines = [], n = v => { const x = parseFloat(v); return x > 0 ? x : null; };
+  const e = n(t.entry), sl = n(t.sl), sf = n(t.slFinal), size = n(t.size) || 1;
+  lines.push(`Activo: ${t.pair}`);
+  lines.push(`Dirección: ${isLongT(t) ? 'compra (long)' : 'venta (short)'}`);
+  lines.push(`Resultado: ${t.result === 'win' ? 'ganadora' : t.result === 'loss' ? 'perdedora' : 'sin ganancia ni pérdida'}, ${fmtUsd(t.pnl || 0)}`);
+  if (t.date) lines.push(`Fecha: ${new Date(t.date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`);
   if (t.session) lines.push(`Sesión: ${t.session}`);
-  if (t.date) lines.push(`Fecha: ${t.date}`);
+  if (n(t.size)) lines.push(`Contratos: ${t.size}`);
+  if (e) lines.push(`Entrada: ${t.entry}`);
+  if (sl) lines.push(`Stop inicial: ${t.sl}`);
+  if (e && sl) {
+    const d = isLongT(t) ? e - sl : sl - e, c = NT_TICKS[String(t.pair || 'MCL').toUpperCase().replace(/[^A-Z]/g, '')];
+    if (d > 0 && c) lines.push(`Riesgo al entrar: $${Math.round(d / c.tick * c.val * size).toLocaleString('en-US')}`);
+  }
+  if (sf && sf !== sl) lines.push(`Stop final: ${t.slFinal}`);
+  if (n(t.tp)) lines.push(`Objetivo: ${t.tp}`);
+  if (n(t.exit)) lines.push(`Salida: ${t.exit}`);
   if (lnTexto(t.linea)) lines.push(lnTexto(t.linea).trim());
   if (t.checklist && t.checklist.items && t.checklist.items.length) {
+    const strat = strategies.find(x => String(x.id) === String(t.checklist.stratId));
+    const txt = i => i.rule || i.text || '';
+    const cat = i => i.category || ruleCategory(((strat && strat.rules) || []).find(x => ruleText(x) === txt(i)) || '');
+    const sale = t.checklist.items.filter(i => cat(i) === 'Exit Criteria'), entra = t.checklist.items.filter(i => cat(i) !== 'Exit Criteria');
     lines.push(`Estrategia: ${t.checklist.stratName}`);
-    lines.push('Checklist de la estrategia:');
-    t.checklist.items.forEach(i => lines.push(`- [${i.checked ? 'x' : ' '}] ${i.rule}`));
-    const strat = strategies.find(s => String(s.id) === String(t.checklist.stratId));
-    if (strat && strat.context) {
-      lines.push(`\n--- Contexto y metodología de la estrategia "${strat.name}" (proporcionado por el trader) ---`);
-      lines.push(strat.context);
-      lines.push('--- Fin del contexto de la estrategia ---');
-    }
+    if (entra.length) lines.push('Reglas de entrada:', ...entra.map(i => `- ${i.checked ? 'Cumplida' : 'NO cumplida'}: ${txt(i)}`));
+    if (sale.length) lines.push(`Motivo de salida marcado (basta con uno): ${sale.filter(i => i.checked).map(txt).join('; ') || 'ninguno'}`);
+    if (strat && strat.context) lines.push(`\n--- Contexto de la estrategia "${strat.name}", escrito por el trader ---`, strat.context, '--- Fin del contexto ---');
   } else if (t.setup) {
-    lines.push(`Estrategia/Setup: ${t.setup}`);
+    lines.push(`Estrategia: ${t.setup}`);
   }
+  if ((t.mistakes || []).length) lines.push(`Errores que se ha marcado: ${t.mistakes.join(', ')}`);
+  if (t.rating) lines.push(`Nota que se pone por cómo la ejecutó: ${t.rating} de 5`);
+  if (t.lesson) lines.push(`Lección que apuntó: ${t.lesson}`);
   if (t.notes) lines.push(`\nNotas del trader:\n${t.notes}`);
   return lines.join('\n');
 }
 
-// ── Tori Trades methodology (base context for AI feedback) ──
-const TORI_TRADES_METHODOLOGY = `METODOLOGÍA BASE: Tori Trades — Trendline Strategy (adaptada a 30 minutos)
+// ── Lo que la IA tiene que saber siempre. Las reglas de cada estrategia van en su "Contexto para la IA" ──
+const IA_BASE = `CÓMO OPERA ESTE TRADER
+- Opera MCL1! (micro crudo), sobre todo en gráfico de 1 hora y a veces en 30 minutos.
+- Usa una cuenta de fondeo que no le deja tener una operación abierta varios días.
+- Solo opera roturas de línea de tendencia. Su método viene de Tori Trades, que suele operar en 4 horas y aguantar días. Este trader no puede: no le pidas que aguante días ni que siga normas de 4 horas.
 
-IMPORTANTE: Tori Trades diseñó esta estrategia para 4H (swing trading). Este trader la aplica en 30 minutos (day trading / intraday). El análisis de feedback debe tener en cuenta esta adaptación y sus implicaciones específicas, no evaluar como si fuera un trade de 4H.
+SU VOCABULARIO
+- Action line: la línea de tendencia que se rompe. Da la señal de entrada.
+- Safety line (a veces la abrevia "SL"): la línea de tendencia contraria. Mientras el precio la respeta, sigue dentro. Si la cruza, sale.
+- Punto de contacto o touchpoint: cada vez que el precio llega a la línea y se gira.
+- Información: el tiempo que pasa entre el primer contacto y la rotura.
+- Rotura: el cuerpo de la vela cierra al otro lado de la línea. Si solo la cruza la mecha no es una rotura, es otro punto de contacto.
+- Rotura falsa o fakeout: rompe y se da la vuelta. No se pueden evitar todas.
 
-Filosofía general: Price action puro, sin indicadores. El precio respeta trendlines manuales, rebotando en ellas (Bounce) o rompiéndolas (Break). Dos conceptos clave: Action Line (señal de entrada) y Safety Line (nivel de invalidación/stop).
+QUÉ HACE BUENA UNA OPERACIÓN
+- Línea con varios contactos claros y separados, y con bastante información. Pierde calidad si se acaba de mover o si sus últimos contactos están muy juntos.
+- Esperar a que cierre la vela antes de entrar.
+- Entrar cerca de la safety line. El riesgo es la distancia entre la entrada y la safety line: cuanto más lejos, más riesgo.
+- Que el precio no esté en un lateral. Si lo está, es más fiable cuando también rompe el soporte o la resistencia.
+- Un retest (vuelve a la línea rota y la respeta) da más seguridad, pero no es obligatorio.
 
-Marco temporal adaptado a 30min:
-- Timeframe principal: 30 minutos (entrada y gestión)
-- Confirmación multi-timeframe OBLIGATORIA: verificar 4H y Daily para dirección general antes de entrar. Un setup A+ en 30min a contracorriente del 4H tiene menor calidad.
-- Sesión: el timing de sesión es crítico en 30min. Los setups más fiables ocurren en apertura de sesión europea (8-10h CET) o americana (15-17h CET). Setups en sesión asiática o en mitad de rango tienen menor probabilidad de seguimiento.
-
-Definición de trendline A+ en 30min (criterios adaptados):
-- 3+ toques (wicks) antes de romperse; acepta 2 pero con menor calidad
-- Separación mínima entre toques: 10+ velas de 30min (equivale a 5+ horas); menos de 10 velas indica ruido, no estructura real
-- Inclinación: menos de 45° visualizando al menos 3-5 días de datos en pantalla
-- Datos suficientes: al menos 2-5 días desde el primer toque (en 4H eran 1-3 semanas)
-- Los falsos rompimientos son MÁS frecuentes en 30min que en 4H: exigir criterios A+ estrictos es más importante, no menos
-
-Setup 1 - Bounce (rebote, menor riesgo):
-- Entrar cuando el precio toca y respeta la trendline (2-3 touchpoints mínimo)
-- La misma trendline es entrada y stop; si el precio cierra a través, cerrar inmediatamente
-- Trailing stop junto con la línea según nuevos swing points
-- En 30min: priorizar entradas al inicio de sesión activa; evitar bounces en plena sesión asiática
-
-Setup 2 - Break (ruptura, señala cambio de tendencia):
-- La línea rota es la Action Line; trazar nueva línea opuesta como Safety Line
-- Entrada: cierre de VELA DE 30MIN más allá de la trendline rota (no esperar cierre de 4H)
-- Stop: donde tocaría la Safety Line la 4ª vela tras la rotura (4 velas × 30min = 2 horas)
-- Si el precio retrocede y cierra más allá de la Safety Line: trade invalidado
-- En 30min los falsos breakouts son frecuentes: la Safety Line es especialmente crítica
-- Variante 2 touchpoints: mayor riesgo, solo si la rotura ocurre cerca de la Safety Line
-- Variante 3+ touchpoints: menor riesgo, mayor fiabilidad
-
-Take Profit: primer soporte/resistencia horizontal con al menos 2R. En 30min los TP suelen estar dentro de la misma sesión o en la siguiente; no dejar trades abiertos sin stop ajustado de una sesión a otra.
-
-Otras reglas: un solo intento por trendline; vigilar rollovers en futuros (MCL1, NQ, etc.); si falta algún parámetro A+, la calidad se reduce; los mercados en rango lateral ofrecen pocas oportunidades válidas incluso en 30min.
-
-Contexto de este trader: opera MCL1! (futuros de crudo ligero) en sesión americana principalmente.`;
+GESTIÓN Y SALIDA
+- El stop va al otro lado de la safety line y la va siguiendo cuando el precio deja un nuevo giro a favor.
+- Si el precio se aleja mucho a favor, puede dibujar una safety line más inclinada para proteger la ganancia.
+- Salir en un soporte o una resistencia antes de que se cruce la safety line es una salida correcta, no una salida temprana.`;
 
 // El último feedback se guarda en la operación: aiFeedback = { text, date }
 const AI = { busy: null, err: null };
@@ -2564,18 +2558,23 @@ async function aiAsk(id) {
   }
   AI.busy = id; AI.err = null; aiPaint(id);
 
-  const promptText = `Eres un coach de trading especializado en price action y trendlines, con experiencia específica en adaptar estrategias de swing trading (4H) a timeframes intraday (30min). El trader que evalúas usa la metodología de Tori Trades pero en 30 minutos, no en 4H como en el diseño original.
+  const content = `Eres un revisor de operaciones. Ayudas a un trader a aprender de una operación que ya ha cerrado.
 
-Evalúa la operación contra la metodología adaptada a 30min: ¿la trendline cumplía criterios A+ para ese timeframe (separación mínima de 10+ velas, inclinación, datos suficientes)? ¿se verificó el contexto de 4H/Daily? ¿el timing de sesión era favorable? ¿la entrada, el stop (safety line) y el take profit (2R+) siguen la lógica del setup? ¿fue Bounce o Break y se gestionó correctamente para 30min?
+${IA_BASE}
 
-Da feedback honesto, constructivo y específico en español. Señala qué hizo bien, qué mejorar, y si hay algo que en 4H sería válido pero en 30min requiere ajuste. Máximo 250 palabras, sin rodeos.
+CÓMO TIENES QUE RESPONDER
+- Júzgala con las reglas y el contexto de su estrategia. Si algo no encaja con lo de arriba, manda lo que ha escrito el trader.
+- NO ves la captura del gráfico. Usa solo los datos y las notas. Si falta un dato importante, di cuál en vez de suponerlo.
+- No inventes reglas que no estén aquí, como un beneficio mínimo o un horario.
+- Separa la decisión del resultado: una operación buena puede perder y una mala puede ganar.
+- Habla en dólares, nunca en "R". No digas si hay que comprar o vender ahora.
+- Escribe en español sencillo, directo y sin relleno. Máximo 180 palabras, con estos tres títulos en negrita:
+**Lo que hiciste bien**
+**Lo que falló**
+**Para la próxima** (una sola cosa, concreta)
 
-${TORI_TRADES_METHODOLOGY}
-
---- OPERACIÓN A ANALIZAR ---
+OPERACIÓN
 ${buildTradeSummaryForAI(t)}`;
-
-  const content = promptText;
 
   try {
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -2589,7 +2588,7 @@ ${buildTradeSummaryForAI(t)}`;
       body: JSON.stringify({
         model: 'openrouter/free',
         messages: [{ role: 'user', content }],
-        max_tokens: 800,
+        max_tokens: 4000,
         reasoning: { exclude: true }
       })
     });
