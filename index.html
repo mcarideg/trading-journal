@@ -1752,7 +1752,7 @@ button.an-r { cursor: pointer; }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261229-41'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261229-42'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -2645,6 +2645,34 @@ GESTIÓN Y SALIDA
 
 // El último feedback se guarda en la operación: aiFeedback = { text, date }
 const AI = { busy: null, err: null };
+// Modelos de OpenRouter, del mejor al de reserva. Todos gratuitos: no añadir ninguno que no acabe en ":free" (openrouter/free también lo es)
+const IA_MODELOS = ['meta/muse-ember-1.1:free', 'nvidia/nemotron-3.5-super-vl:free', 'openrouter/free'];
+const IA_FUERA = new Set(); // los que ya no existen o han dejado de ser gratis, hasta recargar la app
+async function iaPide(key, cuerpo, ms) {
+  let fallo = null;
+  for (const model of IA_MODELOS) {
+    if (IA_FUERA.has(model)) continue;
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
+    try {
+      const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST', signal: ctl.signal,
+        headers: { 'content-type': 'application/json', 'authorization': `Bearer ${key}`, 'http-referer': 'https://mcarideg.github.io/trading-journal', 'x-title': 'Trade Log' },
+        body: JSON.stringify({ model, ...cuerpo, reasoning: { exclude: true } })
+      });
+      const data = await res.json();
+      if (data.error) { const e = new Error(data.error.message || 'Error desconocido de la API'); e.code = Number(data.error.code) || res.status; throw e; }
+      const text = String(data.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<\/?think>/gi, '').trim();
+      if (!text) throw new Error('la IA no ha respondido');
+      return { text, model: data.model || model };
+    } catch (e) {
+      fallo = e.name === 'AbortError' ? new Error('la IA ha tardado demasiado') : e;
+      if (e.code === 401 || /per-day/.test(e.message)) break; // clave mala o límite diario: con otro modelo pasaría lo mismo
+      if (e.code === 400 || e.code === 404) IA_FUERA.add(model);
+      console.warn('IA:', model, fallo.message);
+    } finally { clearTimeout(tm); }
+  }
+  throw fallo || new Error('no hay ningún modelo disponible');
+}
 function aiHtml(t) {
   const f = t.aiFeedback, busy = AI.busy === t.id, err = AI.err && AI.err.id === t.id ? AI.err.msg : '';
   if (!f && !busy && !err) return '';
@@ -2690,27 +2718,8 @@ OPERACIÓN
 ${buildTradeSummaryForAI(t)}`;
 
   try {
-    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'authorization': `Bearer ${apiKey}`,
-        'http-referer': 'https://mcarideg.github.io/trading-journal',
-        'x-title': 'Trade Log'
-      },
-      body: JSON.stringify({
-        model: 'openrouter/free',
-        messages: [{ role: 'user', content }],
-        max_tokens: 4000,
-        reasoning: { exclude: true }
-      })
-    });
-    const data = await res.json();
-    if (data.error) throw new Error(data.error.message || 'Error desconocido de la API');
-    let text = data.choices?.[0]?.message?.content || '';
-    text = text.replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<\/?think>/gi, '').trim();
-    if (!text) throw new Error('la IA no ha respondido');
-    const aiFeedback = { text, date: fmtDate(new Date()) };
+    const { text, model } = await iaPide(apiKey, { messages: [{ role: 'user', content }], max_tokens: 4000 }, 60000);
+    const aiFeedback = { text, date: fmtDate(new Date()), model };
     const now = trades.find(x => x.id === id); if (now) now.aiFeedback = aiFeedback;
     updateDoc(doc(db, 'trades', String(id)), { aiFeedback }).catch(e => { console.error(e); showToast('El feedback no se ha podido guardar'); });
   } catch (err) {
@@ -4415,17 +4424,8 @@ function ptLee(text, l) {
   return out;
 }
 async function ptPide(l, key) {
-  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 90000);
-  try {
-    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
-      method: 'POST', signal: ctl.signal,
-      headers: { 'content-type': 'application/json', 'authorization': `Bearer ${key}`, 'http-referer': 'https://mcarideg.github.io/trading-journal', 'x-title': 'Trade Log' },
-      body: JSON.stringify({ model: 'openrouter/free', messages: [{ role: 'user', content: ptPrompt(l) }], max_tokens: 6000, temperature: 0, reasoning: { exclude: true } })
-    });
-    const data = await res.json();
-    if (data.error) { const e = new Error(data.error.message || 'Error de la API'); e.code = Number(data.error.code) || res.status; throw e; }
-    return ptLee(String(data.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, ''), l);
-  } finally { clearTimeout(tm); }
+  const { text } = await iaPide(key, { messages: [{ role: 'user', content: ptPrompt(l) }], max_tokens: 6000, temperature: 0 }, 90000);
+  return ptLee(text, l);
 }
 // Afina las causas en segundo plano: al abrir la app, al guardar una operación y al entrar en Patrones. No avisa; si falla, espera 10 minutos
 async function ptAnalizar() {
@@ -4437,7 +4437,7 @@ async function ptAnalizar() {
   const sigue = async () => {
     while (lotes.length && !para) {
       let falta = lotes.shift();
-      // El modelo gratuito cambia en cada petición: lo que falte se pide una vez más
+      // Lo que falte se pide una vez más
       for (let v = 0; v < 2 && falta.length && !para; v++) {
         try {
           const got = await ptPide(falta, key);
