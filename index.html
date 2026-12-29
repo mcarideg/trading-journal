@@ -1499,8 +1499,9 @@ textarea.st-name:hover { border-color: var(--t-line); }
 .dj-pend { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--t-amb); }
 
 /* Operación abierta (PC) */
-.dj-shot { display: block; width: 100%; padding: 0; border: 1px solid var(--t-line); border-radius: 22px; overflow: hidden; background: var(--t-chip); cursor: zoom-in; }
+.dj-shot { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--t-line); border-radius: 22px; overflow: hidden; background: var(--t-chip); cursor: zoom-in; }
 .dj-shot img { display: block; width: 100%; max-height: max(300px, calc(100vh - 372px)); min-height: 200px; object-fit: contain; }
+.dj-shot .dj-sale { position: absolute; inset: 0; height: 100%; max-height: none; min-height: 0; background: var(--t-chip); pointer-events: none; }
 .dj-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .dj-thumbs button { width: 84px; height: 56px; padding: 0; border-radius: 10px; overflow: hidden; border: 2px solid transparent; background: var(--t-chip); cursor: pointer; opacity: .7; }
 .dj-thumbs button.on { border-color: var(--t-acc-bd); opacity: 1; }
@@ -1678,7 +1679,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-37'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261229-38'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -3692,6 +3693,7 @@ function pendList(box, list) {
   }).join('');
   const key = html + list.map(t => (djImgs(t)[0] || '').length).join();
   if (box._key === key) return;
+  const ya = {}; box.querySelectorAll('img[src]').forEach(im => { ya[im.dataset.t] = im.src; });
   box._key = key; box.innerHTML = html;
   // Las capturas se cargan al verse (pesan mucho todas a la vez)
   if (box._io) box._io.disconnect();
@@ -3701,7 +3703,47 @@ function pendList(box, list) {
     if (t) e.target.src = djImgs(t)[0];
     box._io.unobserve(e.target);
   }));
-  box.querySelectorAll('img[data-t]').forEach(im => box._io.observe(im));
+  box.querySelectorAll('img[data-t]').forEach(im => { if (ya[im.dataset.t]) im.src = ya[im.dataset.t]; else box._io.observe(im); });
+}
+
+// ── Paso de una operación a otra ──
+const djQuieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+const DJ_MS = 220;
+// Antes de repintar: qué captura había y cuánto ocupaba
+function djAntes(el, id) {
+  if (el._op === id && el.firstChild) return;
+  const im = el.querySelector('.dj-shot img[data-i]');
+  el._f = !djQuieto.matches && (el.firstChild || djMQ.matches) ? { t: performance.now(), src: im ? im.src : '', h: im ? im.parentNode.offsetHeight : 0 } : null;
+  el._op = id;
+}
+// Después: la captura anterior se funde con la nueva. Si se repinta a mitad, sigue por donde iba
+function djFunde(el) {
+  const f = el._f, va = f ? performance.now() - f.t : 0;
+  if (!f || va >= DJ_MS) { el._f = null; return; }
+  const an = (x, de, a) => { const n = x.animate([{ opacity: de }, { opacity: a }], { duration: DJ_MS, easing: 'ease-out', fill: 'backwards' }); n.currentTime = va; return n; };
+  const b = el.querySelector('.dj-shot'), im = b && b.querySelector('img[data-i]');
+  if (b && f.src) {
+    if (!im.complete) { b.style.minHeight = f.h + 'px'; im.onload = im.onerror = () => { b.style.minHeight = ''; }; }
+    const o = new Image(); o.className = 'dj-sale'; o.alt = ''; o.src = f.src; b.appendChild(o);
+    an(o, 1, 0).onfinish = () => o.remove();
+  } else if (el.querySelector('.dj-pic')) an(el.querySelector('.dj-pic'), 0, 1);
+  el.querySelectorAll('.dj-when, .dj-txt').forEach(x => an(x, 0, 1));
+}
+// Cola de Revisar: la operación revisada sale y las demás suben a su sitio
+function rvFilas() { return [...document.querySelectorAll('#rv-list > .dj-row, #rv-list > .pq-m')].map(x => [x.dataset.id || x.textContent, x, x.getBoundingClientRect()]); }
+function rvSale(antes, id) {
+  const box = document.getElementById('rv-list'), c = box.getBoundingClientRect();
+  const y = new Map(antes.map(([k, , r]) => [k, r.top])), va = antes.find(a => a[0] === String(id));
+  rvFilas().forEach(([k, x, r]) => {
+    const d = y.has(k) ? y.get(k) - r.top : 0;
+    if (d && Math.min(r.top, r.top + d) < c.bottom && Math.max(r.bottom, r.bottom + d) > c.top) x.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 280, delay: 70, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'backwards' });
+  });
+  if (!va) return;
+  const g = va[1], r = va[2];
+  g.setAttribute('aria-hidden', 'true'); g.removeAttribute('onclick'); g.tabIndex = -1;
+  g.style.cssText = `position:absolute;left:0;top:${r.top - c.top + box.scrollTop}px;width:${r.width}px;pointer-events:none`;
+  box.style.position = 'relative'; box.appendChild(g);
+  g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-28px)' }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
 }
 
 function renderRevisar() {
@@ -3783,8 +3825,10 @@ async function rvSave() {
   const next = pending[i + 1] || pending[i - 1] || null;
   Object.assign(t, upd);
   RV.sel = next ? next.id : null; RV.draft = null; RV.draftFor = null;
+  const cola = document.body.getAttribute('data-page') === 'revisar', filas = cola && !djMQ.matches && !djQuieto.matches ? rvFilas() : null;
   renderActivePage();
-  if (document.body.getAttribute('data-page') === 'revisar') rvTop();
+  if (cola) rvTop();
+  if (filas) rvSale(filas, t.id);
   showToast('Operación revisada');
   try { await updateDoc(doc(db, 'trades', String(t.id)), upd); }
   catch (e) { console.error(e); showToast('Error al guardar la revisión'); }
@@ -4029,6 +4073,7 @@ function renderDjMain(t, el = document.getElementById('dj-main'), cola = 0) {
   const fold = k => `<button type="button" class="rv-link" data-o="${k}" onclick="djFoldTo('${k}')"></button>`;
   const item = (label, fn, cls = '', attr = '') => `<button type="button" role="menuitem"${cls ? ` class="${cls}"` : ''}${attr} onclick="djMenu();${fn}">${label}</button>`;
   const ai = aiHtml(t);
+  djAntes(el, t.id);
   el.innerHTML = `<div class="dj-when"><button type="button" class="dj-back" aria-label="Volver a la lista" onclick="djBack()">${ICO_BACK}</button><h2>${day}</h2><b style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</b></div>`
     + (imgs.length
       ? `<div class="dj-pic"><button type="button" class="dj-shot" onclick="djZoom(${t.id},${DJ.img})" aria-label="Ampliar captura"><img data-i="${DJ.img}" alt="Captura de la operación"></button>${imgs.length > 1 ? `<div class="dj-thumbs">${imgs.map((_, i) => `<button type="button" class="${i === DJ.img ? 'on' : ''}" onclick="djImg(${i})" aria-label="Ver captura ${i + 1}"><img data-i="${i}" alt=""></button>`).join('')}</div>` : ''}</div>`
@@ -4041,6 +4086,7 @@ function renderDjMain(t, el = document.getElementById('dj-main'), cola = 0) {
       <div class="dj-ai" data-ai="${t.id}">${ai}</div></div>`;
   el.querySelectorAll('img[data-i]').forEach(im => { im.src = imgs[im.dataset.i]; });
   djFolds(el, parts.length > 1);
+  djFunde(el);
 }
 // Aplica qué está desplegado. "Leer entera" solo sale si la nota no cabe en dos líneas
 function djFolds(el, varias) {
