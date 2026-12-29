@@ -839,6 +839,7 @@ body { background: var(--t-bg); }
   .pt-it { padding-left: 12px; padding-right: 12px; font-size: 15px; } .pt-it b { font-size: 14px; }
   .pt-c { padding-left: 22px; padding-right: 22px; }
 }
+@media (min-width: 1241px) { .pt-cols:has(#pat-graf:not([hidden])):has(#pat-errs:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 769px) and (max-width: 1240px) { #pat-errs { grid-column: 1 / -1; } .pt-cau { grid-template-columns: minmax(0, 1fr); } }
 .pt-tot { font-family: var(--num); font-size: clamp(28px, 1.9vw, 40px); font-weight: 600; letter-spacing: -0.02em; }
 .pt-svg { display: block; width: 100%; height: clamp(150px, 21vh, 360px); overflow: visible; }
@@ -1499,8 +1500,9 @@ textarea.st-name:hover { border-color: var(--t-line); }
 .dj-pend { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--t-amb); }
 
 /* Operación abierta (PC) */
-.dj-shot { display: block; width: 100%; padding: 0; border: 1px solid var(--t-line); border-radius: 22px; overflow: hidden; background: var(--t-chip); cursor: zoom-in; }
+.dj-shot { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--t-line); border-radius: 22px; overflow: hidden; background: var(--t-chip); cursor: zoom-in; }
 .dj-shot img { display: block; width: 100%; max-height: max(300px, calc(100vh - 372px)); min-height: 200px; object-fit: contain; }
+.dj-shot .dj-sale { position: absolute; inset: 0; height: 100%; max-height: none; min-height: 0; background: var(--t-chip); pointer-events: none; }
 .dj-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .dj-thumbs button { width: 84px; height: 56px; padding: 0; border-radius: 10px; overflow: hidden; border: 2px solid transparent; background: var(--t-chip); cursor: pointer; opacity: .7; }
 .dj-thumbs button.on { border-color: var(--t-acc-bd); opacity: 1; }
@@ -1671,14 +1673,84 @@ textarea.st-name:hover { border-color: var(--t-line); }
 .toast { border-radius: 14px; pointer-events: none; }
 @media (max-width: 768px) { body.op-open .toast { bottom: auto; top: 64px; } }
 @media (min-width: 769px) { .toast { right: auto; left: 40px; } }
-
+/* Antes de entrar: la comprobación previa, en la misma página que Nueva operación */
+.nt { position: relative; }
+.nt-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.an-tabs { display: inline-flex; gap: 3px; height: 44px; box-sizing: border-box; padding: 3px; border: 1px solid var(--t-bd); border-radius: 22px; background: var(--t-in); }
+.nt:not(.tabs) .an-tabs, .nt.pre .nt-grid, .nt.pre ~ .nt-bar, .nt:not(.pre) .an, .nt:not(.pre) .an-bar { display: none; }
+.an-tabs button { padding: 0 17px; border: none; border-radius: 19px; background: none; font-family: var(--sans); font-size: 14.5px; font-weight: 500; white-space: nowrap; color: var(--t-mut); cursor: pointer; }
+.an-tabs button.on { background: var(--t-acc-bg); box-shadow: inset 0 0 0 1px var(--t-acc-bd); color: var(--t-acc-on); }
+.nt-gf { width: 122px; height: 38px; margin: -52px 0 22px auto; border-radius: 13px; }
+.nt-gf button { padding: 0; border-radius: 10px; font-size: 14px; }
+.nt-gf button.on, .an .nt-seg button.on:not(.nt-L):not(.nt-S) { background: var(--t-acc-bg); box-shadow: inset 0 0 0 1px var(--t-acc-bd); color: var(--t-acc-on); }
+.an { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; max-width: 1240px; margin: 0 auto; }
+.an-f { display: grid; gap: 20px; }
+.an-2, .an-3 { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.an-2.c { grid-template-columns: 84px minmax(0, 1fr); }
+.an-2.s { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+.an-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.an .nt-seg { height: 48px; border-radius: 14px; }
+.an .nt-seg button { padding: 0 4px; border-radius: 11px; white-space: nowrap; }
+#page-new .an .nt-in { padding: 0 6px; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+.an input::-webkit-inner-spin-button, .an input::-webkit-outer-spin-button { appearance: none; -webkit-appearance: none; margin: 0; }
+.an-c { box-sizing: border-box; padding: 30px 32px 32px; border: 1px solid var(--t-line); border-radius: 22px; background: var(--t-surf); }
+.an-t { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; font-size: 16px; color: var(--t-mut); }
+.an-t b { font-family: var(--disp); font-size: 54px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; color: var(--t-text); white-space: nowrap; }
+.an-b { display: flex; gap: 5px; margin-bottom: 14px; }
+.an-b i { flex: 1; height: 7px; border-radius: 4px; background: var(--t-track); }
+.an-b .ok { background: var(--t-win); } .an-b .no { background: var(--t-loss); } .an-b .av { background: var(--t-amb); opacity: .65; }
+.an-r { display: flex; align-items: center; gap: 14px; width: 100%; box-sizing: border-box; min-height: 52px; padding: 8px 0; border: none; background: none; font-family: var(--sans); font-size: 16.5px; line-height: 1.3; text-align: left; color: var(--t-text); }
+.an-r + .an-r { border-top: 1px solid var(--t-line2); }
+button.an-r { cursor: pointer; }
+.an-r.x { color: var(--t-mut); }
+.an-r small { flex: 0 0 auto; max-width: 45%; margin-left: auto; font-size: 14px; text-align: right; color: var(--t-mut); }
+.an-r i { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: 0 0 28px; box-sizing: border-box; border-radius: 50%; }
+.an-r.x i { border: 1.5px solid var(--t-bd2); }
+.an-r.ok i { background: var(--t-win-bg); color: var(--t-win2); } .an-r.no i { background: var(--t-loss-bg); color: var(--t-loss2); } .an-r.av i { background: var(--t-amb-bg); color: var(--t-amb); }
+.an-m:empty { display: none; }
+.an-m { display: grid; gap: 16px; margin-top: 10px; padding-top: 20px; border-top: 1px solid var(--t-line); }
+.an-m div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; font-size: 15px; color: var(--t-text); }
+.an-m small { display: block; margin-top: 3px; font-size: 13.5px; color: var(--t-mut); }
+.an-m b { font-family: var(--num); font-size: 21px; font-weight: 600; letter-spacing: -0.03em; white-space: nowrap; }
+.an-m b.al { font-family: var(--sans); font-size: 14.5px; letter-spacing: 0; white-space: normal; text-align: right; color: var(--t-amb); }
+.an-go { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 26px; }
+.an-go button { height: 52px; border: 1px solid var(--t-bd); border-radius: 16px; background: none; font-family: var(--sans); font-size: 16px; font-weight: 500; color: var(--t-text); cursor: pointer; }
+.an-go button:hover { border-color: var(--t-bd2); }
+.an-go .p { border-color: transparent; background: var(--t-acc); font-weight: 600; color: #fff; }
+.an-go .p:hover { background: var(--t-acc-h); }
+.an-go button:disabled { opacity: .45; cursor: default; }
+@media (min-width: 769px) {
+  .nt-head { position: absolute; top: 0; left: 0; z-index: 2; }
+  .nt.tabs .nt-left { padding-top: 53px; }
+  .nt-ck { min-height: 38px; }
+  .nt-cks h2 { margin-top: 20px; }
+  .an-bar { display: none; }
+}
+@media (min-width: 769px) and (max-width: 1849px) { .an { padding-top: 62px; } }
+@media (min-width: 769px) and (max-width: 1240px) { .an { gap: 28px; } .an-2.s { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 768px) {
+  .nt-head { margin: -10px 0 20px; min-height: 44px; }
+  .nt-head .nt-can { order: 2; margin: 0; font-size: 15px; }
+  .nt:not(.tabs) .nt-can { order: 0; font-size: 16px; }
+  .an-tabs button { padding: 0 14px; font-size: 14px; }
+  .nt-gf { order: -1; margin: -58px 0 20px auto; height: 42px; }
+  .an { display: block; }
+  .an-f { gap: 17px; }
+  .an-2.s { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .an-c { margin-top: 26px; padding: 22px 20px; }
+  .an-t b { font-size: 44px; }
+  .an-r { font-size: 16px; }
+  .an-c .an-go { display: none; }
+  .an-bar .an-go { flex: 1; margin: 0; gap: 12px; }
+  .an-bar .an-go button { height: 50px; border-radius: 14px; }
+}
 </style>
 </head>
 <body data-page="diario">
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261228-37'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261229-40'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1841,6 +1913,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
             <section class="pt-c" id="pat-errs"></section>
             <section class="pt-c" id="pat-exits"></section>
             <section class="pt-c" id="pat-reg"></section>
+            <section class="pt-c" id="pat-graf"></section>
           </div>
           <section class="pt-c pt-res" id="pat-res">
             <div id="pat-stats"></div>
@@ -1854,10 +1927,44 @@ textarea.st-name:hover { border-color: var(--t-line); }
       <div id="page-new" class="page">
         <div class="nt" id="nt">
           <h1 class="nt-h1" id="nt-title">Nueva operación</h1>
+          <div class="nt-head">
+            <div class="an-tabs" id="an-tabs" role="group" aria-label="Antes de entrar o registrar"><button type="button" data-t="an" onclick="anTab('an')">Antes de entrar</button><button type="button" data-t="reg" onclick="anTab('reg')">Registrar</button></div>
+            <button type="button" class="rv-link nt-can" onclick="ntCancel()">Cancelar</button>
+          </div>
+          <div class="an" id="an">
+            <section class="an-f" aria-label="Datos antes de entrar">
+              <div class="an-2">
+                <div><span class="nt-k">Gráfico</span><div class="nt-seg" role="group" aria-label="Gráfico" data-k="g"><button type="button" data-v="30m">30 min</button><button type="button" data-v="1h">1 h</button></div></div>
+                <div><span class="nt-k">Dirección</span><div class="nt-seg" role="group" aria-label="Dirección" data-k="dir"><button type="button" class="nt-L" data-v="LONG">Long</button><button type="button" class="nt-S" data-v="SHORT">Short</button></div></div>
+              </div>
+              <div class="an-2 c">
+                <div><label class="nt-k" for="an-c">Contactos</label><input type="number" id="an-c" class="nt-in nt-mono" min="1" step="1" inputmode="numeric"></div>
+                <div><span class="nt-k">La rompe</span><div class="nt-seg" role="group" aria-label="La rompe" data-k="r"><button type="button" data-v="cuerpo">El cuerpo</button><button type="button" data-v="mecha">La mecha</button></div></div>
+              </div>
+              <div><span class="nt-k">Información</span><div class="nt-inf" role="group" aria-label="Información"><label><input type="number" id="an-m" class="nt-in nt-mono" min="0" step="any" inputmode="decimal">Meses</label><label><input type="number" id="an-s" class="nt-in nt-mono" min="0" step="any" inputmode="decimal">Semanas</label><label><input type="number" id="an-d" class="nt-in nt-mono" min="0" step="any" inputmode="decimal">Días</label><label><input type="number" id="an-h" class="nt-in nt-mono" min="0" step="any" inputmode="decimal">Horas</label></div></div>
+              <div class="an-2 s">
+                <div><span class="nt-k">Safety line</span><div class="nt-seg" role="group" aria-label="Safety line" data-k="sl"><button type="button" data-v="clara">Clara</button><button type="button" data-v="reciente">Reciente</button><button type="button" data-v="no">No la tengo</button></div></div>
+                <div><span class="nt-k">En tendencia</span><div class="nt-seg" role="group" aria-label="En tendencia" data-k="tr"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button></div></div>
+              </div>
+              <div class="an-3">
+                <div><label class="nt-k" for="an-e">Entrada</label><input type="number" id="an-e" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal"></div>
+                <div><label class="nt-k" for="an-st">Stop</label><input type="number" id="an-st" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal"></div>
+                <div><label class="nt-k" for="an-n">Contratos</label><input type="number" id="an-n" class="nt-in nt-mono" min="0" step="any" inputmode="decimal"></div>
+              </div>
+            </section>
+            <section class="an-c" aria-label="Tus reglas">
+              <div class="an-t"><b id="an-ok"></b>reglas cumplidas</div>
+              <div class="an-b" id="an-b" aria-hidden="true"></div>
+              <div id="an-l"></div>
+              <div class="an-m" id="an-mo"></div>
+              <div class="an-go"><button type="button" onclick="anDeja()">La dejo pasar</button><button type="button" class="p" onclick="anEntra()">He entrado</button></div>
+            </section>
+          </div>
+          <div class="nt-bar an-bar"><div class="an-go"><button type="button" onclick="anDeja()">La dejo pasar</button><button type="button" class="p" onclick="anEntra()">He entrado</button></div></div>
           <div class="nt-grid">
             <section class="nt-left" aria-label="Día, estrategia y reglas">
-              <button type="button" class="rv-link nt-can" onclick="ntCancel()">Cancelar</button>
               <button type="button" class="nt-what" id="nt-what" aria-expanded="false" aria-controls="nt-ctx" title="Cambiar par, fecha o sesión" onclick="ntCtx()"></button>
+              <div class="nt-seg nt-gf" id="nt-gf" role="group" aria-label="Gráfico"><button type="button" data-g="30m" aria-pressed="false" onclick="ntGraf('30m')">30 min</button><button type="button" data-g="1h" aria-pressed="false" onclick="ntGraf('1h')">1 h</button></div>
               <div class="nt-ctx" id="nt-ctx" hidden>
                 <div class="nt-two">
                   <div><label class="nt-k" for="f-date">Fecha</label><input type="date" id="f-date" class="nt-in"></div>
@@ -2277,7 +2384,7 @@ function goTo(page, btn) {
   if (page === 'diario') { renderCMEBanner(); renderCalendar(); renderTrades(); }
   if (page === 'patrones') { renderPatrones(); ptAnalizar(); }
   if (page === 'cuenta') setCuentaTab(cuentaTab);
-  if (page === 'new') { setTimeout(function(){ populateStratSelect(); if(typeof ntApplyDefaults==='function') ntApplyDefaults(); }, 100); }
+  if (page === 'new') { setTimeout(function(){ populateStratSelect(); if(typeof ntApplyDefaults==='function') ntApplyDefaults(); anAbre(); if (anT === 'an' && !editingTradeId) anPon(); }, 100); anTab(editingTradeId || anLS(AN_DENTRO) ? 'reg' : anT); }
   updateNavBadges();
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === page));
   document.querySelectorAll('.mobile-nav-item').forEach(n => n.classList.toggle('active', n.id === 'mn-' + page));
@@ -2466,74 +2573,67 @@ async function toggleReviewed(id, el) {
 
 
 function buildTradeSummaryForAI(t) {
-  const lines = [];
-  lines.push(`Par: ${t.pair}`);
-  lines.push(`Dirección: ${t.dir}`);
-  lines.push(`Resultado: ${t.result === 'win' ? 'Ganadora' : t.result === 'loss' ? 'Perdedora' : 'Break-even'}`);
-  lines.push(`P&L: ${t.pnl >= 0 ? '+' : ''}$${t.pnl.toFixed(2)}`);
-  if (t.entry) lines.push(`Entrada: ${t.entry}`);
-  if (t.sl) lines.push(`Stop Loss: ${t.sl}`);
-  if (t.tp) lines.push(`Take Profit: ${t.tp}`);
-  if (t.rr) lines.push(`Ratio riesgo/recompensa: 1:${t.rr}`);
+  const lines = [], n = v => { const x = parseFloat(v); return x > 0 ? x : null; };
+  const e = n(t.entry), sl = n(t.sl), sf = n(t.slFinal);
+  lines.push(`Activo: ${t.pair}`);
+  lines.push(`Dirección: ${isLongT(t) ? 'compra (long)' : 'venta (short)'}`);
+  lines.push(`Resultado: ${t.result === 'win' ? 'ganadora' : t.result === 'loss' ? 'perdedora' : 'sin ganancia ni pérdida'}, ${fmtUsd(t.pnl || 0)}`);
+  if (t.date) lines.push(`Fecha: ${new Date(t.date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}`);
   if (t.session) lines.push(`Sesión: ${t.session}`);
-  if (t.date) lines.push(`Fecha: ${t.date}`);
+  if (n(t.size)) lines.push(`Contratos: ${t.size}`);
+  if (e) lines.push(`Entrada: ${t.entry}`);
+  if (sl) lines.push(`Stop inicial: ${t.sl}`);
+  if (riesgoDe(t)) lines.push(`Riesgo al entrar: $${Math.round(riesgoDe(t)).toLocaleString('en-US')}`);
+  if (sf && sf !== sl) lines.push(`Stop final: ${t.slFinal}`);
+  if (n(t.tp)) lines.push(`Objetivo: ${t.tp}`);
+  if (n(t.exit)) lines.push(`Salida: ${t.exit}`);
   if (lnTexto(t.linea)) lines.push(lnTexto(t.linea).trim());
+  if (t.linea && t.linea.g) lines.push(`Gráfico: ${t.linea.g === '1h' ? '1 hora' : '30 minutos'}`);
+  if (t.linea && t.linea.sl) lines.push(`Safety line al entrar: ${{ clara: 'clara', reciente: 'reciente, la acababa de mover o dibujar', no: 'no la tenía dibujada' }[t.linea.sl]}`);
   if (t.checklist && t.checklist.items && t.checklist.items.length) {
+    const strat = strategies.find(x => String(x.id) === String(t.checklist.stratId));
+    const txt = i => i.rule || i.text || '';
+    const cat = i => i.category || ruleCategory(((strat && strat.rules) || []).find(x => ruleText(x) === txt(i)) || '');
+    const sale = t.checklist.items.filter(i => cat(i) === 'Exit Criteria'), entra = t.checklist.items.filter(i => cat(i) !== 'Exit Criteria');
     lines.push(`Estrategia: ${t.checklist.stratName}`);
-    lines.push('Checklist de la estrategia:');
-    t.checklist.items.forEach(i => lines.push(`- [${i.checked ? 'x' : ' '}] ${i.rule}`));
-    const strat = strategies.find(s => String(s.id) === String(t.checklist.stratId));
-    if (strat && strat.context) {
-      lines.push(`\n--- Contexto y metodología de la estrategia "${strat.name}" (proporcionado por el trader) ---`);
-      lines.push(strat.context);
-      lines.push('--- Fin del contexto de la estrategia ---');
-    }
+    if (entra.length) lines.push('Reglas de entrada:', ...entra.map(i => `- ${i.checked ? 'Cumplida' : 'NO cumplida'}: ${txt(i)}`));
+    if (sale.length) lines.push(`Motivo de salida marcado (basta con uno): ${sale.filter(i => i.checked).map(txt).join('; ') || 'ninguno'}`);
+    if (strat && strat.context) lines.push(`\n--- Contexto de la estrategia "${strat.name}", escrito por el trader ---`, strat.context, '--- Fin del contexto ---');
   } else if (t.setup) {
-    lines.push(`Estrategia/Setup: ${t.setup}`);
+    lines.push(`Estrategia: ${t.setup}`);
   }
+  if ((t.mistakes || []).length) lines.push(`Errores que se ha marcado: ${t.mistakes.join(', ')}`);
+  if (t.rating) lines.push(`Nota que se pone por cómo la ejecutó: ${t.rating} de 5`);
+  if (t.lesson) lines.push(`Lección que apuntó: ${t.lesson}`);
   if (t.notes) lines.push(`\nNotas del trader:\n${t.notes}`);
   return lines.join('\n');
 }
 
-// ── Tori Trades methodology (base context for AI feedback) ──
-const TORI_TRADES_METHODOLOGY = `METODOLOGÍA BASE: Tori Trades — Trendline Strategy (adaptada a 30 minutos)
+// ── Lo que la IA tiene que saber siempre. Las reglas de cada estrategia van en su "Contexto para la IA" ──
+const IA_BASE = `CÓMO OPERA ESTE TRADER
+- Opera MCL1! (micro crudo), sobre todo en gráfico de 1 hora y a veces en 30 minutos.
+- Usa una cuenta de fondeo que no le deja tener una operación abierta varios días.
+- Solo opera roturas de línea de tendencia. Su método viene de Tori Trades, que suele operar en 4 horas y aguantar días. Este trader no puede: no le pidas que aguante días ni que siga normas de 4 horas.
 
-IMPORTANTE: Tori Trades diseñó esta estrategia para 4H (swing trading). Este trader la aplica en 30 minutos (day trading / intraday). El análisis de feedback debe tener en cuenta esta adaptación y sus implicaciones específicas, no evaluar como si fuera un trade de 4H.
+SU VOCABULARIO
+- Action line: la línea de tendencia que se rompe. Da la señal de entrada.
+- Safety line (a veces la abrevia "SL"): la línea de tendencia contraria. Mientras el precio la respeta, sigue dentro. Si la cruza, sale.
+- Punto de contacto o touchpoint: cada vez que el precio llega a la línea y se gira.
+- Información: el tiempo que pasa entre el primer contacto y la rotura.
+- Rotura: el cuerpo de la vela cierra al otro lado de la línea. Si solo la cruza la mecha no es una rotura, es otro punto de contacto.
+- Rotura falsa o fakeout: rompe y se da la vuelta. No se pueden evitar todas.
 
-Filosofía general: Price action puro, sin indicadores. El precio respeta trendlines manuales, rebotando en ellas (Bounce) o rompiéndolas (Break). Dos conceptos clave: Action Line (señal de entrada) y Safety Line (nivel de invalidación/stop).
+QUÉ HACE BUENA UNA OPERACIÓN
+- Línea con varios contactos claros y separados, y con bastante información. Pierde calidad si se acaba de mover o si sus últimos contactos están muy juntos.
+- Esperar a que cierre la vela antes de entrar.
+- Entrar cerca de la safety line. El riesgo es la distancia entre la entrada y la safety line: cuanto más lejos, más riesgo.
+- Que el precio no esté en un lateral. Si lo está, es más fiable cuando también rompe el soporte o la resistencia.
+- Un retest (vuelve a la línea rota y la respeta) da más seguridad, pero no es obligatorio.
 
-Marco temporal adaptado a 30min:
-- Timeframe principal: 30 minutos (entrada y gestión)
-- Confirmación multi-timeframe OBLIGATORIA: verificar 4H y Daily para dirección general antes de entrar. Un setup A+ en 30min a contracorriente del 4H tiene menor calidad.
-- Sesión: el timing de sesión es crítico en 30min. Los setups más fiables ocurren en apertura de sesión europea (8-10h CET) o americana (15-17h CET). Setups en sesión asiática o en mitad de rango tienen menor probabilidad de seguimiento.
-
-Definición de trendline A+ en 30min (criterios adaptados):
-- 3+ toques (wicks) antes de romperse; acepta 2 pero con menor calidad
-- Separación mínima entre toques: 10+ velas de 30min (equivale a 5+ horas); menos de 10 velas indica ruido, no estructura real
-- Inclinación: menos de 45° visualizando al menos 3-5 días de datos en pantalla
-- Datos suficientes: al menos 2-5 días desde el primer toque (en 4H eran 1-3 semanas)
-- Los falsos rompimientos son MÁS frecuentes en 30min que en 4H: exigir criterios A+ estrictos es más importante, no menos
-
-Setup 1 - Bounce (rebote, menor riesgo):
-- Entrar cuando el precio toca y respeta la trendline (2-3 touchpoints mínimo)
-- La misma trendline es entrada y stop; si el precio cierra a través, cerrar inmediatamente
-- Trailing stop junto con la línea según nuevos swing points
-- En 30min: priorizar entradas al inicio de sesión activa; evitar bounces en plena sesión asiática
-
-Setup 2 - Break (ruptura, señala cambio de tendencia):
-- La línea rota es la Action Line; trazar nueva línea opuesta como Safety Line
-- Entrada: cierre de VELA DE 30MIN más allá de la trendline rota (no esperar cierre de 4H)
-- Stop: donde tocaría la Safety Line la 4ª vela tras la rotura (4 velas × 30min = 2 horas)
-- Si el precio retrocede y cierra más allá de la Safety Line: trade invalidado
-- En 30min los falsos breakouts son frecuentes: la Safety Line es especialmente crítica
-- Variante 2 touchpoints: mayor riesgo, solo si la rotura ocurre cerca de la Safety Line
-- Variante 3+ touchpoints: menor riesgo, mayor fiabilidad
-
-Take Profit: primer soporte/resistencia horizontal con al menos 2R. En 30min los TP suelen estar dentro de la misma sesión o en la siguiente; no dejar trades abiertos sin stop ajustado de una sesión a otra.
-
-Otras reglas: un solo intento por trendline; vigilar rollovers en futuros (MCL1, NQ, etc.); si falta algún parámetro A+, la calidad se reduce; los mercados en rango lateral ofrecen pocas oportunidades válidas incluso en 30min.
-
-Contexto de este trader: opera MCL1! (futuros de crudo ligero) en sesión americana principalmente.`;
+GESTIÓN Y SALIDA
+- El stop va al otro lado de la safety line y la va siguiendo cuando el precio deja un nuevo giro a favor.
+- Si el precio se aleja mucho a favor, puede dibujar una safety line más inclinada para proteger la ganancia.
+- Salir en un soporte o una resistencia antes de que se cruce la safety line es una salida correcta, no una salida temprana.`;
 
 // El último feedback se guarda en la operación: aiFeedback = { text, date }
 const AI = { busy: null, err: null };
@@ -2563,18 +2663,23 @@ async function aiAsk(id) {
   }
   AI.busy = id; AI.err = null; aiPaint(id);
 
-  const promptText = `Eres un coach de trading especializado en price action y trendlines, con experiencia específica en adaptar estrategias de swing trading (4H) a timeframes intraday (30min). El trader que evalúas usa la metodología de Tori Trades pero en 30 minutos, no en 4H como en el diseño original.
+  const content = `Eres un revisor de operaciones. Ayudas a un trader a aprender de una operación que ya ha cerrado.
 
-Evalúa la operación contra la metodología adaptada a 30min: ¿la trendline cumplía criterios A+ para ese timeframe (separación mínima de 10+ velas, inclinación, datos suficientes)? ¿se verificó el contexto de 4H/Daily? ¿el timing de sesión era favorable? ¿la entrada, el stop (safety line) y el take profit (2R+) siguen la lógica del setup? ¿fue Bounce o Break y se gestionó correctamente para 30min?
+${IA_BASE}
 
-Da feedback honesto, constructivo y específico en español. Señala qué hizo bien, qué mejorar, y si hay algo que en 4H sería válido pero en 30min requiere ajuste. Máximo 250 palabras, sin rodeos.
+CÓMO TIENES QUE RESPONDER
+- Júzgala con las reglas y el contexto de su estrategia. Si algo no encaja con lo de arriba, manda lo que ha escrito el trader.
+- NO ves la captura del gráfico. Usa solo los datos y las notas. Si falta un dato importante, di cuál en vez de suponerlo.
+- No inventes reglas que no estén aquí, como un beneficio mínimo o un horario.
+- Separa la decisión del resultado: una operación buena puede perder y una mala puede ganar.
+- Habla en dólares, nunca en "R". No digas si hay que comprar o vender ahora.
+- Escribe en español sencillo, directo y sin relleno. Máximo 180 palabras, con estos tres títulos en negrita:
+**Lo que hiciste bien**
+**Lo que falló**
+**Para la próxima** (una sola cosa, concreta)
 
-${TORI_TRADES_METHODOLOGY}
-
---- OPERACIÓN A ANALIZAR ---
+OPERACIÓN
 ${buildTradeSummaryForAI(t)}`;
-
-  const content = promptText;
 
   try {
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -2588,7 +2693,7 @@ ${buildTradeSummaryForAI(t)}`;
       body: JSON.stringify({
         model: 'openrouter/free',
         messages: [{ role: 'user', content }],
-        max_tokens: 800,
+        max_tokens: 4000,
         reasoning: { exclude: true }
       })
     });
@@ -2788,6 +2893,7 @@ async function addTrade() {
   } else {
     if(typeof ntSaveDefaults==='function') ntSaveDefaults();
     await saveTrade(trade);
+    anGuarda(AN_DENTRO, null);
     resetForm();
     showToast('Operación guardada');
   }
@@ -3692,6 +3798,7 @@ function pendList(box, list) {
   }).join('');
   const key = html + list.map(t => (djImgs(t)[0] || '').length).join();
   if (box._key === key) return;
+  const ya = {}; box.querySelectorAll('img[src]').forEach(im => { ya[im.dataset.t] = im.src; });
   box._key = key; box.innerHTML = html;
   // Las capturas se cargan al verse (pesan mucho todas a la vez)
   if (box._io) box._io.disconnect();
@@ -3701,7 +3808,47 @@ function pendList(box, list) {
     if (t) e.target.src = djImgs(t)[0];
     box._io.unobserve(e.target);
   }));
-  box.querySelectorAll('img[data-t]').forEach(im => box._io.observe(im));
+  box.querySelectorAll('img[data-t]').forEach(im => { if (ya[im.dataset.t]) im.src = ya[im.dataset.t]; else box._io.observe(im); });
+}
+
+// ── Paso de una operación a otra ──
+const djQuieto = window.matchMedia('(prefers-reduced-motion: reduce)');
+const DJ_MS = 220;
+// Antes de repintar: qué captura había y cuánto ocupaba
+function djAntes(el, id) {
+  if (el._op === id && el.firstChild) return;
+  const im = el.querySelector('.dj-shot img[data-i]');
+  el._f = !djQuieto.matches && (el.firstChild || djMQ.matches) ? { t: performance.now(), src: im ? im.src : '', h: im ? im.parentNode.offsetHeight : 0 } : null;
+  el._op = id;
+}
+// Después: la captura anterior se funde con la nueva. Si se repinta a mitad, sigue por donde iba
+function djFunde(el) {
+  const f = el._f, va = f ? performance.now() - f.t : 0;
+  if (!f || va >= DJ_MS) { el._f = null; return; }
+  const an = (x, de, a) => { const n = x.animate([{ opacity: de }, { opacity: a }], { duration: DJ_MS, easing: 'ease-out', fill: 'backwards' }); n.currentTime = va; return n; };
+  const b = el.querySelector('.dj-shot'), im = b && b.querySelector('img[data-i]');
+  if (b && f.src) {
+    if (!im.complete) { b.style.minHeight = f.h + 'px'; im.onload = im.onerror = () => { b.style.minHeight = ''; }; }
+    const o = new Image(); o.className = 'dj-sale'; o.alt = ''; o.src = f.src; b.appendChild(o);
+    an(o, 1, 0).onfinish = () => o.remove();
+  } else if (el.querySelector('.dj-pic')) an(el.querySelector('.dj-pic'), 0, 1);
+  el.querySelectorAll('.dj-when, .dj-txt').forEach(x => an(x, 0, 1));
+}
+// Cola de Revisar: la operación revisada sale y las demás suben a su sitio
+function rvFilas() { return [...document.querySelectorAll('#rv-list > .dj-row, #rv-list > .pq-m')].map(x => [x.dataset.id || x.textContent, x, x.getBoundingClientRect()]); }
+function rvSale(antes, id) {
+  const box = document.getElementById('rv-list'), c = box.getBoundingClientRect();
+  const y = new Map(antes.map(([k, , r]) => [k, r.top])), va = antes.find(a => a[0] === String(id));
+  rvFilas().forEach(([k, x, r]) => {
+    const d = y.has(k) ? y.get(k) - r.top : 0;
+    if (d && Math.min(r.top, r.top + d) < c.bottom && Math.max(r.bottom, r.bottom + d) > c.top) x.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: 280, delay: 70, easing: 'cubic-bezier(.2, 0, 0, 1)', fill: 'backwards' });
+  });
+  if (!va) return;
+  const g = va[1], r = va[2];
+  g.setAttribute('aria-hidden', 'true'); g.removeAttribute('onclick'); g.tabIndex = -1;
+  g.style.cssText = `position:absolute;left:0;top:${r.top - c.top + box.scrollTop}px;width:${r.width}px;pointer-events:none`;
+  box.style.position = 'relative'; box.appendChild(g);
+  g.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(-28px)' }], { duration: 150, easing: 'ease-out', fill: 'forwards' }).onfinish = () => g.remove();
 }
 
 function renderRevisar() {
@@ -3783,8 +3930,10 @@ async function rvSave() {
   const next = pending[i + 1] || pending[i - 1] || null;
   Object.assign(t, upd);
   RV.sel = next ? next.id : null; RV.draft = null; RV.draftFor = null;
+  const cola = document.body.getAttribute('data-page') === 'revisar', filas = cola && !djMQ.matches && !djQuieto.matches ? rvFilas() : null;
   renderActivePage();
-  if (document.body.getAttribute('data-page') === 'revisar') rvTop();
+  if (cola) rvTop();
+  if (filas) rvSale(filas, t.id);
   showToast('Operación revisada');
   try { await updateDoc(doc(db, 'trades', String(t.id)), upd); }
   catch (e) { console.error(e); showToast('Error al guardar la revisión'); }
@@ -4029,6 +4178,7 @@ function renderDjMain(t, el = document.getElementById('dj-main'), cola = 0) {
   const fold = k => `<button type="button" class="rv-link" data-o="${k}" onclick="djFoldTo('${k}')"></button>`;
   const item = (label, fn, cls = '', attr = '') => `<button type="button" role="menuitem"${cls ? ` class="${cls}"` : ''}${attr} onclick="djMenu();${fn}">${label}</button>`;
   const ai = aiHtml(t);
+  djAntes(el, t.id);
   el.innerHTML = `<div class="dj-when"><button type="button" class="dj-back" aria-label="Volver a la lista" onclick="djBack()">${ICO_BACK}</button><h2>${day}</h2><b style="color:${resColor(t)}">${fmtUsd(t.pnl || 0)}</b></div>`
     + (imgs.length
       ? `<div class="dj-pic"><button type="button" class="dj-shot" onclick="djZoom(${t.id},${DJ.img})" aria-label="Ampliar captura"><img data-i="${DJ.img}" alt="Captura de la operación"></button>${imgs.length > 1 ? `<div class="dj-thumbs">${imgs.map((_, i) => `<button type="button" class="${i === DJ.img ? 'on' : ''}" onclick="djImg(${i})" aria-label="Ver captura ${i + 1}"><img data-i="${i}" alt=""></button>`).join('')}</div>` : ''}</div>`
@@ -4037,10 +4187,11 @@ function renderDjMain(t, el = document.getElementById('dj-main'), cola = 0) {
       <div class="dj-more">${parts.length ? fold('note') : `<button type="button" class="rv-link" onclick="editTrade(${t.id})">Añadir nota</button>`}${fold('px')}<span data-ail="${t.id}"${ai ? '' : ' hidden'}>${fold('ai')}</span>
         <div class="dj-mn"><button type="button" class="dj-ib" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false" onclick="djMenu(this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
           <div class="dj-pop" role="menu" hidden>${cola > 1 ? item('Saltar', 'rvSkip()') : ''}${item('Editar', `editTrade(${t.id})`)}${item('Feedback IA', `djAskAi(${t.id})`, '', ` data-aib="${t.id}"${ai ? ' hidden' : ''}`)}${t.reviewed ? item('Dejar por revisar', 'djUnreview()') : ''}${item('Eliminar', `deleteTrade(${t.id})`, 'del')}</div></div></div>
-      <div class="dj-lvs">${tx('Par', t.pair && t.pair !== 'MCL1!' ? t.pair : '')}${tx('Dirección', isLongT(t) ? 'Long' : 'Short')}${tx('Contratos', t.size)}${lv('Entrada', num(t.entry))}${lv('Salida', num(t.exit))}${lv('Stop', sl)}${moved ? lv('Stop final', slF, 'var(--t-amb)') : ''}${lv('Objetivo', num(t.tp))}${tx('Estrategia', strat)}${tx('Contactos', t.linea && t.linea.c)}${tx('Información', lnInfo(t.linea))}${tx('La rompe', t.linea && t.linea.r ? (t.linea.r === 'mecha' ? 'La mecha' : 'El cuerpo') : '')}</div>
+      <div class="dj-lvs">${tx('Par', t.pair && t.pair !== 'MCL1!' ? t.pair : '')}${tx('Dirección', isLongT(t) ? 'Long' : 'Short')}${tx('Contratos', t.size)}${lv('Entrada', num(t.entry))}${lv('Salida', num(t.exit))}${lv('Stop', sl)}${moved ? lv('Stop final', slF, 'var(--t-amb)') : ''}${lv('Objetivo', num(t.tp))}${tx('Estrategia', strat)}${tx('Gráfico', t.linea && t.linea.g ? (t.linea.g === '1h' ? '1 h' : '30 min') : '')}${tx('Contactos', t.linea && t.linea.c)}${tx('Información', lnInfo(t.linea))}${tx('La rompe', t.linea && t.linea.r ? (t.linea.r === 'mecha' ? 'La mecha' : 'El cuerpo') : '')}</div>
       <div class="dj-ai" data-ai="${t.id}">${ai}</div></div>`;
   el.querySelectorAll('img[data-i]').forEach(im => { im.src = imgs[im.dataset.i]; });
   djFolds(el, parts.length > 1);
+  djFunde(el);
 }
 // Aplica qué está desplegado. "Leer entera" solo sale si la nota no cabe en dos líneas
 function djFolds(el, varias) {
@@ -4497,7 +4648,10 @@ function renderPatrones() {
   pool.forEach(t => { const l = ((t.checklist && t.checklist.items) || []).filter(i => i.category !== 'Exit Criteria'); if (l.length) reg[l.every(i => i.checked) ? 0 : 1].push(t); });
   const filas = [['Todas', reg[0]], ['Falta alguna', reg[1]]].filter(x => x[1].length).map(([l, x]) => [`${l} · ${x.length} ops.`, x.length, x.reduce((a, t) => a + pnlOf(t), 0), `${x.filter(t => pnlOf(t) > 0).length} de ${x.length} ganadas`]);
   card('pat-reg', 'Tus reglas de entrada', filas.length ? ptBars(filas, true) : '');
-  g('pat-cols').hidden = !errs.length && !exits.length && !filas.length;
+  // ── 30 minutos o 1 hora, cuando ya hay unas cuantas apuntadas ──
+  const gr = [['1 h', '1h'], ['30 min', '30m']].map(([l, k]) => [l, pool.filter(t => t.linea && t.linea.g === k)]).filter(x => x[1].length), nGr = gr.reduce((a, x) => a + x[1].length, 0);
+  card('pat-graf', 'Gráfico', nGr >= 5 ? ptBars(gr.map(([l, x]) => [`${l} · ${x.length} ${x.length === 1 ? 'op.' : 'ops.'}`, x.length, ptSum(x), `${x.filter(t => pnlOf(t) > 0).length} de ${x.length} ganadas`]), true) : '');
+  g('pat-cols').hidden = !errs.length && !exits.length && !filas.length && nGr < 5;
 
   // ── Resultado acumulado ──
   const total = pool.reduce((a, t) => a + pnlOf(t), 0);
@@ -4776,20 +4930,22 @@ function ntSesMore() { ntSesMoreOn = !ntSesMoreOn; ntRefresh(); if (ntSesMoreOn)
 function ntSetStrat(id) { const s = document.getElementById('f-strat-select'); if (!s) return; s.value = id; loadStratChecklist(); lnReglas(); ntRefresh(); }
 
 // ── La línea: contactos, información y qué la rompe ──
-// linea = { c: contactos, m, s, d, h: meses, semanas, días y horas de información, r: 'cuerpo' | 'mecha' }
+// linea = { c: contactos, m, s, d, h: meses, semanas, días y horas de información, r: 'cuerpo' | 'mecha', g: '30m' | '1h', sl: 'clara' | 'reciente' | 'no' }
 const LN_K = ['c', 'm', 's', 'd', 'h'];
-let lnR = null;
+let lnR = null, lnG = null, lnSl = null;
 function lnLee() {
   const o = {};
   LN_K.forEach(k => { const v = parseFloat(document.getElementById('f-ln-' + k).value); if (v > 0) o[k] = v; });
   if (lnR) o.r = lnR;
+  if (lnG) o.g = lnG;
+  if (lnSl) o.sl = lnSl;
   return Object.keys(o).length ? o : null;
 }
 function lnPon(l) {
   LN_K.forEach(k => { document.getElementById('f-ln-' + k).value = (l && l[k]) || ''; });
-  lnR = (l && l.r) || null; lnPinta();
+  lnR = (l && l.r) || null; lnG = (l && l.g) || null; lnSl = (l && l.sl) || null; lnPinta();
 }
-function lnPinta() { document.querySelectorAll('#nt-rp button').forEach(b => { const on = b.dataset.r === lnR; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+function lnPinta() { document.querySelectorAll('#nt-rp button, #nt-gf button').forEach(b => { const on = b.dataset.g ? b.dataset.g === lnG : b.dataset.r === lnR; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
 function lnDias(l) { return l ? (l.m || 0) * 30 + (l.s || 0) * 7 + (l.d || 0) + (l.h || 0) / 24 : 0; }
 // "3 meses y 12 días"
 function lnInfo(l) {
@@ -4825,14 +4981,14 @@ function lnReglas() {
   ntRulesOf(id).forEach((r, i) => { const ok = r.category === 'Exit Criteria' ? null : lnCumple(lnPide(r.text), l); if (ok !== null) ntSetCheck(i, ok); });
   updateChecklistScore();
 }
+const lnPideC = s => lnEntrada((s.rules || []).map(r => ({ text: ruleText(r), category: ruleCategory(r) }))).find(p => p.c);
+const lnCabe = (s, l) => { const p = lnPideC(s); return !!p && !!lnCumple({ c: p.c, mas: p.mas }, l); };
 // Los contactos eligen la estrategia. Las reglas que marcaste y también están en la nueva se conservan
 function ntLinea() {
   const l = lnLee(), sel = document.getElementById('f-strat-select');
   if (l && l.c) {
-    const pide = s => lnEntrada((s.rules || []).map(r => ({ text: ruleText(r), category: ruleCategory(r) }))).find(p => p.c);
-    const cabe = s => { const p = pide(s); return !!p && lnCumple({ c: p.c, mas: p.mas }, l); };
-    const cur = strategies.find(s => s.id == sel.value), otra = strategies.find(cabe);
-    if (otra && !(cur && (cabe(cur) || !pide(cur)))) {
+    const cur = strategies.find(s => s.id == sel.value), otra = strategies.find(s => lnCabe(s, l));
+    if (otra && !(cur && (lnCabe(cur, l) || !lnPideC(cur)))) {
       const on = new Set(sel.value ? ntRulesOf(sel.value).filter((r, i) => ntIsOn(i)).map(r => r.text) : []);
       sel.value = otra.id; loadStratChecklist();
       ntRulesOf(sel.value).forEach((r, i) => { if (on.has(r.text)) ntSetCheck(i, true); });
@@ -4841,20 +4997,24 @@ function ntLinea() {
   lnReglas(); ntRefresh();
 }
 function ntRompe(r) { lnR = lnR === r ? null : r; lnPinta(); ntLinea(); }
+function ntGraf(g) { lnG = lnG === g ? null : g; lnPinta(); ntRefresh(); }
 // Cómo han ido las líneas parecidas: mismos contactos (2, o 3 y más) y si llegan o no a la información que pide la estrategia
+function lnAsi(l, id) {
+  const dias = lnDias(l);
+  if (!l || !(l.c >= 2) || !dias) return null;
+  const min = ((id ? lnEntrada(ntRulesOf(id)) : []).find(p => p.d) || {}).d || 5, tres = l.c >= 3, llega = dias >= min;
+  const ig = trades.filter(t => { if (t.id === editingTradeId || !ptPnl(t)) return false; const x = ptDe(t); return x.c >= 2 && x.d && (x.c >= 3) === tres && (x.d >= min) === llega; });
+  return ig.length < 3 ? null : { n: ig.length, gan: ig.filter(t => ptPnl(t) > 0).length, v: ptSum(ig), t: `Operaciones con ${tres ? '3 o más' : '2'} contactos y ${llega ? min + ' días o más' : 'menos de ' + min + ' días'} de información` };
+}
 function ntAsi() {
-  const el = document.getElementById('nt-asi'), l = lnLee(), dias = lnDias(l), id = document.getElementById('f-strat-select').value;
-  let h = '';
-  if (l && l.c >= 2 && dias) {
-    const min = ((id ? lnEntrada(ntRulesOf(id)) : []).find(p => p.d) || {}).d || 5, tres = l.c >= 3, llega = dias >= min;
-    const ig = trades.filter(t => { if (t.id === editingTradeId || !ptPnl(t)) return false; const x = ptDe(t); return x.c >= 2 && x.d && (x.c >= 3) === tres && (x.d >= min) === llega; });
-    if (ig.length >= 3) {
-      const v = ptSum(ig);
-      el.title = `Operaciones con ${tres ? '3 o más' : '2'} contactos y ${llega ? min + ' días o más' : 'menos de ' + min + ' días'} de información`;
-      h = `<span>Líneas así: ${ig.filter(t => ptPnl(t) > 0).length} de ${ig.length} ganadas</span><b style="color:${v < 0 ? C_LOSS : C_WIN}">${fmtUsd(v)}</b>`;
-    }
-  }
-  el.hidden = !h; el.innerHTML = h;
+  const el = document.getElementById('nt-asi'), a = lnAsi(lnLee(), document.getElementById('f-strat-select').value);
+  el.hidden = !a; el.title = a ? a.t : '';
+  el.innerHTML = a ? `<span>Líneas así: ${a.gan} de ${a.n} ganadas</span><b style="color:${a.v < 0 ? C_LOSS : C_WIN}">${fmtUsd(a.v)}</b>` : '';
+}
+// Dólares que se pierden si salta el stop, o null si faltan datos o el stop está al revés
+function riesgoDe(t) {
+  const e = parseFloat(t.entry), sl = parseFloat(t.sl), c = NT_TICKS[String(t.pair || 'MCL').toUpperCase().replace(/[^A-Z]/g, '')], d = isLongT(t) ? e - sl : sl - e;
+  return e > 0 && sl > 0 && c && d > 0 ? d / c.tick * c.val * (parseFloat(t.size) || 1) : null;
 }
 // Lo que se pierde si salta el stop
 function ntRiesgo() {
@@ -4865,7 +5025,106 @@ function ntRiesgo() {
   const d = document.getElementById('f-dir').value === 'SHORT' ? sl - e : e - sl;
   el.innerHTML = '<span>Riesgo</span>' + (d > 0 ? `<b style="color:${C_LOSS}">${fmtUsd(-ntUsd(d))}</b>` : '<b class="al">El stop está en el lado contrario</b>');
 }
-window.ntLinea = ntLinea; window.ntRompe = ntRompe;
+window.ntLinea = ntLinea; window.ntRompe = ntRompe; window.ntGraf = ntGraf;
+
+// ── Antes de entrar: qué reglas se cumplen, cuánto se arriesga y cómo ha ido con líneas así ──
+// AN = { f: día, g, dir, c, m, s, d, h, r, sl, tr, e, st, n, x: { regla: true } }. El borrador vale solo para hoy;
+// al pulsar "He entrado" pasa a Registrar y se guarda en este dispositivo hasta que se registre la operación
+const AN_HOY = 'nt_antes', AN_DENTRO = 'nt_entrada', AN_N = ['c', 'm', 's', 'd', 'h', 'e', 'st', 'n'];
+let AN = null, anT = 'an';
+const anLS = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+const anGuarda = (k, v) => { try { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) {} };
+function anNuevo() { const d = ntGetDefaults(); return { f: fmtDate(new Date()), g: d.graf || null, n: parseFloat(d.size) || null, x: {} }; }
+const anHay = () => AN_N.some(k => k !== 'n' && AN[k]) || ['dir', 'r', 'sl', 'tr'].some(k => AN[k]) || Object.values(AN.x).some(Boolean);
+function anLinea(a) { const l = {}; [...LN_K, 'r', 'g', 'sl'].forEach(k => { if (a[k]) l[k] = a[k]; }); return l; }
+function anTab(t) {
+  anT = t;
+  const nt = document.getElementById('nt'), on = !editingTradeId;
+  nt.classList.toggle('tabs', on); nt.classList.toggle('pre', on && t === 'an');
+  document.querySelectorAll('#an-tabs button').forEach(b => { const s = b.dataset.t === t; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); });
+  if (on && t === 'an') anPon();
+}
+function anPon() {
+  const hoy = fmtDate(new Date());
+  if (!AN) AN = anLS(AN_HOY);
+  if (!AN || AN.f !== hoy) AN = anNuevo();
+  if (!AN.x) AN.x = {};
+  AN_N.forEach(k => { document.getElementById('an-' + k).value = AN[k] || ''; });
+  anPinta();
+}
+// La estrategia que encaja por contactos; si ninguna, la que menos pide
+function anEstrategia(l) {
+  const con = strategies.filter(s => lnPideC(s)), d = ntGetDefaults().strat, hab = strategies.find(s => String(s.id) === String(d)) || strategies[0];
+  if (!l.c || !con.length) return hab;
+  return con.find(s => lnCabe(s, l)) || con.sort((a, b) => lnPideC(a).c - lnPideC(b).c)[0];
+}
+// Cada fila: [estado, texto, nota, regla que se marca a mano]
+function anFilas() {
+  const l = anLinea(AN), s = anEstrategia(l), rs = ((s && s.rules) || []).filter(r => ruleCategory(r) !== 'Exit Criteria').map(ruleText), P = rs.map(lnPide);
+  const pc = P.find(p => p.c), pd = P.find(p => p.d), est = v => v === null ? 'x' : v ? 'ok' : 'no', f = [];
+  if (pc) { const v = lnCumple({ c: pc.c, mas: pc.mas }, l); f.push([est(v), l.c ? `${l.c} ${l.c === 1 ? 'contacto' : 'contactos'}` : 'Contactos', v === false ? `Pides ${pc.c}${pc.mas ? ' o más' : ''}` : '']); }
+  if (pd) { const v = lnCumple({ d: pd.d }, l), n = pd.d % 30 === 0 ? { m: pd.d / 30 } : pd.d % 7 === 0 ? { s: pd.d / 7 } : { d: pd.d }; f.push([est(v), lnInfo(l) ? lnInfo(l) + ' de información' : 'Información', v === false ? 'Pides ' + lnInfo(n) : '']); }
+  f.push(l.r === 'cuerpo' ? ['ok', 'Cierra el cuerpo', ''] : l.r ? ['no', 'Solo la cruza la mecha', 'Falta el cierre'] : ['x', 'Cierre de la vela', '']);
+  f.push(l.sl === 'clara' ? ['ok', 'Safety line clara', ''] : l.sl === 'reciente' ? ['av', 'Safety line reciente', ''] : l.sl ? ['no', 'Sin safety line', ''] : ['x', 'Safety line', '']);
+  f.push(AN.tr === 'no' ? ['no', 'Sin tendencia', ''] : [AN.tr ? 'ok' : 'x', 'En tendencia', '']);
+  // Las demás reglas suyas se marcan tocándolas; el riesgo ya sale abajo en dólares
+  rs.forEach((r, i) => { if (!Object.keys(P[i]).length && !/tendencia|riesgo|safety/i.test(r)) f.push([AN.x[r] ? 'ok' : 'x', reglaCorta(r), '', r]); });
+  return { f, l, s };
+}
+const AN_IC = { ok: '<path d="M5 13l4 4L19 7"/>', no: '<path d="M6 6l12 12M18 6L6 18"/>', av: '<path d="M12 6v7M12 17.500v.1"/>' };
+function anPinta() {
+  const g = k => document.getElementById(k), put = (k, h) => { const el = g(k); if (el._h !== h) { el._h = h; el.innerHTML = h; } };
+  document.querySelectorAll('#an [data-k]').forEach(s => s.querySelectorAll('button').forEach(b => { const on = AN[s.dataset.k] === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }));
+  const { f, l, s } = anFilas(), ic = k => `<i>${AN_IC[k] ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AN_IC[k]}</svg>` : ''}</i>`;
+  put('an-ok', `${f.filter(x => x[0] === 'ok').length} de ${f.length}`);
+  put('an-b', f.map(x => `<i class="${x[0]}"></i>`).join(''));
+  const fila = ([k, t, n, r]) => { const c = `class="an-r ${k}"`, h = `${ic(k)}<span>${escHtml(t)}</span>${n ? `<small>${escHtml(n)}</small>` : ''}`; return r === undefined ? `<div ${c}>${h}</div>` : `<button type="button" ${c} role="checkbox" aria-checked="${k === 'ok'}" data-x="${escHtml(r)}">${h}</button>`; };
+  // El viernes es un aviso, no cuenta como regla
+  put('an-l', f.map(fila).join('') + (new Date().getDay() === 5 ? fila(['av', 'Es viernes', 'No puedes dejarla abierta']) : ''));
+  // Dinero: lo que arriesga frente a lo habitual y lo que ha pasado con líneas así
+  const h = [], linea = (t, n, b) => h.push(`<div><span>${t}${n ? `<small>${n}</small>` : ''}</span>${b}</div>`), usd = v => `<b style="color:${v < 0 ? C_LOSS : C_WIN}">${fmtUsd(v)}</b>`;
+  if (AN.e && AN.st && AN.e !== AN.st) {
+    const v = riesgoDe({ pair: ntGetDefaults().pair, dir: AN.dir || (AN.st > AN.e ? 'SHORT' : 'LONG'), entry: AN.e, sl: AN.st, size: AN.n });
+    const u = trades.map(riesgoDe).filter(Boolean).sort((a, b) => a - b), m = u.length < 5 ? 0 : u.length % 2 ? u[u.length >> 1] : (u[u.length / 2 - 1] + u[u.length / 2]) / 2;
+    if (v) linea('Riesgo', m ? 'Lo habitual en ti: ' + fmtUsd(-m) : '', usd(-v)); else linea('Riesgo', '', '<b class="al">El stop está en el lado contrario</b>');
+  }
+  const mecha = l.r === 'mecha' ? trades.filter(t => ptLado(t) === 'l' && ptCausa(t) === 'mecha') : [], asi = l.r === 'mecha' ? null : lnAsi(l, s && s.id);
+  if (mecha.length) linea('Por la mecha', `Ya has perdido ${mecha.length} ${mecha.length === 1 ? 'vez' : 'veces'}`, usd(ptSum(mecha)));
+  if (asi) linea('Líneas así', `${asi.gan} de ${asi.n} ganadas`, usd(asi.v));
+  put('an-mo', h.join(''));
+  const nada = !anHay(); document.querySelectorAll('.an-go button').forEach(b => { b.disabled = nada; });
+}
+function anCambia() { AN.f = fmtDate(new Date()); anGuarda(AN_HOY, anHay() ? AN : null); anPinta(); }
+function anVacia() { const g = AN.g; AN = anNuevo(); if (g) AN.g = g; anGuarda(AN_HOY, null); anPon(); }
+function anDeja() { anVacia(); showToast('Borrado'); document.querySelector('.content').scrollTop = 0; }
+async function anEntra() {
+  const p = AN;
+  if (ntHay() && !await ask('¿Sustituir la operación a medias?', 'En Registrar ya hay datos sin guardar.', 'Sustituir')) return;
+  ntSaveDefaults({ graf: p.g || '' });
+  anGuarda(AN_DENTRO, p); anVacia(); resetForm(); anRellena(p); anTab('reg');
+  document.querySelector('.content').scrollTop = 0;
+  showToast('Lista para registrar');
+}
+// Pasa la comprobación al formulario de Registrar
+function anRellena(p) {
+  const v = (k, x) => { const el = document.getElementById(k); el.value = x || ''; el.classList.remove('nt-filled'); };
+  ntApplyDefaults();
+  v('f-date', p.f); v('f-entry', p.e); v('f-sl', p.st); if (p.n) v('f-size', p.n); if (p.dir) document.getElementById('f-dir').value = p.dir;
+  lnPon(anLinea(p)); ntLinea();
+  const id = document.getElementById('f-strat-select').value;
+  if (id) ntRulesOf(id).forEach((r, i) => { if (r.category !== 'Exit Criteria' && ((/tendencia/i.test(r.text) && p.tr === 'si') || (p.x || {})[r.text])) ntSetCheck(i, true); });
+  updateChecklistScore(); ntAutoCalc(); ntRefresh();
+}
+// Al volver a Nueva operación, lo que está abierto sigue esperando en Registrar
+function anAbre() { const p = anLS(AN_DENTRO); if (p && !editingTradeId && !ntHay()) anRellena(p); }
+document.getElementById('an').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const s = b.closest('[data-k]');
+  if (s) { const k = s.dataset.k; AN[k] = AN[k] === b.dataset.v ? null : b.dataset.v; anCambia(); }
+  else if (b.dataset.x !== undefined) { const r = b.dataset.x; AN.x[r] = !AN.x[r]; anCambia(); const n = [...document.querySelectorAll('#an-l [data-x]')].find(x => x.dataset.x === r); if (n) n.focus(); }
+});
+document.getElementById('an').addEventListener('input', e => { const k = e.target.id.slice(3), v = parseFloat(e.target.value); if (!AN_N.includes(k)) return; AN[k] = v > 0 ? v : null; anCambia(); });
+window.anTab = anTab; window.anDeja = anDeja; window.anEntra = anEntra;
 
 function ntRefresh() {
   const g = k => document.getElementById(k);
@@ -4910,7 +5169,7 @@ function ntRefresh() {
   document.querySelector('#page-new .nt-save').textContent = ed ? 'Guardar cambios' : 'Guardar';
   document.querySelector('#page-new .nt-bar-save').textContent = ed ? 'Guardar cambios' : 'Guardar';
   g('nt-clr').textContent = ed ? 'Cancelar edición' : 'Limpiar';
-  g('nt-clr').hidden = !ed && !pendingImages.length && !['f-entry', 'f-exit', 'f-sl', 'f-tp', 'f-sl-final', 'f-pnl', 'f-notes', 'f-why-in', 'f-manage', 'f-why-out'].some(k => g(k).value) && !lnLee();
+  g('nt-clr').hidden = !ed && !ntHay();
   ntAsi(); ntRiesgo();
 }
 // Par, fecha y sesión: plegados porque casi siempre son los mismos
@@ -4924,7 +5183,9 @@ function ntError(msg) {
   el.textContent = msg; el.style.display = 'block';
   el.scrollIntoView({ block: 'center', behavior: 'smooth' });
 }
-function ntClear() { if (editingTradeId) ntCancel(); else resetForm(); }
+// Hay algo escrito en Registrar
+function ntHay() { return pendingImages.length > 0 || ['f-entry', 'f-exit', 'f-sl', 'f-tp', 'f-sl-final', 'f-pnl', 'f-notes', 'f-why-in', 'f-manage', 'f-why-out'].some(k => document.getElementById(k).value) || !!lnLee(); }
+function ntClear() { if (editingTradeId) ntCancel(); else { anGuarda(AN_DENTRO, null); resetForm(); } }
 // Editando, descarta los cambios; en una nueva, lo escrito se queda por si vuelves
 function ntCancel() { if (editingTradeId) cancelEdit(); goTo('diario'); }
 window.ntCtx = ntCtx; window.ntClear = ntClear; window.ntCancel = ntCancel;
@@ -4955,12 +5216,13 @@ const NT_TICKS={ 'MCL':{tick:0.01,val:1.00}, 'CL':{tick:0.01,val:10.00},
 function ntGetDefaults(){
   try{ return JSON.parse(localStorage.getItem(NT_DEFAULTS_KEY)||'{}'); }catch(e){ return {}; }
 }
-function ntSaveDefaults(){
-  const d={
+function ntSaveDefaults(mas){
+  const d=mas ? { ...ntGetDefaults(), ...mas } : {
     pair:   (document.getElementById('f-pair')||{}).value || '',
     size:   (document.getElementById('f-size')||{}).value || '',
     strat:  (document.getElementById('f-strat-select')||{}).value || '',
-    session:(document.getElementById('f-session')||{}).value || ''
+    session:(document.getElementById('f-session')||{}).value || '',
+    graf:   lnG || ntGetDefaults().graf || ''
   };
   localStorage.setItem(NT_DEFAULTS_KEY, JSON.stringify(d));
 }
