@@ -1437,6 +1437,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
   .nav-badge { margin-left: 0; min-width: 20px; padding: 2px 6px; border-radius: 999px; background: var(--t-acc-bg); color: var(--t-acc-on); font-size: 11px; line-height: 1.3; text-align: center; }
   .nav-cta-wrap { order: 9; margin-left: auto; padding: 0; }
   .nav-cta { width: auto; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 15px; white-space: nowrap; }
+  body[data-page="new"] .nav-cta { visibility: hidden; } /* ya estás en ella; se guarda el hueco para que no se mueva nada */
   .content { padding-top: 14px; }
 }
 /* App instalada sin barra de título: la cabecera ocupa su sitio y sirve para arrastrar la ventana. "Nueva operación" va debajo de los botones del sistema */
@@ -1755,7 +1756,7 @@ button.an-r { cursor: pointer; }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261229-43'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261229-44'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -2001,7 +2002,7 @@ button.an-r { cursor: pointer; }
               <button type="button" class="nt-drop" id="nt-drop" onclick="document.getElementById('f-images').click()"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><b>Añade la captura</b><span class="nt-drop-pc">Pégala con Ctrl+V, arrástrala aquí o haz clic</span></button>
               <input type="file" id="f-images" accept="image/*" multiple style="display:none" onchange="handleImages(event)">
               <div id="img-grid"></div>
-              <p class="nt-priv">Con Feedback IA, la captura se envía a Meta o NVIDIA. Que no salga nada confidencial.</p>
+              <p class="nt-priv">Con Feedback IA, la captura se envía a Particle AI o NVIDIA. Que no salga nada confidencial.</p>
             </section>
 
             <aside class="nt-side" aria-label="Datos de la operación">
@@ -2650,11 +2651,11 @@ GESTIÓN Y SALIDA
 // El último feedback se guarda en la operación: aiFeedback = { text, date }
 const AI = { busy: null, err: null };
 // Modelos de OpenRouter, del mejor al de reserva. Todos gratuitos: no añadir ninguno que no acabe en ":free" (openrouter/free también lo es)
-const IA_MODELOS = ['meta/muse-ember-1.1:free', 'nvidia/nemotron-3.5-super-vl:free', 'openrouter/free'];
-const IA_VE = IA_MODELOS.slice(0, 2); // a estos dos se les envía la captura (Meta y NVIDIA, como dice el aviso). A openrouter/free no: puede ser cualquier empresa
+const IA_MODELOS = ['particle-ai/particle-1:free', 'nvidia/nemotron-3.5-super-vl:free', 'openrouter/free'];
+const IA_VE = IA_MODELOS.slice(0, 2); // a estos dos se les envía la captura (Particle AI y NVIDIA, como dice el aviso). A openrouter/free no: puede ser cualquier empresa
 const IA_FUERA = new Set(); // los que ya no existen o han dejado de ser gratis, hasta recargar la app
 async function iaPide(key, cuerpo, ms) {
-  let fallo = null;
+  let fallo = null; const fallos = [];
   for (const model of IA_MODELOS) {
     if (IA_FUERA.has(model)) continue;
     const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), ms);
@@ -2668,11 +2669,12 @@ async function iaPide(key, cuerpo, ms) {
       if (data.error) { const e = new Error(data.error.message || 'Error desconocido de la API'); e.code = Number(data.error.code) || res.status; throw e; }
       const text = String(data.choices?.[0]?.message?.content || '').replace(/<think>[\s\S]*?<\/think>/gi, '').replace(/<\/?think>/gi, '').trim();
       if (!text) throw new Error('la IA no ha respondido');
-      return { text, model: data.model || model, ve: IA_VE.includes(model) };
+      return { text, model: data.model || model, ve: IA_VE.includes(model), fallos };
     } catch (e) {
       fallo = e.name === 'AbortError' ? new Error('la IA ha tardado demasiado') : e;
       if (e.code === 401 || /per-day/.test(e.message)) break; // clave mala o límite diario: con otro modelo pasaría lo mismo
       if (e.code === 400 || e.code === 404) IA_FUERA.add(model);
+      fallos.push(`${model}: ${e.code || ''} ${fallo.message}`.slice(0, 200));
       console.warn('IA:', model, fallo.message);
     } finally { clearTimeout(tm); }
   }
@@ -2726,11 +2728,11 @@ OPERACIÓN
 ${buildTradeSummaryForAI(t)}`;
 
   try {
-    const { text, model, ve } = await iaPide(apiKey, m => {
+    const { text, model, ve, fallos } = await iaPide(apiKey, m => {
       const v = fotos.length > 0 && IA_VE.includes(m);
       return { messages: [{ role: 'user', content: v ? [{ type: 'text', text: texto(true) }, ...fotos.map(url => ({ type: 'image_url', image_url: { url } }))] : texto(false) }], max_tokens: 4000 };
     }, 90000);
-    const aiFeedback = { text, date: fmtDate(new Date()), model, foto: ve && fotos.length > 0 };
+    const aiFeedback = { text, date: fmtDate(new Date()), model, foto: ve && fotos.length > 0, ...(fallos.length ? { fallos } : {}) };
     const now = trades.find(x => x.id === id); if (now) now.aiFeedback = aiFeedback;
     updateDoc(doc(db, 'trades', String(id)), { aiFeedback }).catch(e => { console.error(e); showToast('El feedback no se ha podido guardar'); });
   } catch (err) {
@@ -4214,7 +4216,7 @@ function renderDjMain(t, el = document.getElementById('dj-main'), cola = 0) {
     + `<div class="dj-txt">${parts.length ? `<p class="dj-n1">${escHtml(parts.map(p => p[1]).join(' '))}</p><div class="dj-why">${parts.map(([l, x]) => `<div>${l ? `<h3>${l}</h3>` : ''}<p>${escHtml(x)}</p></div>`).join('')}</div>` : ''}
       <div class="dj-more">${parts.length ? fold('note') : `<button type="button" class="rv-link" onclick="editTrade(${t.id})">Añadir nota</button>`}${fold('px')}<span data-ail="${t.id}"${ai ? '' : ' hidden'}>${fold('ai')}</span>
         <div class="dj-mn"><button type="button" class="dj-ib" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false" onclick="djMenu(this)"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-          <div class="dj-pop" role="menu" hidden>${cola > 1 ? item('Saltar', 'rvSkip()') : ''}${item('Editar', `editTrade(${t.id})`)}${item(`Feedback IA${imgs.length ? '<small>Envía la captura a Meta o NVIDIA</small>' : ''}`, `djAskAi(${t.id})`, '', ` data-aib="${t.id}"${ai ? ' hidden' : ''}`)}${t.reviewed ? item('Dejar por revisar', 'djUnreview()') : ''}${item('Eliminar', `deleteTrade(${t.id})`, 'del')}</div></div></div>
+          <div class="dj-pop" role="menu" hidden>${cola > 1 ? item('Saltar', 'rvSkip()') : ''}${item('Editar', `editTrade(${t.id})`)}${item(`Feedback IA${imgs.length ? '<small>Envía la captura a Particle AI o NVIDIA</small>' : ''}`, `djAskAi(${t.id})`, '', ` data-aib="${t.id}"${ai ? ' hidden' : ''}`)}${t.reviewed ? item('Dejar por revisar', 'djUnreview()') : ''}${item('Eliminar', `deleteTrade(${t.id})`, 'del')}</div></div></div>
       <div class="dj-lvs">${tx('Par', t.pair && t.pair !== 'MCL1!' ? t.pair : '')}${tx('Dirección', isLongT(t) ? 'Long' : 'Short')}${tx('Contratos', t.size)}${lv('Entrada', num(t.entry))}${lv('Salida', num(t.exit))}${lv('Stop', sl)}${moved ? lv('Stop final', slF, 'var(--t-amb)') : ''}${lv('Objetivo', num(t.tp))}${tx('Estrategia', strat)}${tx('Gráfico', t.linea && t.linea.g ? (t.linea.g === '1h' ? '1 h' : '30 min') : '')}${tx('Contactos', t.linea && t.linea.c)}${tx('Información', lnInfo(t.linea))}${tx('La rompe', t.linea && t.linea.r ? (t.linea.r === 'mecha' ? 'La mecha' : 'El cuerpo') : '')}</div>
       <div class="dj-ai" data-ai="${t.id}">${ai}</div></div>`;
   el.querySelectorAll('img[data-i]').forEach(im => { im.src = imgs[im.dataset.i]; });
