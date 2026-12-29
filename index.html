@@ -1689,6 +1689,7 @@ textarea.st-name:hover { border-color: var(--t-line); }
 .an-2.c { grid-template-columns: 84px minmax(0, 1fr); }
 .an-2.s { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
 .an-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.an-3.q { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .an .nt-seg { height: 48px; border-radius: 14px; }
 .an .nt-seg button { padding: 0 4px; border-radius: 11px; white-space: nowrap; }
 #page-new .an .nt-in { padding: 0 6px; text-align: center; appearance: textfield; -moz-appearance: textfield; }
@@ -1706,7 +1707,7 @@ button.an-r { cursor: pointer; }
 .an-r small { flex: 0 0 auto; max-width: 45%; margin-left: auto; font-size: 14px; text-align: right; color: var(--t-mut); }
 .an-r i { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: 0 0 28px; box-sizing: border-box; border-radius: 50%; }
 .an-r.x i { border: 1.5px solid var(--t-bd2); }
-.an-r.ok i { background: var(--t-win-bg); color: var(--t-win2); } .an-r.no i { background: var(--t-loss-bg); color: var(--t-loss2); } .an-r.av i { background: var(--t-amb-bg); color: var(--t-amb); }
+.an-r.ok i { background: var(--t-win-bg); color: var(--t-win2); } .an-r.no i { background: var(--t-loss-bg); color: var(--t-loss2); } .an-r.av i { background: var(--t-amb-bg); color: var(--t-amb); } .an-r.h i { background: var(--t-chip); color: var(--t-mut); }
 .an-m:empty { display: none; }
 .an-m { display: grid; gap: 16px; margin-top: 10px; padding-top: 20px; border-top: 1px solid var(--t-line); }
 .an-m div { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; font-size: 15px; color: var(--t-text); }
@@ -1737,6 +1738,7 @@ button.an-r { cursor: pointer; }
   .an { display: block; }
   .an-f { gap: 17px; }
   .an-2.s { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .an-3.q { grid-template-columns: 1fr 1fr; gap: 17px 14px; }
   .an-c { margin-top: 26px; padding: 22px 20px; }
   .an-t b { font-size: 44px; }
   .an-r { font-size: 16px; }
@@ -1750,7 +1752,7 @@ button.an-r { cursor: pointer; }
 <!-- Auto-limpieza de caché al detectar nueva versión -->
 <script>
 (function() {
-  var APP_VERSION = 'v20261229-40'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
+  var APP_VERSION = 'v20261229-41'; // ← CAMBIAR ESTE NÚMERO EN CADA DEPLOY
   var stored = localStorage.getItem('trade_log_version');
   if (stored === APP_VERSION) return; // misma versión, no hacer nada
   localStorage.setItem('trade_log_version', APP_VERSION);
@@ -1946,9 +1948,10 @@ button.an-r { cursor: pointer; }
                 <div><span class="nt-k">Safety line</span><div class="nt-seg" role="group" aria-label="Safety line" data-k="sl"><button type="button" data-v="clara">Clara</button><button type="button" data-v="reciente">Reciente</button><button type="button" data-v="no">No la tengo</button></div></div>
                 <div><span class="nt-k">En tendencia</span><div class="nt-seg" role="group" aria-label="En tendencia" data-k="tr"><button type="button" data-v="si">Sí</button><button type="button" data-v="no">No</button></div></div>
               </div>
-              <div class="an-3">
+              <div class="an-3 q">
                 <div><label class="nt-k" for="an-e">Entrada</label><input type="number" id="an-e" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal"></div>
                 <div><label class="nt-k" for="an-st">Stop</label><input type="number" id="an-st" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal"></div>
+                <div><label class="nt-k" for="an-tp">Objetivo</label><input type="number" id="an-tp" class="nt-in nt-mono" placeholder="0.00" step="any" inputmode="decimal"></div>
                 <div><label class="nt-k" for="an-n">Contratos</label><input type="number" id="an-n" class="nt-in nt-mono" min="0" step="any" inputmode="decimal"></div>
               </div>
             </section>
@@ -2583,7 +2586,11 @@ function buildTradeSummaryForAI(t) {
   if (n(t.size)) lines.push(`Contratos: ${t.size}`);
   if (e) lines.push(`Entrada: ${t.entry}`);
   if (sl) lines.push(`Stop inicial: ${t.sl}`);
-  if (riesgoDe(t)) lines.push(`Riesgo al entrar: $${Math.round(riesgoDe(t)).toLocaleString('en-US')}`);
+  if (riesgoDe(t)) {
+    lines.push(`Riesgo al entrar: $${Math.round(riesgoDe(t)).toLocaleString('en-US')} (${(Math.abs(e - sl) / e * 100).toFixed(2)}% del precio)`);
+    const tp = n(t.tp), d = tp ? (isLongT(t) ? tp - e : e - tp) : 0;
+    if (d > 0) lines.push(`Ganancia si llegaba al objetivo: $${Math.round(riesgoDe(t) * d / Math.abs(e - sl)).toLocaleString('en-US')}`);
+  }
   if (sf && sf !== sl) lines.push(`Stop final: ${t.slFinal}`);
   if (n(t.tp)) lines.push(`Objetivo: ${t.tp}`);
   if (n(t.exit)) lines.push(`Salida: ${t.exit}`);
@@ -2612,7 +2619,7 @@ function buildTradeSummaryForAI(t) {
 // ── Lo que la IA tiene que saber siempre. Las reglas de cada estrategia van en su "Contexto para la IA" ──
 const IA_BASE = `CÓMO OPERA ESTE TRADER
 - Opera MCL1! (micro crudo), sobre todo en gráfico de 1 hora y a veces en 30 minutos.
-- Usa una cuenta de fondeo que no le deja tener una operación abierta varios días.
+- Usa una cuenta de fondeo: solo puede tener una operación abierta entre las 00:00 y las 23:00 del mismo día. Cerrar por la hora es correcto.
 - Solo opera roturas de línea de tendencia. Su método viene de Tori Trades, que suele operar en 4 horas y aguantar días. Este trader no puede: no le pidas que aguante días ni que siga normas de 4 horas.
 
 SU VOCABULARIO
@@ -2627,7 +2634,8 @@ QUÉ HACE BUENA UNA OPERACIÓN
 - Línea con varios contactos claros y separados, y con bastante información. Pierde calidad si se acaba de mover o si sus últimos contactos están muy juntos.
 - Esperar a que cierre la vela antes de entrar.
 - Entrar cerca de la safety line. El riesgo es la distancia entre la entrada y la safety line: cuanto más lejos, más riesgo.
-- Que el precio no esté en un lateral. Si lo está, es más fiable cuando también rompe el soporte o la resistencia.
+- Que haya recorrido. Si en 4 horas está en lateral, puede operar en 1 hora dentro del soporte y la resistencia; es más fiable cuando también los rompe.
+- Riesgo en % = distancia entre entrada y stop dividida por el precio de entrada. Hasta el 1% es bajo. Hasta un 1.8% es aceptable si la línea tiene información suficiente y el objetivo compensa.
 - Un retest (vuelve a la línea rota y la respeta) da más seguridad, pero no es obligatorio.
 
 GESTIÓN Y SALIDA
@@ -5028,9 +5036,11 @@ function ntRiesgo() {
 window.ntLinea = ntLinea; window.ntRompe = ntRompe; window.ntGraf = ntGraf;
 
 // ── Antes de entrar: qué reglas se cumplen, cuánto se arriesga y cómo ha ido con líneas así ──
-// AN = { f: día, g, dir, c, m, s, d, h, r, sl, tr, e, st, n, x: { regla: true } }. El borrador vale solo para hoy;
+// AN = { f: día, g, dir, c, m, s, d, h, r, sl, tr, e, st, tp, n, x: { regla: true } }. El borrador vale solo para hoy;
 // al pulsar "He entrado" pasa a Registrar y se guarda en este dispositivo hasta que se registre la operación
-const AN_HOY = 'nt_antes', AN_DENTRO = 'nt_entrada', AN_N = ['c', 'm', 's', 'd', 'h', 'e', 'st', 'n'];
+const AN_HOY = 'nt_antes', AN_DENTRO = 'nt_entrada', AN_N = ['c', 'm', 's', 'd', 'h', 'e', 'st', 'tp', 'n'];
+// Riesgo en % del precio de entrada: hasta el 1% es bajo; hasta el 1.8% vale si la línea tiene información suficiente
+const AN_BAJO = 1, AN_MAX = 1.8;
 let AN = null, anT = 'an';
 const anLS = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const anGuarda = (k, v) => { try { if (v) localStorage.setItem(k, JSON.stringify(v)); else localStorage.removeItem(k); } catch (e) {} };
@@ -5058,6 +5068,28 @@ function anEstrategia(l) {
   if (!l.c || !con.length) return hab;
   return con.find(s => lnCabe(s, l)) || con.sort((a, b) => lnPideC(a).c - lnPideC(b).c)[0];
 }
+// Dirección: la elegida o, si no, la que indica el stop
+const anTrade = a => ({ pair: ntGetDefaults().pair, dir: a.dir || (a.st > a.e ? 'SHORT' : 'LONG'), entry: a.e, sl: a.st, size: a.n });
+// Lo que se puede ganar frente a lo que se arriesga; null si falta algo
+function anGana(a) { const t = anTrade(a), risk = riesgoDe(t), d = a.tp && a.e ? (isLongT(t) ? a.tp - a.e : a.e - a.tp) : 0; return risk && d > 0 ? risk * d / Math.abs(a.e - a.st) : null; }
+const anPct = a => a.e && a.st && riesgoDe(anTrade(a)) ? Math.round(Math.abs(a.e - a.st) / a.e * 1000) / 10 : null;
+function anRiesgo(a, llega) {
+  const p = anPct(a), risk = p === null ? null : riesgoDe(anTrade(a)), g = anGana(a);
+  if (p === null) return ['x', 'Riesgo hasta el stop', ''];
+  const t = `Riesgo del ${p}%`;
+  if (p <= AN_BAJO) return ['ok', t, ''];
+  if (p > AN_MAX) return ['no', t, `Pasa del ${AN_MAX}%`];
+  if (!llega) return ['av', t, 'Falta información'];
+  return g !== null && g < risk ? ['av', t, 'El objetivo es menor'] : ['ok', t, 'Aceptable por la información'];
+}
+// Hora de cierre del mercado en España: las 23:00, o antes si es festivo o no coincide el cambio de hora con EE. UU.
+function anCierre() {
+  const hoy = fmtDate(new Date()), dia = new Date().getDay(), f = CME_HOLIDAYS[hoy];
+  if (dia === 0 || dia === 6 || (f && f.type === 'closed')) return null;
+  const h = (f && cmeCloseEs(hoy, f)) || chicagoToMadrid(hoy, 16, 0), ya = new Intl.DateTimeFormat('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date());
+  const min = x => +x.slice(0, 2) * 60 + +x.slice(3), q = min(h) - min(ya);
+  return q <= 0 ? ['av', `Ha cerrado a las ${h}`, ''] : [q < 120 ? 'av' : 'h', `Cierre a las ${h}`, 'Quedan ' + (q >= 60 ? Math.floor(q / 60) + ' h' + (q % 60 ? ' ' + q % 60 + ' min' : '') : q + ' min')];
+}
 // Cada fila: [estado, texto, nota, regla que se marca a mano]
 function anFilas() {
   const l = anLinea(AN), s = anEstrategia(l), rs = ((s && s.rules) || []).filter(r => ruleCategory(r) !== 'Exit Criteria').map(ruleText), P = rs.map(lnPide);
@@ -5067,11 +5099,12 @@ function anFilas() {
   f.push(l.r === 'cuerpo' ? ['ok', 'Cierra el cuerpo', ''] : l.r ? ['no', 'Solo la cruza la mecha', 'Falta el cierre'] : ['x', 'Cierre de la vela', '']);
   f.push(l.sl === 'clara' ? ['ok', 'Safety line clara', ''] : l.sl === 'reciente' ? ['av', 'Safety line reciente', ''] : l.sl ? ['no', 'Sin safety line', ''] : ['x', 'Safety line', '']);
   f.push(AN.tr === 'no' ? ['no', 'Sin tendencia', ''] : [AN.tr ? 'ok' : 'x', 'En tendencia', '']);
-  // Las demás reglas suyas se marcan tocándolas; el riesgo ya sale abajo en dólares
+  f.push(anRiesgo(AN, pd ? lnCumple({ d: pd.d }, l) === true : lnDias(l) >= 5));
+  // Las demás reglas suyas se marcan tocándolas
   rs.forEach((r, i) => { if (!Object.keys(P[i]).length && !/tendencia|riesgo|safety/i.test(r)) f.push([AN.x[r] ? 'ok' : 'x', reglaCorta(r), '', r]); });
   return { f, l, s };
 }
-const AN_IC = { ok: '<path d="M5 13l4 4L19 7"/>', no: '<path d="M6 6l12 12M18 6L6 18"/>', av: '<path d="M12 6v7M12 17.500v.1"/>' };
+const AN_IC = { ok: '<path d="M5 13l4 4L19 7"/>', no: '<path d="M6 6l12 12M18 6L6 18"/>', av: '<path d="M12 6v7M12 17.500v.1"/>', h: '<path d="M12 5v7l4.500 2.500"/>' };
 function anPinta() {
   const g = k => document.getElementById(k), put = (k, h) => { const el = g(k); if (el._h !== h) { el._h = h; el.innerHTML = h; } };
   document.querySelectorAll('#an [data-k]').forEach(s => s.querySelectorAll('button').forEach(b => { const on = AN[s.dataset.k] === b.dataset.v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }));
@@ -5079,14 +5112,16 @@ function anPinta() {
   put('an-ok', `${f.filter(x => x[0] === 'ok').length} de ${f.length}`);
   put('an-b', f.map(x => `<i class="${x[0]}"></i>`).join(''));
   const fila = ([k, t, n, r]) => { const c = `class="an-r ${k}"`, h = `${ic(k)}<span>${escHtml(t)}</span>${n ? `<small>${escHtml(n)}</small>` : ''}`; return r === undefined ? `<div ${c}>${h}</div>` : `<button type="button" ${c} role="checkbox" aria-checked="${k === 'ok'}" data-x="${escHtml(r)}">${h}</button>`; };
-  // El viernes es un aviso, no cuenta como regla
-  put('an-l', f.map(fila).join('') + (new Date().getDay() === 5 ? fila(['av', 'Es viernes', 'No puedes dejarla abierta']) : ''));
+  // El viernes y la hora de cierre son avisos, no cuentan como reglas
+  const ci = anCierre();
+  put('an-l', f.map(fila).join('') + (new Date().getDay() === 5 ? fila(['av', 'Es viernes', '']) : '') + (ci ? fila(ci) : ''));
   // Dinero: lo que arriesga frente a lo habitual y lo que ha pasado con líneas así
   const h = [], linea = (t, n, b) => h.push(`<div><span>${t}${n ? `<small>${n}</small>` : ''}</span>${b}</div>`), usd = v => `<b style="color:${v < 0 ? C_LOSS : C_WIN}">${fmtUsd(v)}</b>`;
   if (AN.e && AN.st && AN.e !== AN.st) {
-    const v = riesgoDe({ pair: ntGetDefaults().pair, dir: AN.dir || (AN.st > AN.e ? 'SHORT' : 'LONG'), entry: AN.e, sl: AN.st, size: AN.n });
+    const v = riesgoDe(anTrade(AN)), ga = anGana(AN);
     const u = trades.map(riesgoDe).filter(Boolean).sort((a, b) => a - b), m = u.length < 5 ? 0 : u.length % 2 ? u[u.length >> 1] : (u[u.length / 2 - 1] + u[u.length / 2]) / 2;
     if (v) linea('Riesgo', m ? 'Lo habitual en ti: ' + fmtUsd(-m) : '', usd(-v)); else linea('Riesgo', '', '<b class="al">El stop está en el lado contrario</b>');
+    if (ga) linea('Si llega al objetivo', '', usd(ga));
   }
   const mecha = l.r === 'mecha' ? trades.filter(t => ptLado(t) === 'l' && ptCausa(t) === 'mecha') : [], asi = l.r === 'mecha' ? null : lnAsi(l, s && s.id);
   if (mecha.length) linea('Por la mecha', `Ya has perdido ${mecha.length} ${mecha.length === 1 ? 'vez' : 'veces'}`, usd(ptSum(mecha)));
@@ -5109,10 +5144,11 @@ async function anEntra() {
 function anRellena(p) {
   const v = (k, x) => { const el = document.getElementById(k); el.value = x || ''; el.classList.remove('nt-filled'); };
   ntApplyDefaults();
-  v('f-date', p.f); v('f-entry', p.e); v('f-sl', p.st); if (p.n) v('f-size', p.n); if (p.dir) document.getElementById('f-dir').value = p.dir;
+  v('f-date', p.f); v('f-entry', p.e); v('f-sl', p.st); v('f-tp', p.tp); if (p.n) v('f-size', p.n); if (p.dir) document.getElementById('f-dir').value = p.dir;
   lnPon(anLinea(p)); ntLinea();
   const id = document.getElementById('f-strat-select').value;
-  if (id) ntRulesOf(id).forEach((r, i) => { if (r.category !== 'Exit Criteria' && ((/tendencia/i.test(r.text) && p.tr === 'si') || (p.x || {})[r.text])) ntSetCheck(i, true); });
+  const l = anLinea(p), pd = id && lnEntrada(ntRulesOf(id)).find(x => x.d), k = anRiesgo(p, pd ? lnCumple({ d: pd.d }, l) === true : lnDias(l) >= 5), bajo = k[0] === 'ok', mayor = anPct(p) > AN_BAJO;
+  if (id) ntRulesOf(id).forEach((r, i) => { if (r.category !== 'Exit Criteria' && ((/tendencia/i.test(r.text) && p.tr === 'si') || (/bajo riesgo/i.test(r.text) && bajo) || (/mayor riesgo/i.test(r.text) && mayor) || (p.x || {})[r.text])) ntSetCheck(i, true); });
   updateChecklistScore(); ntAutoCalc(); ntRefresh();
 }
 // Al volver a Nueva operación, lo que está abierto sigue esperando en Registrar
@@ -5124,6 +5160,7 @@ document.getElementById('an').addEventListener('click', e => {
   else if (b.dataset.x !== undefined) { const r = b.dataset.x; AN.x[r] = !AN.x[r]; anCambia(); const n = [...document.querySelectorAll('#an-l [data-x]')].find(x => x.dataset.x === r); if (n) n.focus(); }
 });
 document.getElementById('an').addEventListener('input', e => { const k = e.target.id.slice(3), v = parseFloat(e.target.value); if (!AN_N.includes(k)) return; AN[k] = v > 0 ? v : null; anCambia(); });
+setInterval(() => { if (AN && document.body.dataset.page === 'new' && document.getElementById('nt').classList.contains('pre')) anPinta(); }, 30000);
 window.anTab = anTab; window.anDeja = anDeja; window.anEntra = anEntra;
 
 function ntRefresh() {
